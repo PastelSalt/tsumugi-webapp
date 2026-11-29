@@ -450,3 +450,7 @@ This file records actions made in the repository. Entries are chronological; eac
 - **Changed** `vercel.json` to forward `/api` to that service (address confirmed through Render).
 - **Atlas:** added Render's two outbound ranges, sent by the owner, to Network Access.
 - **Render:** redeployed; the server answers. Live checks through the website passed (health, database read, origin check, signed-out refusal, no caching). No account was created, so sign-in and `TRUST_PROXY` are not yet checked.
+- **Added** `docs/PLAN-D-02.md` (draft, not built): connecting the mobile app to the live server, from reading the mobile code at `deae73f`. No code changed.
+
+- **Approved** by the owner: the decisions in `PLAN-D-02`. **Built** phases 1 and 2 and the signing hook in `../tsumugi-mobile` (see its log). Updated the plan and `DEPLOY.md`.
+- **Phone:** installed the mobile release build on the owner's phone over wireless debugging, replacing a 1.0.0 build signed with another key (owner approved removing it). Details in the mobile log.

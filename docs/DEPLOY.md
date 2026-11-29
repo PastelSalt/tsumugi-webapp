@@ -60,4 +60,4 @@ Vercel: open the project's Deployments and roll back to an earlier one. Render: 
 
 ## Mobile app
 
-A release build points at the API: `flutter build apk --release --dart-define=API_BASE=https://tsumugi-moekoworks-api-mnlt.onrender.com/api/v1`.
+Release builds use the website's address, `https://tsumugi-webapp.vercel.app/api/v1`, without extra flags, so a moved server only needs `vercel.json` changed ([PLAN-D-02](PLAN-D-02.md)).

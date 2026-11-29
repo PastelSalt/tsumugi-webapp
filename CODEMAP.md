@@ -39,6 +39,7 @@ This document is the maintained index of the current codebase. Update it when fi
 | `docs/` | Draft legal policies for owner/legal review, and `individual-workspace-guide.md` (user guide, rendered at `/help`) |
 | `docs/plan/frontend/` | Frontend plan-A documents for landing, legal, auth, authenticated workspace, and protected user pages |
 | `docs/PLAN-D-01.md` | Backend handoff for the Flutter/Android app (revision 2, checked against the mobile repo): sanity check, connection, auth, data shapes, endpoint map per screen, integration guide, gaps |
+| `docs/PLAN-D-02.md` | Plan for connecting the Android app to the live server (phases 1 and 2 built): address, sleeping server, signing, phone checks |
 | `docs/samples/` | Real API responses (snapshot, one note, templates, user, home) for client tests |
 | `docs/PLAN-E-01.md` | Product change (built 2026-11-29): a notepad instead of the Library and uploads, per-account limits, and Resync's planning features in Tsumugi's look |
 | `docs/DEPLOY.md` | Putting Tsumugi online: owner steps for Atlas and Render, the Vercel step, checks on the live site, limits of free hosting |

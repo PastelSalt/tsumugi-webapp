@@ -1,6 +1,6 @@
 # Deploying Tsumugi
 
-**State (2026-11-29):** the configuration is written and tested on a local production-like copy. A Vercel project `tsumugi-webapp` exists with the address **https://tsumugi-webapp.vercel.app**. **Nothing is deployed yet:** the database (step 1) and the Render service (step 2) need the owner.
+**State (2026-11-30):** the website is **live** at **https://tsumugi-webapp.vercel.app** and forwards `/api` to the Render service **https://tsumugi-moekoworks-api-mnlt.onrender.com**. The server cannot start until Atlas allows Render's addresses (step 2).
 
 ```text
 Browser ──► Vercel (the website, and /api forwarded) ──► Render (the API) ──► MongoDB Atlas
@@ -10,28 +10,27 @@ The browser only ever talks to the Vercel address, so the sign-in cookie stays f
 
 **Never paste passwords or connection strings into chat or commit them.** Type them into the provider's dashboard.
 
-## 1. Database: MongoDB Atlas (owner)
+## 1. Database: MongoDB Atlas
 
-1. Sign in at <https://cloud.mongodb.com> and create a **Free** cluster in **Singapore**, the same region as the API.
-2. Create a database user with a generated password. Letters and digits only avoids having to encode it in the address.
-3. Choose **Connect → Drivers** and copy the connection string. Put the password in, and add the database name `tsumugi` before the `?`:
-   `mongodb+srv://USER:PASSWORD@CLUSTER.mongodb.net/tsumugi?retryWrites=true&w=majority`
-4. Network access is set in step 2.
+Done: project **Tsumugi**, free cluster **tsumugi** (AWS, Singapore).
 
-## 2. API: Render (owner)
+**Owner:** add a database user (**Database Access → Add New Database User**): name `tsumugi-api`, password sign-in with a generated password (letters and digits avoid encoding), with read and write access to the `tsumugi` database only. Then build the connection string and keep it private:
 
-1. Sign in at <https://dashboard.render.com> and choose **New → Blueprint**.
-2. Connect the GitHub repository `PastelSalt/tsumugi-webapp`. Render reads `render.yaml` and creates **tsumugi-moekoworks-api**.
-3. Enter **MONGODB_URI** (from step 1) and **SIGNUPS_OPEN** = `true`, then apply.
-4. The first deployment cannot reach the database yet. On the service page open **Connect → Outbound**, copy the address ranges, and add each in Atlas under **Network Access**. These ranges are shared by Render's services in the region. Allowing `0.0.0.0/0` instead is simpler and less safe.
-5. Choose **Manual Deploy → Deploy latest commit**.
-6. Open `https://<your service>.onrender.com/api/v1/health`. It should answer `{"data":{"status":"ok"}}`.
+`mongodb+srv://tsumugi-api:YOUR_PASSWORD@tsumugi.u2tqjtq.mongodb.net/tsumugi?retryWrites=true&w=majority`
+
+## 2. API: Render
+
+Done: the Blueprint `tsumugi` was approved and created the free web service **tsumugi-moekoworks-api-mnlt** in Singapore.
+
+1. **Owner:** on the [service page](https://dashboard.render.com/web/srv-dc6a1895efls73b0q4ng) open **Connect → Outbound** and copy the address ranges (they are not secret). Add each in Atlas under **Network Access**. They are shared by Render's services in the region. Allowing `0.0.0.0/0` instead is simpler and less safe. Until this is done, the log shows `ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR`: Atlas is refusing the connection.
+2. **Manual Deploy → Deploy latest commit**.
+3. Open https://tsumugi-moekoworks-api-mnlt.onrender.com/api/v1/health. It should answer `{"data":{"status":"ok"}}`.
 
 ## 3. Website: Vercel
 
-1. In `vercel.json`, replace `render-url-not-set.invalid` with the service's real host name. **Check it is yours:** `tsumugi-api.onrender.com` belongs to some other service, and a wrong address would send sign-ins to a stranger.
-2. Commit and push.
-3. Connect the Vercel project to the repository (`vercel link`, then `vercel git connect`). Every push to `main` then deploys the website.
+Done: project `tsumugi-webapp` is connected to the repository (Node 22), so every push to `main` deploys it.
+
+`vercel.json` forwards `/api` to the service above. If the service is ever recreated, **use the host name Render shows**: `tsumugi-api.onrender.com` belongs to some other service, and a wrong address would send sign-ins to a stranger.
 
 ## 4. Check the live site
 
@@ -60,4 +59,4 @@ Vercel: open the project's Deployments and roll back to an earlier one. Render: 
 
 ## Mobile app
 
-A release build points at the API: `flutter build apk --release --dart-define=API_BASE=https://<your service>.onrender.com/api/v1`.
+A release build points at the API: `flutter build apk --release --dart-define=API_BASE=https://tsumugi-moekoworks-api-mnlt.onrender.com/api/v1`.

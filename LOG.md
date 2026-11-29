@@ -439,3 +439,12 @@ This file records actions made in the repository. Entries are chronological; eac
 - **Found:** `tsumugi-api.onrender.com` belongs to another service, so the service is named `tsumugi-moekoworks-api` and `vercel.json` holds a placeholder until the real address is known.
 - **Created** the Vercel project `tsumugi-webapp` (address `tsumugi-webapp.vercel.app`). No deployment yet.
 - **Validation:** server 61 tests, lint 0 errors; web lint, 15 tests, build. A local production-like copy (production mode, the headers and forwarding from `vercel.json`) passed sign-up, project, task, note, chart, help, demo, and export with no console errors. Not yet run on the real hosts.
+
+## 2026-11-30 (deployment)
+
+- **Committed and pushed** the deployment settings (`62e9794`); CI passed.
+- **Atlas:** created the free cluster `tsumugi` (Singapore) in the owner's Tsumugi project, after the owner approved.
+- **Render:** created the Blueprint `tsumugi`; it plans the service `tsumugi-moekoworks-api-mnlt` and waits for approval. Nothing else in the Render workspace was changed.
+- **Vercel:** linked the project to GitHub, set Node 22, and deployed to production. Checked `/`, `/demo`, `/register`, the manifest, and the security headers; no console errors. `/api` answers 502 until the API exists. Removed the local token file the Vercel tool wrote, and its extra ignore rule.
+- **Render:** the owner approved the Blueprint; the service `tsumugi-moekoworks-api-mnlt` was created. Its first start failed with a TLS alert from Atlas because Render's addresses are not allowed yet.
+- **Changed** `vercel.json` to forward `/api` to that service (address confirmed through Render).

@@ -44,7 +44,7 @@ It is built for people who make things, and for work that does not fit a single 
 | 🌱 **Personal & mixed projects** | Whatever shape your work actually has |
 
 > [!NOTE]
-> Tsumugi is in **pre-alpha, local MVP**. It runs on your own computer: a MongoDB database stored in this folder, an Express API, and the React app. Accounts, projects, tasks, requirements, and notes are saved for real. Tsumugi stores text only: there are no file or image uploads. There is no email and no sign-in with other services. Hosting is being set up ([docs/DEPLOY.md](docs/DEPLOY.md)); nothing is live yet. See the [roadmap](#-roadmap).
+> Tsumugi is in **pre-alpha, local MVP**. It runs on your own computer: a MongoDB database stored in this folder, an Express API, and the React app. Accounts, projects, tasks, requirements, and notes are saved for real. Tsumugi stores text only: there are no file or image uploads. There is no email and no sign-in with other services. Hosting is being set up ([docs/DEPLOY.md](docs/DEPLOY.md)): the [website](https://tsumugi-webapp.vercel.app) shows the demo; accounts are not live yet. See the [roadmap](#-roadmap).
 
 ## ✨ Features
 

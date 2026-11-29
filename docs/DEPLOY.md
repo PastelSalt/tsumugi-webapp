@@ -1,6 +1,6 @@
 # Deploying Tsumugi
 
-**State (2026-11-30):** the website is **live** at **https://tsumugi-webapp.vercel.app** and forwards `/api` to the Render service **https://tsumugi-moekoworks-api-mnlt.onrender.com**. The server cannot start until Atlas allows Render's addresses (step 2).
+**State (2026-11-30): deployed.** Website: **https://tsumugi-webapp.vercel.app**. API: **https://tsumugi-moekoworks-api-mnlt.onrender.com** (Render free, Singapore). Database: Atlas free cluster `tsumugi` (Singapore). Not yet checked with a signed-in account: section 4.
 
 ```text
 Browser ──► Vercel (the website, and /api forwarded) ──► Render (the API) ──► MongoDB Atlas
@@ -14,7 +14,7 @@ The browser only ever talks to the Vercel address, so the sign-in cookie stays f
 
 Done: project **Tsumugi**, free cluster **tsumugi** (AWS, Singapore).
 
-**Owner:** add a database user (**Database Access → Add New Database User**): name `tsumugi-api`, password sign-in with a generated password (letters and digits avoid encoding), with read and write access to the `tsumugi` database only. Then build the connection string and keep it private:
+Done: a database user exists. **Still recommended:** it has full administration rights. Add a user `tsumugi-api` (**Database Access → Add New Database User**) with a generated password and read and write access to the `tsumugi` database only, then put it in `MONGODB_URI` on Render. The string looks like this; keep it private:
 
 `mongodb+srv://tsumugi-api:YOUR_PASSWORD@tsumugi.u2tqjtq.mongodb.net/tsumugi?retryWrites=true&w=majority`
 
@@ -22,9 +22,9 @@ Done: project **Tsumugi**, free cluster **tsumugi** (AWS, Singapore).
 
 Done: the Blueprint `tsumugi` was approved and created the free web service **tsumugi-moekoworks-api-mnlt** in Singapore.
 
-1. **Owner:** on the [service page](https://dashboard.render.com/web/srv-dc6a1895efls73b0q4ng) open **Connect → Outbound** and copy the address ranges (they are not secret). Add each in Atlas under **Network Access**. They are shared by Render's services in the region. Allowing `0.0.0.0/0` instead is simpler and less safe. Until this is done, the log shows `ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR`: Atlas is refusing the connection.
-2. **Manual Deploy → Deploy latest commit**.
-3. Open https://tsumugi-moekoworks-api-mnlt.onrender.com/api/v1/health. It should answer `{"data":{"status":"ok"}}`.
+Done: Atlas **Network Access** allows Render's Singapore ranges `74.220.52.0/24` and `74.220.60.0/24` (copied from **Connect → Outbound** on the [service page](https://dashboard.render.com/web/srv-dc6a1895efls73b0q4ng)), and the owner's home address. If Render changes its ranges, the log shows `ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR`: add the new ones.
+
+A push that changes nothing under `Server/` does not redeploy the API; use **Manual Deploy** if needed.
 
 ## 3. Website: Vercel
 
@@ -34,6 +34,7 @@ Done: project `tsumugi-webapp` is connected to the repository (Node 22), so ever
 
 ## 4. Check the live site
 
+- ✅ Checked 2026-11-30 without an account: health, a database read, writes refused from other origins, protected data refused when signed out, no caching, no console errors.
 - Create an account, a project, a task, and a note; sign out and in again. Open `/demo`.
 - **Caller addresses (`TRUST_PROXY`).** Account → activity should show your own network address with its last part removed. If it shows an address of a hosting company, raise `TRUST_PROXY` in Render by one and sign in again. Then send a request with a made-up `X-Forwarded-For` header to both the Vercel and the Render address: the made-up address must not appear.
 - When the accounts you want exist, set **SIGNUPS_OPEN** to `false` in Render to stop strangers filling the database.

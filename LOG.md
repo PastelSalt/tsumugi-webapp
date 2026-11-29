@@ -448,3 +448,5 @@ This file records actions made in the repository. Entries are chronological; eac
 - **Vercel:** linked the project to GitHub, set Node 22, and deployed to production. Checked `/`, `/demo`, `/register`, the manifest, and the security headers; no console errors. `/api` answers 502 until the API exists. Removed the local token file the Vercel tool wrote, and its extra ignore rule.
 - **Render:** the owner approved the Blueprint; the service `tsumugi-moekoworks-api-mnlt` was created. Its first start failed with a TLS alert from Atlas because Render's addresses are not allowed yet.
 - **Changed** `vercel.json` to forward `/api` to that service (address confirmed through Render).
+- **Atlas:** added Render's two outbound ranges, sent by the owner, to Network Access.
+- **Render:** redeployed; the server answers. Live checks through the website passed (health, database read, origin check, signed-out refusal, no caching). No account was created, so sign-in and `TRUST_PROXY` are not yet checked.

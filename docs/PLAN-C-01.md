@@ -42,7 +42,7 @@ I cannot create accounts, accept terms, add payment methods, or enter credential
 - **Then I will:** set the cookie and CORS configuration, the email link base URL, and the deployment settings.
 
 ### C1-03 🔴 Hosting accounts: Vercel and a cloud database
-- **Progress (2026-11-29):** chosen: Vercel (website), **Render** (API), MongoDB Atlas (database). The Vercel project exists; the Atlas cluster and Render service are yours to create. Steps: [DEPLOY.md](DEPLOY.md).
+- **Done (2026-11-30):** Vercel (website), Render (API), and MongoDB Atlas (database) are set up and deployed on free plans. See [DEPLOY.md](DEPLOY.md). Spending limits and paid plans are still yours to decide.
 - **Blocks:** putting Tsumugi on the internet (PLAN-B-16, PLAN-B-00 phase 6).
 - **You need to:** create a **Vercel** account (the plan targets Vercel Functions) and a **MongoDB Atlas** account with a project and a cluster. Free tiers are fine for testing; the plan recommends a paid dedicated tier for production because of backups and connection limits.
 - **You need to decide:** who owns the accounts (personal or a Moeko Works organization) and the spending limit; add billing alerts on every provider.

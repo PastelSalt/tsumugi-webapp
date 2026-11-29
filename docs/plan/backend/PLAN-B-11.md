@@ -1,5 +1,7 @@
 # PLAN-B-11 — Documents
 
+> **Changed by [PLAN-E-01](../../PLAN-E-01.md) (2026-11-29):** ⛔ **Replaced.** Documents with versions became notes with a revision number and no version history. This plan and its status below are history; see PLAN-E-01 Part A.
+
 > **Implementation status (2026-11-16):** ✅ Done (MVP). Markdown documents with full version history, diff, Final protection, and move work. See [Implementation status](#implementation-status-mvp) at the end.
 
 

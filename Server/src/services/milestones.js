@@ -1,7 +1,8 @@
 import { notFound, unprocessable } from '../errors.js'
-import { DocModel, FileModel, MilestoneModel, RequirementModel, TaskModel } from '../models.js'
+import { MilestoneModel, RequirementModel, TaskModel } from '../models.js'
 import { named, recordChange } from './changes.js'
 import { loadOne, loadProject, scope } from './common.js'
+import { checkStorage } from './limits.js'
 
 async function assertNoCycle(ctx, projectId, id, afterId) {
   let cursor = afterId
@@ -20,6 +21,7 @@ export async function createMilestone(ctx, input) {
   if (input.due < input.start) throw unprocessable('milestone.bad_dates', 'The due date cannot be before the start date.')
   if (input.phase != null && input.phase >= project.phases.length) throw unprocessable('milestone.bad_phase', 'That phase does not exist in this project.')
   if (input.afterId) await assertNoCycle(ctx, project._id, null, input.afterId)
+  await checkStorage(ctx, input)
   const m = await MilestoneModel.create({ ...input, workspaceId: ctx.workspaceId })
   await recordChange(ctx, { projectId: project._id, recordType: 'Milestone', recordId: m._id, action: 'created', summary: `Added the milestone ${named(m.title)}` })
   return m.toObject()
@@ -36,18 +38,19 @@ export async function updateMilestone(ctx, id, patch) {
   if (set.afterId) await assertNoCycle(ctx, m.projectId, m._id, set.afterId)
   if (set.done === true && !m.done) { set.doneAt = new Date(); set.blocked = false }
   if (set.done === false) set.doneAt = null
+  await checkStorage(ctx, patch, m)
   const updated = await MilestoneModel.findOneAndUpdate(scope(ctx, { _id: id }), { $set: set }, { returnDocument: 'after' }).lean()
   if (set.done !== undefined && set.done !== m.done) await recordChange(ctx, { projectId: m.projectId, recordType: 'Milestone', recordId: m._id, action: 'status', summary: set.done ? `Marked ${named(m.title)} done` : `Reopened ${named(m.title)}` })
   else await recordChange(ctx, { projectId: m.projectId, recordType: 'Milestone', recordId: m._id, summary: `Updated the milestone ${named(m.title)}` })
   return updated
 }
 
-/** Deleting a milestone detaches its tasks, requirements, and files instead of deleting them. */
+/** Deleting a milestone detaches its tasks and requirements instead of deleting them. */
 export async function deleteMilestone(ctx, id) {
   const m = await loadOne(ctx, MilestoneModel, id, 'That milestone')
   await loadProject(ctx, m.projectId, { write: true })
   const detach = scope(ctx, { milestoneId: m._id })
-  await Promise.all([TaskModel, RequirementModel, FileModel, DocModel].map((M) => M.updateMany(detach, { milestoneId: null })))
+  await Promise.all([TaskModel, RequirementModel].map((M) => M.updateMany(detach, { milestoneId: null })))
   await MilestoneModel.updateMany(scope(ctx, { afterId: m._id }), { afterId: null })
   await MilestoneModel.updateOne(scope(ctx, { _id: m._id }), { deletedAt: new Date() })
   await recordChange(ctx, { projectId: m.projectId, recordType: 'Milestone', recordId: m._id, action: 'deleted', summary: `Deleted the milestone ${named(m.title)}` })

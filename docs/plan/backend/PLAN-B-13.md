@@ -1,5 +1,7 @@
 # PLAN-B-13 — Home, Insights, and Search (Derived Metrics)
 
+> **Changed by [PLAN-E-01](../../PLAN-E-01.md) (2026-11-29):** coverage counts tasks and Met and Verified requirements, with no final files; search covers notes.
+
 > **Implementation status (2026-11-16):** 🟡 Partly done (MVP). Home, Insights, summaries, definitions, and search exist on the server; the UI still computes its numbers from the snapshot. See [Implementation status](#implementation-status-mvp) at the end.
 
 

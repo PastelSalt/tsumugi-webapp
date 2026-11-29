@@ -36,11 +36,12 @@ beforeAll(async () => {
   const ms = (await A.post(`${api}/milestones`).send({ projectId: p.id, title: 'M', start: '2026-01-01', due: '2026-02-01' })).body.data
   const req = (await A.post(`${api}/requirements`).send({ projectId: p.id, title: 'R' })).body.data
   const task = (await A.post(`${api}/tasks`).send({ projectId: p.id, title: 'T', requirementIds: [req.id] })).body.data
-  const doc = (await A.post(`${api}/documents`).send({ projectId: p.id, title: 'D', body: 'secret text' })).body.data
-  const file = (await A.post(`${api}/files`).field('projectId', p.id).attach('file', Buffer.from('secret'), 'a.txt')).body.data
+  const note = (await A.post(`${api}/notes`).send({ projectId: p.id, title: 'N', body: 'secret text' })).body.data
+  const loose = (await A.post(`${api}/notes`).send({ title: 'Loose', body: 'secret text' })).body.data
+  const update = (await A.post(`${api}/tasks/${task.id}/updates`).send({ body: 'secret text' })).body.data.updates[0]
   const change = (await A.get(`${api}/changes`)).body.data[0]
   const session = (await A.get(`${api}/auth/sessions`)).body.data[0]
-  Object.assign(ids, { project: p.id, milestone: ms.id, requirement: req.id, task: task.id, document: doc.id, file: file.id, change: change.id, session: session.id, user: (await A.get(`${api}/me`)).body.data.id })
+  Object.assign(ids, { project: p.id, milestone: ms.id, requirement: req.id, task: task.id, note: note.id, loose: loose.id, update: update.id, change: change.id, session: session.id, user: (await A.get(`${api}/me`)).body.data.id })
 }, 180_000)
 afterAll(stopDb)
 
@@ -70,7 +71,7 @@ describe('authorization contract', () => {
       const params = [...r.path.matchAll(/:(\w+)/g)].map((m) => m[1])
       // Every kind of A id in every id-shaped slot; routes with a :type slot are tried with each type.
       const candidates = params.length
-        ? Object.values(ids).flatMap((id) => (params.includes('type') ? ['task', 'requirement', 'file', 'milestone', 'project', 'document'] : ['x']).map((type) => ({ id, projectId: ids.project, type, key: 'REQ-001', slug: 'secret-plan', version: '1' })))
+        ? Object.values(ids).flatMap((id) => (params.includes('type') ? ['task', 'requirement', 'milestone', 'project', 'note'] : ['x']).map((type) => ({ id, projectId: ids.project, type, key: 'REQ-001', slug: 'secret-plan', version: '1' })))
         : [{}]
       for (const values of candidates) {
         const res = await B[r.method.toLowerCase()](`${api}${fill(r.path, values)}`).send({})

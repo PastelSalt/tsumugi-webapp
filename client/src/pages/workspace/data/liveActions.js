@@ -9,19 +9,11 @@ export const IMMEDIATE = {
   Reopen: (m) => act(() => api.patch(`/milestones/${m.id}`, { done: false }), `Reopened: ${m.title}`),
   'Mark met': (r) => act(() => api.patch(`/requirements/${r.id}`, { status: 'Met' }), `${r.key} marked as met`),
   'Mark verified': (r) => act(() => api.patch(`/requirements/${r.id}`, { verified: true }), `${r.key} verified`),
-  Download: (f) => { window.location.assign(`/api/v1/files/${f.id}/download`) },
-  'Mark as final file': (f) => setFinal(f, true),
-  'Unmark final file': (f) => setFinal(f, false),
   'Mark reviewed': (c) => act(() => api.patch(`/changes/${c.id}`, { reviewed: true }), 'Marked as reviewed'),
   'Mark not reviewed': (c) => act(() => api.patch(`/changes/${c.id}`, { reviewed: false }), 'Marked as not reviewed'),
 }
 
-function setFinal(file, isFinal) {
-  const path = file.isDoc ? `/documents/${file.id}/${isFinal ? 'finalize' : 'unfinalize'}` : `/files/${file.id}`
-  return act(() => (file.isDoc ? api.post(path) : api.patch(path, { isFinal })), isFinal ? `${file.name} is now the final file` : `${file.name} is no longer final`)
-}
-
-export const DIALOGS = new Set(['Edit task', 'Edit milestone', 'Add milestone', 'Edit project', 'Add requirement', 'Link work', 'Add file', 'Edit'])
+export const DIALOGS = new Set(['Edit task', 'Edit milestone', 'Add milestone', 'Edit project', 'Add requirement', 'Link work'])
 
 /** Ticks or unticks one acceptance criterion. A Met requirement reopens if a criterion is unticked (server rule). */
 export function toggleCriterion(requirement, index) {

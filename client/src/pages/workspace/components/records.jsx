@@ -1,14 +1,16 @@
-import { ArrowUp, Check, ChevronDown, Circle, OctagonX, File, FileText, Image, Link2, Music, Table2, CircleCheckBig, Loader } from 'lucide-react'
-import { get, isDoc, isFinalFile, criteriaProgress, milestoneProgress, milestoneState, recordTitle, reqLabel, requirementLinks, tasksOfMilestone } from '../data/selectors'
-import { formatBytes, formatDate, timeAgo } from '../data/format'
+import { useState } from 'react'
+import { ArrowUp, Check, ChevronDown, Circle, OctagonX, CircleCheckBig, Loader } from 'lucide-react'
+import { get, criteriaProgress, milestoneProgress, milestoneState, recordTitle, reqLabel, requirementLinks, tasksOfMilestone } from '../data/selectors'
+import { formatDate, timeAgo } from '../data/format'
 import { DueLabel, Flag, ProgressBar, RelationChip, StatusBadge } from './badges'
 import { DetailPanel, Fields, PreviewAction } from './layout'
-import { UnsupportedPreview } from './states'
-import { isLive } from '../data/store'
+import LinkedText from './LinkedText'
+import { BackTo, TaskLink, Updates, WaitingFlag, WaitsOn } from './TaskPlanning'
+import { data, isLive } from '../data/store'
 import { toggleCriterion, toggleSubtask } from '../data/liveActions'
-import { moveToTomorrow, setDue, setStatus, toggleBlocked, toggleDone, togglePriority } from '../data/actions'
+import { moveToTomorrow, setDue, setStart, setStatus, toggleBlocked, toggleDone, togglePriority } from '../data/actions'
+import { waitingOn } from '../data/plan'
 import { WORK_STATUSES } from '../data/status'
-import { kindLabel } from '../data/kinds'
 
 /** A row that is a link when `href` is given, otherwise a selectable button. */
 function RowShell({ href, onSelect, id, selected, className, children }) {
@@ -42,6 +44,7 @@ export function TaskRow({ task, selected, onSelect, href, showProject = false })
           {task.priority === 'high' && <span className="meta-flag"><ArrowUp size={12} aria-hidden="true" />High</span>}
           {task.subtasks.length > 0 && <span>{subtasksDone}/{task.subtasks.length}<span className="sr-only"> subtasks done</span></span>}
           {task.blocked && <span className="meta-flag meta-flag--danger"><OctagonX size={12} aria-hidden="true" />Blocked</span>}
+          {!isDone && <WaitingFlag count={waitingOn(task, data().tasks).length} />}
           {task.session && <span className="session-tag">Session only</span>}
         </span>
       </span>
@@ -95,7 +98,7 @@ export function RequirementRow({ requirement, selected, onSelect, href }) {
         <span className="row__title"><code className="req-id">{requirement.key ?? requirement.id}</code> {requirement.title}</span>
         <span className="row__meta">
           <span>{criteria.total ? `${criteria.met}/${criteria.total} criteria` : 'No criteria'}</span>
-          <span>{links.tasks.length} task{links.tasks.length === 1 ? '' : 's'} · {links.files.length} file{links.files.length === 1 ? '' : 's'}</span>
+          <span>{links.tasks.length} task{links.tasks.length === 1 ? '' : 's'}</span>
           {links.gaps.task && <span className="gap">No work yet</span>}
         </span>
       </span>
@@ -104,30 +107,6 @@ export function RequirementRow({ requirement, selected, onSelect, href }) {
         {requirement.verified && <Flag name="Verified" />}
       </span>
     </RowShell>
-  )
-}
-
-const KIND_ICONS = { document: FileText, image: Image, media: Music, data: Table2, link: Link2 }
-const previewable = (file) => ['png', 'jpg', 'md', 'pdf'].includes(file.ext) && !file.progress
-
-export function FileThumb({ file, large = false }) {
-  const Icon = KIND_ICONS[file.kind] || File
-  return <span className={`thumb thumb--${file.kind} ${large ? 'thumb--large' : ''}`} aria-hidden="true"><Icon size={large ? 40 : 28} /><small>{file.ext === 'link' ? 'link' : `.${file.ext}`}</small></span>
-}
-
-export function FileTile({ file, selected, onSelect }) {
-  return (
-    <button type="button" className={`tile ${selected ? 'tile--selected' : ''}`} aria-pressed={selected} onClick={() => onSelect(file.id)}>
-      <FileThumb file={file} />
-      <span className="tile__name">{file.name}</span>
-      <span className="row__meta"><span>{get('project', file.projectId).name}</span></span>
-      <span className="row__meta">
-        <span>{file.progress ? `${file.progress}% uploaded` : file.kind === 'link' ? file.host : formatBytes(file.bytes)}</span>
-        {isDoc(file) && <StatusBadge domain="document" status={file.status} />}
-        {!isDoc(file) && isFinalFile(file) && <Flag name="Final" label="Final file" />}
-      </span>
-      {file.progress && <ProgressBar value={file.progress} max={100} label={`${file.name} upload`} />}
-    </button>
   )
 }
 
@@ -140,7 +119,6 @@ export function ChangeEntry({ change, selected, onSelect }) {
           <span className="row__title">{change.summary}</span>
           <span className="row__meta">
             <span>{change.recordType}: {get(change.recordType.toLowerCase(), change.recordId)?.name || get(change.recordType.toLowerCase(), change.recordId)?.title || change.recordId}</span>
-            {change.toVersion != null && <span>v{change.fromVersion} → v{change.toVersion}</span>}
             <time dateTime={change.at} title={change.at.replace('T', ' ')}>{timeAgo(change.at)}</time>
           </span>
         </span>
@@ -152,7 +130,13 @@ export function ChangeEntry({ change, selected, onSelect }) {
 
 /* Detail panels: full record, relationships as chips, and preview-only actions. */
 
-export function TaskPanel({ task, onClose }) {
+export function TaskPanel({ task, onClose, onOpen }) {
+  // The way back after opening a task this one waits on. Choosing a task any other way forgets it.
+  const [trail, setTrail] = useState([])
+  const back = trail.length && trail[trail.length - 1].to === task.id ? trail[trail.length - 1].from : null
+  const follow = (id) => { setTrail((list) => [...(back ? list : []), { from: task.id, to: id }]); onOpen(id) }
+  const goBack = () => { setTrail((list) => list.slice(0, -1)); onOpen(back) }
+  const readOnly = Boolean(get('project', task.projectId)?.archived)
   const milestone = task.milestoneId ? get('milestone', task.milestoneId) : null
   const isDone = task.status === 'Done'
   return (
@@ -163,20 +147,28 @@ export function TaskPanel({ task, onClose }) {
         <PreviewAction label="Edit task" record={task} />
       </>}>
       <div className="chip-list"><StatusBadge domain="work" status={task.status} />{task.recurrence && <span className="chip"><span>Repeats {task.recurrence.freq}</span></span>}{task.blocked && <Flag name="Blocked" />}{task.priority === 'high' && <Flag name="High" label="High priority" />}</div>
-      {task.notes && <p>{task.notes}</p>}
+      {onOpen && <BackTo id={back} onBack={goBack} />}
+      {task.notes && <LinkedText text={task.notes} />}
+      <TaskLink key={`link-${task.id}`} task={task} readOnly={readOnly} />
       <div className="task-controls">
         <div className="segmented" role="group" aria-label="Status">
           {WORK_STATUSES.map((status) => <button type="button" key={status} aria-pressed={task.status === status} onClick={() => setStatus(task, status)}>{status}</button>)}
         </div>
-        <label className="field task-controls__date"><span>Due date</span>
-          <input type="date" value={task.due || ''} onChange={(event) => setDue(task, event.target.value)} />
-        </label>
+        <div className="task-controls__dates">
+          <label className="field task-controls__date"><span>Start date</span>
+            <input type="date" value={task.start || ''} max={task.due || undefined} onChange={(event) => setStart(task, event.target.value)} />
+          </label>
+          <label className="field task-controls__date"><span>Due date</span>
+            <input type="date" value={task.due || ''} onChange={(event) => setDue(task, event.target.value)} />
+          </label>
+        </div>
         <div className="task-controls__flags">
           <label className="field--check"><input type="checkbox" checked={task.blocked} onChange={() => toggleBlocked(task)} /> <span>Blocked</span></label>
           <label className="field--check"><input type="checkbox" checked={task.priority === 'high'} onChange={() => togglePriority(task)} /> <span>High priority</span></label>
         </div>
       </div>
       <Fields items={[['Milestone', milestone?.title ?? 'None']]} />
+      {onOpen && <WaitsOn task={task} onOpen={follow} readOnly={readOnly} />}
       {task.subtasks.length > 0 && (
         <div><h3>Subtasks</h3><ul className="checklist">{task.subtasks.map((s, i) => (
           <li key={s.text} data-done={s.done}>
@@ -186,10 +178,11 @@ export function TaskPanel({ task, onClose }) {
           </li>
         ))}</ul></div>
       )}
+      <Updates key={`updates-${task.id}`} task={task} readOnly={readOnly} />
       <LensBlock
         why={[<RelationChip type="Project" id={task.projectId} key="p" />, ...(milestone ? [<RelationChip type="Milestone" id={milestone.id} key="m" />] : []), ...task.requirementIds.map((id) => <RelationChip type="Requirement" id={id} label={reqLabel(id)} key={id} />)]}
-        becomes={[...task.fileIds.map((id) => <RelationChip type="File" id={id} key={id} />), ...task.changeIds.map((id) => <RelationChip type="Change" id={id} key={id} />)]}
-        emptyWhy="Not linked to a requirement yet." emptyBecomes="No files or changes yet."
+        becomes={task.changeIds.map((id) => <RelationChip type="Change" id={id} key={id} />)}
+        emptyWhy="Not linked to a requirement yet." emptyBecomes="No changes yet."
       />
       {task.session && <p className="note">Added for this session only. It disappears when you reload.</p>}
       {task.edited && <p className="note">Changed in this session. Undo with Ctrl+Z (Cmd+Z on a Mac); a reload restores the sample data.</p>}
@@ -231,31 +224,10 @@ export function RequirementPanel({ requirement, onClose }) {
       </div>
       <LensBlock
         why={[<RelationChip type="Project" id={requirement.projectId} key="p" />, ...(links.milestone ? [<RelationChip type="Milestone" id={links.milestone.id} key="m" />] : [])]}
-        becomes={[...links.tasks.map((t) => <RelationChip type="Task" id={t.id} key={t.id} />), ...links.files.map((f) => <RelationChip type="File" id={f.id} key={f.id} />)]}
-        emptyWhy="Linked to the project objective." emptyBecomes="No work or files yet."
+        becomes={links.tasks.map((t) => <RelationChip type="Task" id={t.id} key={t.id} />)}
+        emptyWhy="Linked to the project objective." emptyBecomes="No work yet."
       />
-      {(links.gaps.task || links.gaps.file) && <p className="gap-list">{links.gaps.task && <span className="gap">No task yet</span>}{links.gaps.file && <span className="gap">No final file yet</span>}</p>}
-    </DetailPanel>
-  )
-}
-
-export function FilePanel({ file, onClose }) {
-  let preview
-  if (file.kind === 'link') preview = <UnsupportedPreview kind="external links" reason={`Opens an external site (${file.host}). Tsumugi does not store this file.`} />
-  else if (file.progress) preview = <UnsupportedPreview kind="files still uploading" reason={`Upload is ${file.progress}% complete (sample progress).`} />
-  else if (previewable(file)) preview = <div className="preview-area"><FileThumb file={file} large /><small>Preview area — sample illustration</small></div>
-  else preview = <UnsupportedPreview kind={`.${file.ext} files`} reason="This type can’t be previewed in the browser. Download it to open it in another app." />
-  const links = file.requirementIds.map((id) => <RelationChip type="Requirement" id={id} label={reqLabel(id)} key={id} />)
-  const tasks = file.taskIds.map((id) => <RelationChip type="Task" id={id} key={id} />)
-  return (
-    <DetailPanel title={file.name} kicker={`${kindLabel(file.kind)} · ${get('project', file.projectId).name}`} onClose={onClose}
-      actions={<>{isDoc(file) ? <a className="button button--small button--primary" href={`/library?doc=${file.id}`}>Open</a> : <PreviewAction label="Download" variant="primary" record={file} />}<PreviewAction label={isFinalFile(file) ? "Unmark final file" : "Mark as final file"} record={file} /></>}>
-      {preview}
-      <p>{file.description}</p>
-      <Fields items={[['Type', `${kindLabel(file.kind)} (.${file.ext})`], ['Size', file.bytes ? formatBytes(file.bytes) : null], ['Updated', formatDate(file.updatedAt)], ['Final file', isFinalFile(file) ? 'Yes' : 'No']]} />
-      <div className="chip-list">{file.tags.map((t) => <span className="chip" key={t}><span>#{t}</span></span>)}</div>
-      <LensBlock why={links} becomes={tasks} emptyWhy="Not linked to a requirement." emptyBecomes="Not linked to a task." />
-      <p className="note">Only metadata is shown here. Files themselves belong in object storage, not in the browser.</p>
+      {links.gaps.task && <p className="gap-list"><span className="gap">No task yet</span></p>}
     </DetailPanel>
   )
 }
@@ -265,13 +237,12 @@ export function ChangePanel({ change, onClose }) {
     <DetailPanel title={change.summary} kicker={`Change · ${get('project', change.projectId).name}`} onClose={onClose}
       actions={<PreviewAction label={change.reviewed ? "Mark not reviewed" : "Mark reviewed"} variant="primary" record={change} />}>
       <div className="chip-list">{change.reviewed ? <Flag name="Reviewed" /> : <StatusBadge domain="change" status="Recorded" />}</div>
-      <Fields items={[['When', <time dateTime={change.at} key="t">{change.at.replace('T', ' ').slice(0, 16)}</time>], ['Affected', `${change.recordType}: ${recordTitle(change.recordType, change.recordId)}`], ['Versions', change.toVersion != null ? `v${change.fromVersion} → v${change.toVersion}` : null]]} />
+      <Fields items={[['When', <time dateTime={change.at} key="t">{change.at.replace('T', ' ').slice(0, 16)}</time>], ['Affected', `${change.recordType}: ${recordTitle(change.recordType, change.recordId)}`]]} />
       <LensBlock
         why={[...change.taskIds.map((id) => <RelationChip type="Task" id={id} key={id} />), ...change.requirementIds.map((id) => <RelationChip type="Requirement" id={id} label={reqLabel(id)} key={id} />)]}
         becomes={[<RelationChip type={change.recordType} id={change.recordId} key="r" />]}
         emptyWhy="No linked work." emptyBecomes=""
       />
-      {change.diff && <a className="button button--small button--secondary" href={`/projects/${change.projectId}?view=history&mode=compare&rev=${change.id}`}>Open comparison</a>}
     </DetailPanel>
   )
 }

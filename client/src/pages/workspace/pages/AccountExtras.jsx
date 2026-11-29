@@ -72,7 +72,7 @@ export function YourData() {
 }
 
 function YourDataCards({ workspaceName }) {
-  const [usage] = useLoad('/files/usage')
+  const [usage] = useLoad('/notes/usage')
   const [name, setName] = useState(workspaceName)
   const [saved, setSaved] = useState(workspaceName)
   const [confirm, setConfirm] = useState({ open: false, password: '', text: '', error: '', busy: false })
@@ -92,8 +92,8 @@ function YourDataCards({ workspaceName }) {
   return (
     <>
       <section className="settings-card" aria-labelledby="acc-data"><h2 id="acc-data">Your data</h2>
-        <p>Everything lives in the database and uploads folder on the computer running Tsumugi.</p>
-        {usage && !Array.isArray(usage) && <p className="muted">{usage.fileCount} uploaded file{usage.fileCount === 1 ? '' : 's'} · {formatBytes(usage.usedBytes) === '—' ? '0 KB' : formatBytes(usage.usedBytes)} of {formatBytes(usage.limitBytes)} used</p>}
+        <p>Everything lives in the database on the computer running Tsumugi.</p>
+        {usage && !Array.isArray(usage) && <p className="muted">{usage.count} of {usage.countLimit} notes · {usage.usedBytes ? formatBytes(usage.usedBytes) : '0 KB'} of {formatBytes(usage.limitBytes)} of note text used · {formatBytes(usage.accountBytes)} of {formatBytes(usage.accountLimitBytes)} for everything you have written</p>}
         <div className="ws-form__row">
           <a className="button button--small button--secondary" href="/api/v1/me/export" download>Download all my data (JSON)</a>
           <a className="button button--small button--secondary" href="/api/v1/calendar.ics" download>Download my calendar (.ics)</a>
@@ -104,7 +104,7 @@ function YourDataCards({ workspaceName }) {
         </form>
       </section>
       <section className="settings-card" aria-labelledby="acc-delete"><h2 id="acc-delete">Delete account</h2>
-        <p>This permanently deletes your account, projects, files, and history. It cannot be undone. Download your data first if you want a copy.</p>
+        <p>This permanently deletes your account, projects, notes, and history. It cannot be undone. Download your data first if you want a copy.</p>
         {!confirm.open ? <button className="button button--small button--secondary" type="button" onClick={() => setConfirm((c) => ({ ...c, open: true }))}>Delete my account…</button> : (
           <form onSubmit={remove} className="ws-form">
             <label className="field"><span>Your password</span><input type="password" autoComplete="current-password" value={confirm.password} onChange={(e) => setConfirm((c) => ({ ...c, password: e.target.value }))} required /></label>

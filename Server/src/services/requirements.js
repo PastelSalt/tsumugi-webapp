@@ -1,7 +1,8 @@
 import { unprocessable } from '../errors.js'
-import { CounterModel, MilestoneModel, RequirementModel } from '../models.js'
+import { CounterModel, LinkModel, MilestoneModel, RequirementModel } from '../models.js'
 import { named, recordChange } from './changes.js'
 import { checkMilestone, loadOne, loadProject, newId, scope } from './common.js'
+import { checkCount, checkStorage, linkLimit } from './limits.js'
 import { removeLinksFor, replaceLinks } from './links.js'
 
 export const listRequirements = (ctx, { projectId } = {}) => RequirementModel.find(scope(ctx, projectId ? { projectId } : {})).sort({ key: 1 }).lean()
@@ -18,19 +19,20 @@ function checkRules(status, verified, acceptance) {
   if (verified && status !== 'Met') throw unprocessable('requirement.not_met', 'Only a requirement that is Met can be verified.')
 }
 
-async function syncLinks(ctx, req, { taskIds, fileIds }) {
+async function syncLinks(ctx, req, { taskIds }) {
   if (taskIds) await replaceLinks(ctx, { projectId: req.projectId, relation: 'implements', type: 'Requirement', id: req._id, otherType: 'Task', otherIds: taskIds })
-  if (fileIds) await replaceLinks(ctx, { projectId: req.projectId, relation: 'satisfies', type: 'Requirement', id: req._id, otherType: 'File', otherIds: fileIds })
 }
 
 export async function createRequirement(ctx, input) {
   const project = await loadProject(ctx, input.projectId, { write: true })
-  const { taskIds, fileIds, ...fields } = input
+  const { taskIds, ...fields } = input
   const milestoneId = await checkMilestone(ctx, MilestoneModel, project._id, fields.milestoneId)
   const acceptance = fields.acceptance ?? []
   checkRules(fields.status ?? 'Open', fields.verified ?? false, acceptance)
+  await checkStorage(ctx, fields)
+  if (taskIds?.length) await checkCount(ctx, LinkModel, linkLimit(new Set(taskIds).size))
   const req = await RequirementModel.create({ ...fields, acceptance, milestoneId, key: await nextKey(project._id), workspaceId: ctx.workspaceId })
-  await syncLinks(ctx, req, { taskIds, fileIds })
+  await syncLinks(ctx, req, { taskIds })
   await recordChange(ctx, { projectId: project._id, recordType: 'Requirement', recordId: req._id, action: 'created', summary: `Added ${req.key}: ${named(req.title)}`, requirementIds: [req._id] })
   return req.toObject()
 }
@@ -38,7 +40,7 @@ export async function createRequirement(ctx, input) {
 export async function updateRequirement(ctx, id, patch) {
   const req = await loadOne(ctx, RequirementModel, id, 'That requirement')
   await loadProject(ctx, req.projectId, { write: true })
-  const { taskIds, fileIds, ...set } = patch
+  const { taskIds, ...set } = patch
   if (set.milestoneId !== undefined) set.milestoneId = await checkMilestone(ctx, MilestoneModel, req.projectId, set.milestoneId)
   const acceptance = set.acceptance ?? req.acceptance
   let status = set.status ?? req.status
@@ -48,14 +50,15 @@ export async function updateRequirement(ctx, id, patch) {
   if (set.acceptance && status === 'Met' && set.status === undefined && acceptance.some((c) => !c.met)) { status = 'Open'; verified = false; reopened = true }
   if (status === 'Open') verified = false
   checkRules(status, verified, acceptance)
+  await checkStorage(ctx, Object.fromEntries(['title', 'description', 'acceptance'].filter((k) => set[k] !== undefined).map((k) => [k, set[k]])), req)
   Object.assign(set, { status, verified })
+  await syncLinks(ctx, req, { taskIds }) // first, so a refused link changes nothing
   const updated = await RequirementModel.findOneAndUpdate(scope(ctx, { _id: id }), { $set: set }, { returnDocument: 'after' }).lean()
-  await syncLinks(ctx, req, { taskIds, fileIds })
   const label = `${req.key}`
   const summary = status !== req.status ? (status === 'Met' ? `Marked ${label} as met` : `Reopened ${label}${reopened ? ' because a criterion is open' : ''}`)
     : verified !== req.verified ? (verified ? `Verified ${label}` : `Removed verification from ${label}`)
     : set.title && set.title !== req.title ? `Renamed ${label}`
-    : taskIds || fileIds ? `Changed what ${label} is linked to` : null
+    : taskIds ? `Changed what ${label} is linked to` : null
   if (summary) await recordChange(ctx, { projectId: req.projectId, recordType: 'Requirement', recordId: req._id, summary, requirementIds: [req._id] })
   return updated
 }

@@ -413,3 +413,19 @@ This file records actions made in the repository. Entries are chronological; eac
 
 - **Coded** the first slice of the mobile update in `../tsumugi-mobile` using `docs/PLAN-D-01.md` (owner: "we can start with coding the mobile"): networking foundation, sign-in and sign-up, live workspace, task writes with Undo, New project, sign-out; the demo stays offline. Details are in the mobile repo's `LOG.md`. The mobile repository's changes are **not committed** (only the website repo was asked to be committed).
 - **Added** `docs/PLAN-D-01.md` section 22 (what was built, what was checked, what is still preview-only, backend findings, new item D-01-O). **Validation:** mobile `flutter analyze` clean, 271 tests pass (2 live-server tests skipped by default; run and passed against this backend), debug APK builds. No website code changed.
+
+## 2026-11-29 (plan: notes instead of files, Resync features)
+
+- **Requested** by the owner: stop file and image uploads (running costs), turn the Library into a personal notepad that can be tied to a project or stand alone, and bring in the features of the owner's Resync project while keeping Tsumugi's look.
+- **Added** `docs/PLAN-E-01.md` (draft for review, nine decisions in section 2) and its `CODEMAP.md` row. Read Resync's documents, schema, and task rules; it was not changed. **No code changed.**
+
+## 2026-11-29 (built: notes instead of files, Resync features)
+
+- **Approved** by the owner: every recommendation in `docs/PLAN-E-01.md`; build it all.
+- **Server:** added notes (model, routes, revision check, export, usage), per-account limits (`services/limits.js`: projects, tasks, notes, links, progress updates, 10 MB of writing), history and activity trimming, a daily purge, the `SIGNUPS_OPEN` switch, task start dates, prerequisites, progress updates, link, CSV export, and `npm run migrate:notes`. Removed files, documents, uploads, `multer`, and `diff`.
+- **Web:** Notes page and editor with autosave; project Notes tab; Work as List / Chart / Month / Both with dragging, Next up, and Key; week strip on Home; end-date warning; storage figures in Account; web app manifest and icons; Library screens removed. New styles `notes.css` and `gantt.css`; logic tests in `client/test/`, added to `npm test` and CI.
+- **Corrected** the plan's cost estimate: a full account could far exceed the estimated 13 MB, so a 10 MB account cap and a 10,000-link limit were added.
+- **Data on this computer:** ran `npm run migrate:notes -- --apply` (12 notes created; backup in `Server/backups/`). `--drop-old` was not run. Two backups written by an early version of the migration test were deleted after checking they held only test records.
+- **Docs:** user guide, README files, CODEMAP, CONTEXT, specs note, legal drafts, plan status notes, PLAN-C-01 (C1-04 closed; C1-30, C1-31 added), PLAN-D-01 section 23, samples.
+- **Mobile:** updated in `../tsumugi-mobile` (see its log).
+- **Validation:** server 61 tests pass, lint 0 errors (2 older warnings); web 15 tests, lint, and build pass; browser check of demo and signed-in flows at desktop and phone widths on a throwaway database; mobile analyzer clean, 271 tests and both live-server tests pass, debug APK builds. Not checked on a phone, with a screen reader, or as a release build. Committed on the branch `notes-and-planning`.

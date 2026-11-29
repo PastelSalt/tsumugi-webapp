@@ -123,7 +123,7 @@ describe('requirements and links', () => {
     expect(r2.key).toBe('REQ-002')
   })
 
-  it('links tasks, requirements, and files in both directions and rejects cross-project links', async () => {
+  it('links tasks and requirements in both directions and rejects cross-project links', async () => {
     const a = await signUp()
     const p1 = await makeProject(a, { name: 'One', templateKind: 'blank' })
     const p2 = await makeProject(a, { name: 'Two', templateKind: 'blank' })
@@ -139,69 +139,16 @@ describe('requirements and links', () => {
     expect((await a.get(`${api}/requirements/${req.id}`)).body.data.taskIds).toEqual([])
   })
 
-  it('computes coverage gaps: a Final file closes the file gap, a task closes the task gap', async () => {
+  it('computes coverage gaps: a task closes the gap, and complete means Met and verified', async () => {
     const a = await signUp()
     const p = await makeProject(a)
     const req = (await a.post(`${api}/requirements`).send({ projectId: p.id, title: 'R' })).body.data
     let cov = (await a.get(`${api}/insights`)).body.data.coverage
-    expect(cov).toMatchObject({ total: 1, withGaps: 1, missingTask: 1, missingFile: 1 })
+    expect(cov).toEqual({ total: 1, complete: 0, withGaps: 1, missingTask: 1 })
     await a.post(`${api}/tasks`).send({ projectId: p.id, title: 'T', requirementIds: [req.id] })
-    const doc = (await a.post(`${api}/documents`).send({ projectId: p.id, title: 'Spec', body: '# hi' })).body.data
-    await a.patch(`${api}/documents/${doc.id}`).send({ requirementIds: [req.id] })
-    await a.post(`${api}/documents/${doc.id}/finalize`)
+    await a.patch(`${api}/requirements/${req.id}`).send({ status: 'Met', verified: true })
     cov = (await a.get(`${api}/insights`)).body.data.coverage
-    expect(cov).toMatchObject({ withGaps: 0, missingTask: 0, missingFile: 0 })
-  })
-})
-
-describe('library', () => {
-  it('versions documents, guards stale saves, diffs, restores, and protects Final', async () => {
-    const a = await signUp()
-    const p = await makeProject(a)
-    const doc = (await a.post(`${api}/documents`).send({ projectId: p.id, title: 'Brief', body: '# Brief\n- one\n' })).body.data
-    expect(doc.version).toBe(1)
-    const v2 = (await a.patch(`${api}/documents/${doc.id}`).send({ body: '# Brief\n- one\n- two\n', baseVersion: 1, summary: 'Added two' })).body.data
-    expect(v2.version).toBe(2)
-    const stale = await a.patch(`${api}/documents/${doc.id}`).send({ body: 'overwrite', baseVersion: 1 })
-    expect(stale.status).toBe(412)
-    expect(stale.body.error.details.current.version).toBe(2)
-    const diff = (await a.get(`${api}/documents/${doc.id}/diff?from=1&to=2`)).body.data
-    expect(diff.some((l) => l.mark === '+' && l.text === '- two')).toBe(true)
-    const restored = (await a.post(`${api}/documents/${doc.id}/versions/1/restore`)).body.data
-    expect(restored.version).toBe(3)
-    expect(restored.body).toBe('# Brief\n- one\n')
-    expect((await a.get(`${api}/documents/${doc.id}/versions`)).body.data).toHaveLength(3)
-    await a.post(`${api}/documents/${doc.id}/finalize`)
-    const locked = await a.patch(`${api}/documents/${doc.id}`).send({ body: 'edit', baseVersion: 3 })
-    expect(locked.status).toBe(409)
-    expect((await a.get(`${api}/documents/${doc.id}/export`)).text).toContain('# Brief')
-    const history = (await a.get(`${api}/changes?projectId=${p.id}`)).body.data
-    expect(history.find((c) => c.fromVersion === 1 && c.toVersion === 2).diff).toBeDefined()
-  })
-
-  it('uploads, lists, downloads, and deletes files; rejects bad types; hides other users’ files', async () => {
-    const a = await signUp('a@example.com')
-    const b = await signUp('b@example.com')
-    const p = await makeProject(a)
-    const up = await a.post(`${api}/files`).field('projectId', p.id).field('tags', 'Draft, notes').attach('file', Buffer.from('hello world'), 'notes.txt')
-    expect(up.status).toBe(201)
-    expect(up.body.data).toMatchObject({ kind: 'document', ext: 'txt', bytes: 11, tags: ['draft', 'notes'] })
-    expect(up.body.data.storageKey).toBeUndefined()
-    const dl = await a.get(`${api}/files/${up.body.data.id}/download`)
-    expect(dl.status).toBe(200)
-    expect(dl.headers['content-disposition']).toMatch(/attachment/)
-    expect((await b.get(`${api}/files/${up.body.data.id}/download`)).status).toBe(404)
-    const bad = await a.post(`${api}/files`).field('projectId', p.id).attach('file', Buffer.from('<script>'), 'evil.html')
-    expect(bad.status).toBe(422)
-    expect(bad.body.error.code).toBe('file.type_not_allowed')
-    const link = await a.post(`${api}/files/links`).send({ projectId: p.id, name: 'Repo', url: 'https://github.com/x/y' })
-    expect(link.body.data).toMatchObject({ kind: 'link', host: 'github.com' })
-    expect((await a.post(`${api}/files/links`).send({ projectId: p.id, name: 'x', url: 'javascript:alert(1)' })).status).toBe(400)
-    const patched = (await a.patch(`${api}/files/${up.body.data.id}`).send({ isFinal: true })).body.data
-    expect(patched.isFinal).toBe(true)
-    expect((await a.get(`${api}/library?projectId=${p.id}`)).body.data).toHaveLength(2)
-    expect((await a.delete(`${api}/files/${up.body.data.id}`)).status).toBe(204)
-    expect((await a.get(`${api}/library?projectId=${p.id}`)).body.data).toHaveLength(1)
+    expect(cov).toEqual({ total: 1, complete: 1, withGaps: 0, missingTask: 0 })
   })
 })
 

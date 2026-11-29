@@ -13,11 +13,11 @@ Related: [PLAN-B-00 open questions (section 13)](plan/backend/PLAN-B-00.md#13-op
 
 | Group | Items | Blocks |
 | --- | --- | --- |
-| A. Accounts and services only you can create | C1-01 to C1-06 | Email, deployment, file storage, hosting |
+| A. Accounts and services only you can create | C1-01 to C1-06 | Email, deployment, hosting |
 | B. Decisions only you can make | C1-07 to C1-13 | Region, retention, sign-in options, sharing, workspaces |
-| C. Legal and public-release tasks | C1-14 to C1-18 | Making the repository public, publishing the legal pages |
+| C. Legal and public-release tasks | C1-14 to C1-18, C1-30 | Making the repository public, publishing the legal pages |
 | D. Checks that need real people or devices | C1-19 to C1-22 | Confidence in accessibility and usability |
-| E. Optional choices (defaults are fine) | C1-23 to C1-26 | Nothing; I can proceed with the default |
+| E. Optional choices (defaults are fine) | C1-23 to C1-26, C1-31 | Nothing; I can proceed with the default |
 | F. Mobile app (Flutter) | C1-27 (settled), C1-28, C1-29 | Connecting the Android app to the backend, notifications, store release |
 
 ---
@@ -49,11 +49,8 @@ I cannot create accounts, accept terms, add payment methods, or enter credential
 - **Default if unanswered:** Vercel Hobby plus Atlas free tier for a preview environment only; production waits for the decisions in C1-04 and C1-07.
 - **Then I will:** add the Vercel configuration and serverless entry point, the preview and production environment settings, migrations and index scripts, scheduled cleanup, and write the runbook.
 
-### C1-04 🟡 Object storage for uploaded files
-- **Blocks:** files in the hosted version (PLAN-B-10). Locally, files already work on this computer's disk.
-- **You need to:** choose a provider (default: Cloudflare R2; alternatives: Amazon S3, Backblaze B2, Supabase Storage) and create a **private** bucket for preview and one for production.
-- **You need to decide:** the storage allowance per person (current default 1 GB) and the largest file (current default 100 MB). PLAN-B-00 Q3.
-- **Then I will:** replace local-disk storage with presigned uploads and downloads, add upload verification and cleanup, and set the bucket rules.
+### C1-04 ✅ Object storage for uploaded files (closed 2026-11-29: not needed)
+- Tsumugi no longer accepts uploads ([PLAN-E-01](PLAN-E-01.md)), so no storage provider or bucket is needed.
 
 ### C1-05 🟡 Error tracking, logs, and uptime monitoring
 - **Blocks:** knowing when production breaks (PLAN-B-16 section 9).
@@ -80,7 +77,8 @@ I cannot create accounts, accept terms, add payment methods, or enter credential
 - **Blocks:** the final Privacy Policy wording and the cleanup jobs. PLAN-B-00 Q7.
 - **You need to decide:**
   - Deleted items: currently **30 days** in Recently deleted.
-  - Sign-in and activity records: currently kept until the account is deleted.
+  - Sign-in and activity records: currently **90 days**.
+  - History entries: currently the **newest 1,000** per account.
   - Server logs: suggested 30 days.
   - Database backups: suggested 35 days.
   - Account deletion: currently **immediate** (no grace period). Do you want a grace period (the plan suggested 14 days) so a mistaken deletion can be undone?
@@ -140,6 +138,13 @@ Nothing here is legal advice; these need a person with the right authority, and 
 
 ---
 
+### C1-30 🔴 Confirm that Resync's logic may be reused
+- **Blocks:** making the repository or the site public (C1-18).
+- **Why:** Tsumugi's chart math, drag handling, and prerequisite rules were rewritten from **Resync**, a private repository built with your group. Tsumugi is MIT licensed and meant to be public. No names, data, or backups were copied.
+- **You need to:** ask the group, and tell me the answer. If they say no, I will rewrite those parts from the behavior described in [PLAN-E-01](PLAN-E-01.md) or remove them.
+
+---
+
 ## D. Checks that need real people or devices
 
 These are listed in the frontend plans and testing checklist; I cannot do them for you.
@@ -168,6 +173,12 @@ These are listed in the frontend plans and testing checklist; I cannot do them f
 | C1-24 | Whether to convert the server to **TypeScript** now or later | Later (recorded in PLAN-B-01) |
 | C1-25 | Whether to add an **OpenAPI** document and generated API docs | Yes, when you say go; needs no input |
 | C1-26 | Whether to build **team accounts** next, after deployment | Separate matter, as you decided; PLAN-B-18 stays a design |
+
+---
+
+### C1-31 🟢 Remove the old Library data
+- The documents and saved links on this computer were copied into notes. The old records are still in the local database.
+- **You need to:** open your notes and check them. When satisfied, run `npm run migrate:notes -- --drop-old` (it writes a backup first), or tell me to.
 
 ---
 
@@ -206,7 +217,7 @@ For completeness, the work I can still do alone, in the order I would do it, so 
 2. A CSRF token and a persistent rate limiter.
 3. Moving the UI's derived numbers (progress, health, coverage) onto the server so there is one source.
 4. TanStack Query in the client and a clearer "signed out" experience.
-5. Move and restore actions in the UI for tasks and files, and bulk selection.
+5. Move and restore actions in the UI for tasks, and bulk selection.
 6. Reminders and an in-app notifications list (no email needed), using a local job runner.
 7. Accessibility fixes from anything you find in C1-19 and C1-20.
 
@@ -220,3 +231,5 @@ When you decide an item, tell me the item number and the decision. I will: (1) m
 | --- | --- | --- |
 | C1-27 (part) | The demo stays on both web and mobile, permanently, including in production | 2026-11-16 |
 | C1-27 (rest) | The mobile app may use the network (and local storage) after sign-in; the demo path stays offline | 2026-11-16 |
+| C1-04 | Closed: no uploads, so no object storage | 2026-11-29 |
+| PLAN-E-01 calls 1 to 9 | All recommendations accepted (reuse of Resync still to confirm, C1-30) | 2026-11-29 |

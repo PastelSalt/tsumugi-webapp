@@ -1,5 +1,7 @@
 # PLAN-B-00 — Tsumugi Backend Master Plan
 
+> **Changed by [PLAN-E-01](../../PLAN-E-01.md) (2026-11-29):** files, documents, and object storage are removed (modules 10 and 11 are replaced by notes); tasks gained planning fields; every account has storage limits; decision D-08 (presigned uploads) no longer applies.
+
 ## Plan status
 
 **Revision:** 1 — initial master plan
@@ -72,7 +74,7 @@ Decisions are numbered so modules can cite them. Status is **Decided** (apply no
 | D-05 | **Server-side sessions in MongoDB, opaque token in an `HttpOnly; Secure; SameSite=Lax` cookie** | Decided | Matches the demo's recorded decision (task "Choose session strategy": server-side sessions with secure cookies → simple revocation, no tokens in browser storage). Works on serverless because state lives in the database. |
 | D-06 | **Password hashing with Argon2id** (`@node-rs/argon2`, prebuilt binaries); `node:crypto` scrypt as fallback if a platform cannot load it | Default | Argon2id is the current OWASP recommendation; prebuilt binaries avoid native build problems on Vercel. |
 | D-07 | **REST + JSON** under `/api/v1`, resource-oriented, cursor pagination | Decided | Simple, cacheable, testable; matches TanStack Query style. GraphQL is rejected as unnecessary complexity. |
-| D-08 | **Object storage: S3-compatible bucket (Cloudflare R2 by default), browser uploads directly via presigned URLs**; MongoDB stores metadata only | Decided | Vercel Functions cap request bodies at about 4.5 MB; binary files must never pass through the API. R2 has no egress fee. Any S3-compatible provider can be swapped in through env vars. |
+| D-08 | Presigned uploads to R2/S3 | No uploads at all (removed 2026-11-29, PLAN-E-01) | — |
 | D-09 | **Public IDs are 24-character ObjectId strings**; requirements also get a human key `REQ-###` unique per project; projects get a unique-per-workspace `slug` | Decided | Stable, non-guessable-enough combined with authorization, and friendly keys where people read them. The demo's readable IDs (`project-garden`, `t1`) are fixture-only. |
 | D-10 | **Dates:** calendar dates (`due`, `start`, `end`) are `YYYY-MM-DD` strings interpreted in the **user's stored time zone**; instants (`createdAt`, `at`) are UTC ISO-8601 | Decided | Avoids the classic off-by-one-day bug; the demo already uses date-only strings. |
 | D-11 | **Every record carries `workspaceId`; every query is scoped by it** through one data-access helper | Decided | Gives the team-workspace seam (`canAccess()` from CONTEXT.md "Known gaps") for free and makes cross-tenant leaks testable. |
@@ -101,12 +103,12 @@ Every module has its own plan with data model, endpoints, rules, edge cases, tes
 | [PLAN-B-07](PLAN-B-07.md) | Milestones | 06 | 3 |
 | [PLAN-B-08](PLAN-B-08.md) | Tasks and subtasks | 06, 07 | 3 |
 | [PLAN-B-09](PLAN-B-09.md) | Requirements and acceptance criteria | 06, 07, 08 | 4 |
-| [PLAN-B-10](PLAN-B-10.md) | Files and object storage | 06, 12 (links) | 5 |
-| [PLAN-B-11](PLAN-B-11.md) | Documents (Markdown, versions) | 06, 10 | 5 |
+| [PLAN-B-10](PLAN-B-10.md) | ⛔ Replaced (2026-11-29) | No file uploads or storage; see [PLAN-E-01](../../PLAN-E-01.md). |
+| [PLAN-B-11](PLAN-B-11.md) | ⛔ Replaced (2026-11-29) | Documents became notes; see [PLAN-E-01](../../PLAN-E-01.md). |
 | [PLAN-B-12](PLAN-B-12.md) | Changes, links, and traceability | 03, 08, 09, 11 | 6 |
 | [PLAN-B-13](PLAN-B-13.md) | Home, Insights, and search (derived metrics) | 06–12 | 7 |
 | [PLAN-B-14](PLAN-B-14.md) | Security and privacy (cross-cutting) | all | 1 → 7 |
-| [PLAN-B-15](PLAN-B-15.md) | Testing and quality (cross-cutting) | all | 1 → 7 |
+| [PLAN-B-15](PLAN-B-15.md) | 🟡 Partly done (MVP) | An integration suite (61 server tests, 15 web logic tests) plus the authorization contract runs offline, and CI runs it. |
 | [PLAN-B-16](PLAN-B-16.md) | Deployment, operations, and observability | 01 | 1, 7 |
 | [PLAN-B-17](PLAN-B-17.md) | Frontend integration and fixture migration | 02, then each module | 3 → 7 |
 | [PLAN-B-18](PLAN-B-18.md) | Teams and collaboration (future design) | 05, 12, 14 | Later |
@@ -411,10 +413,10 @@ The ordering within a phase follows section 4's dependency column. The first end
 | D-05 | Server-side sessions, opaque cookie | As planned | — |
 | D-06 | Argon2id | scrypt (`node:crypto`, the planned fallback) | Deployment |
 | D-08 | Presigned uploads to R2/S3 | Upload through the API to local disk, with content checks and a 1 GB quota | Deployment |
-| D-13 | Soft delete + purge job | Soft delete everywhere, restore for every kind, purge of anything older than 30 days (and its files) at server start | A scheduled job when deployed |
+| D-13 | Soft delete + purge job | Soft delete everywhere, restore for every kind, purge of anything older than 30 days at server start and daily | A scheduled job when deployed |
 | D-14 | Links as edges | As planned | — |
 | D-15 | Derived values on the server | Server functions, definitions, and endpoints exist; the UI still derives from the snapshot | Cut over (PLAN-B-13/17) |
 | D-16 | npm workspaces | Root scripts that call `Server/` and `client/` | Optional |
 | D-17 | Vercel Functions | Not started | Deployment phase |
 
-**Known limitations of the MVP:** no email (no password recovery or verification); a single local `mongod` has no transactions, so multi-record deletes and change recording are not atomic (the integrity checker finds and repairs the damage if a crash ever causes it); rate limits are in memory; files live on local disk; the whole workspace is sent as one snapshot for the UI; no OpenAPI document, idempotency keys, or `If-Match` yet.
+**Known limitations of the MVP:** no email (no password recovery or verification); a single local `mongod` has no transactions, so multi-record deletes and change recording are not atomic (the integrity checker finds and repairs the damage if a crash ever causes it); rate limits are in memory; the whole workspace is sent as one snapshot for the UI; no OpenAPI document, idempotency keys, or `If-Match` yet.

@@ -18,6 +18,8 @@ const record = (fields, { timestamps = true } = {}) => {
   return schema
 }
 
+// A dated progress note on a task (PLAN-E-01 section 10).
+const update = new Schema({ body: { type: String, required: true, maxlength: 1000 }, at: { type: Date, required: true } }, opts)
 const subtask = new Schema({ text: { type: String, required: true, maxlength: 200 }, done: { type: Boolean, default: false } }, opts)
 const criterion = new Schema({ text: { type: String, required: true, maxlength: 300 }, met: { type: Boolean, default: false } }, opts)
 
@@ -97,19 +99,25 @@ const Task = record({
   projectId: oid('Project', { required: true }),
   milestoneId: oid('Milestone', { default: null }),
   title: { type: String, required: true, maxlength: 200 },
-  notes: { type: String, default: '', maxlength: 20000 },
+  notes: { type: String, default: '', maxlength: 20000 }, // new text is limited to LIMITS.notes by the service
   status: { type: String, enum: ['To do', 'Doing', 'Done'], default: 'To do' },
   priority: { type: String, enum: ['normal', 'high'], default: 'normal' },
+  start: { type: String, default: null },
   due: { type: String, default: null },
   blocked: { type: Boolean, default: false },
   completedAt: Date,
   subtasks: [subtask],
+  // Tasks of the same project to finish first. Links to deleted tasks are kept and hidden.
+  prerequisiteIds: [{ type: Schema.Types.ObjectId }],
+  updates: [update],
+  link: { type: String, default: '', maxlength: 2000 },
   order: { type: Number, default: 0 },
   recurrence: { type: new Schema({ freq: { type: String, enum: ['daily', 'weekly', 'monthly', 'yearly'], required: true }, interval: { type: Number, min: 1, max: 30, default: 1 } }, { ...opts, _id: false }), default: null },
   seriesId: { type: Schema.Types.ObjectId, default: null },
 })
 Task.index({ workspaceId: 1, projectId: 1, status: 1, due: 1 })
 Task.index({ workspaceId: 1, status: 1, due: 1 })
+Task.index({ workspaceId: 1, prerequisiteIds: 1 })
 
 const Requirement = record({
   projectId: oid('Project', { required: true }),
@@ -124,70 +132,40 @@ const Requirement = record({
 })
 Requirement.index({ workspaceId: 1, projectId: 1, key: 1 })
 
-const File = record({
-  projectId: oid('Project', { required: true }),
-  name: { type: String, required: true, maxlength: 200 },
-  kind: { type: String, enum: ['document', 'image', 'media', 'data', 'link'], default: 'document' },
-  ext: { type: String, default: '' },
-  mime: { type: String, default: '' },
+/** A personal note (PLAN-E-01). Text only. It may belong to a project or stand alone (projectId null). */
+const Note = record({
+  projectId: oid('Project', { default: null }),
+  title: { type: String, required: true, maxlength: 200 },
+  body: { type: String, default: '', maxlength: 50_000 },
   bytes: { type: Number, default: 0 },
   tags: [{ type: String, maxlength: 30 }],
-  description: { type: String, default: '', maxlength: 2000 },
-  isFinal: { type: Boolean, default: false },
-  milestoneId: oid('Milestone', { default: null }),
-  storageKey: { type: String, default: null },
-  url: { type: String, default: null },
-  host: { type: String, default: null },
+  pinned: { type: Boolean, default: false },
+  revision: { type: Number, default: 1 },
 })
-File.index({ workspaceId: 1, projectId: 1, updatedAt: -1 })
-
-const Doc = record({
-  projectId: oid('Project', { required: true }),
-  title: { type: String, required: true, maxlength: 200 },
-  status: { type: String, enum: ['Draft', 'Final'], default: 'Draft' },
-  tags: [{ type: String, maxlength: 30 }],
-  description: { type: String, default: '', maxlength: 2000 },
-  milestoneId: oid('Milestone', { default: null }),
-  currentVersion: { type: Number, default: 1 },
-  body: { type: String, default: '' },
-  bodyBytes: { type: Number, default: 0 },
-})
-Doc.index({ workspaceId: 1, projectId: 1, updatedAt: -1 })
-
-const DocVersion = new Schema(
-  {
-    workspaceId: oid('Workspace', { required: true }),
-    documentId: oid('Doc', { required: true }),
-    version: { type: Number, required: true },
-    body: { type: String, default: '' },
-    summary: { type: String, default: '', maxlength: 200 },
-  },
-  { ...opts, timestamps: { createdAt: true, updatedAt: false } },
-)
-DocVersion.index({ documentId: 1, version: 1 }, { unique: true })
+Note.index({ workspaceId: 1, deletedAt: 1, pinned: -1, updatedAt: -1 })
+Note.index({ workspaceId: 1, projectId: 1, updatedAt: -1 })
 
 const Change = record(
   {
     projectId: oid('Project', { required: true }),
     at: { type: Date, required: true },
     summary: { type: String, required: true, maxlength: 240 },
-    recordType: { type: String, enum: ['Project', 'Milestone', 'Task', 'Requirement', 'File'], required: true },
+    recordType: { type: String, enum: ['Project', 'Milestone', 'Task', 'Requirement'], required: true },
     recordId: { type: Schema.Types.ObjectId, required: true },
     action: { type: String, default: 'updated' },
     reviewed: { type: Boolean, default: false },
-    fromVersion: Number,
-    toVersion: Number,
   },
   { timestamps: false },
 )
 Change.index({ workspaceId: 1, projectId: 1, at: -1 })
+Change.index({ workspaceId: 1, at: -1 })
 
 const endpoint = { type: { type: String, required: true }, id: { type: Schema.Types.ObjectId, required: true } }
 const Link = new Schema(
   {
     workspaceId: oid('Workspace', { required: true }),
     projectId: oid('Project', { required: true }),
-    relation: { type: String, enum: ['implements', 'satisfies', 'attached', 'affects'], required: true },
+    relation: { type: String, enum: ['implements', 'affects'], required: true },
     a: endpoint,
     b: endpoint,
     deletedAt: { type: Date, default: null },
@@ -214,12 +192,10 @@ export const Models = {
   Milestone: model('Milestone', Milestone),
   Task: model('Task', Task),
   Requirement: model('Requirement', Requirement),
-  File: model('File', File),
-  Doc: model('Doc', Doc),
-  DocVersion: model('DocVersion', DocVersion),
+  Note: model('Note', Note),
   Change: model('Change', Change),
   Link: model('Link', Link),
   Counter: model('Counter', Counter),
   Audit: model('Audit', Audit),
 }
-export const { User: UserModel, Session: SessionModel, Workspace: WorkspaceModel, Project: ProjectModel, Milestone: MilestoneModel, Task: TaskModel, Requirement: RequirementModel, File: FileModel, Doc: DocModel, DocVersion: DocVersionModel, Change: ChangeModel, Link: LinkModel, Counter: CounterModel, Audit: AuditModel } = Models
+export const { User: UserModel, Session: SessionModel, Workspace: WorkspaceModel, Project: ProjectModel, Milestone: MilestoneModel, Task: TaskModel, Requirement: RequirementModel, Note: NoteModel, Change: ChangeModel, Link: LinkModel, Counter: CounterModel, Audit: AuditModel } = Models

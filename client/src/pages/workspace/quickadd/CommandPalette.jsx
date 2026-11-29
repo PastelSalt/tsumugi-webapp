@@ -3,8 +3,8 @@ import { Search } from 'lucide-react'
 import Modal from './Modal'
 import { navigate } from '../../../app/router'
 import { modules } from '../nav'
-import { data } from '../data/store'
-import { activeProjects, isDoc, recents } from '../data/selectors'
+import { createNote } from '../data/store'
+import { activeProjects, notesFor, recents } from '../data/selectors'
 
 export default function CommandPalette({ open, onClose, onQuickAdd, onNewProject, onShortcuts }) {
   const [query, setQuery] = useState('')
@@ -14,6 +14,7 @@ export default function CommandPalette({ open, onClose, onQuickAdd, onNewProject
     const go = (to) => () => { onClose(); navigate(to) }
     const base = [
       { id: 'a-quick', group: 'Actions', label: 'Quick add a task', hint: 'Q', run: onQuickAdd },
+      { id: 'a-note', group: 'Actions', label: 'New note', run: async () => { onClose(); const id = await createNote(); if (id) navigate(`/notes?note=${id}`) } },
       { id: 'a-project', group: 'Actions', label: 'New project', run: onNewProject },
       ...modules.map((m) => ({ id: `g-${m.href}`, group: 'Go to', label: m.label, run: go(m.href) })),
       { id: 'g-account', group: 'Go to', label: 'Account', run: go('/account') },
@@ -21,7 +22,7 @@ export default function CommandPalette({ open, onClose, onQuickAdd, onNewProject
       { id: 'g-help', group: 'Go to', label: 'Help', run: go('/help') },
       { id: 'a-shortcuts', group: 'Actions', label: 'Keyboard shortcuts', hint: '?', run: onShortcuts },
       ...activeProjects().map((p) => ({ id: p.id, group: 'Projects', label: p.name, run: go(`/projects/${p.id}`) })),
-      ...data().files.map((f) => ({ id: f.id, group: 'Library', label: f.name, run: go(isDoc(f) ? `/library?doc=${f.id}` : `/library?select=${f.id}`) })),
+      ...notesFor().map((n) => ({ id: n.id, group: 'Notes', label: n.title, run: go(`/notes?note=${n.id}`) })),
     ]
     const q = query.trim().toLowerCase()
     if (!q) {
@@ -43,7 +44,7 @@ export default function CommandPalette({ open, onClose, onQuickAdd, onNewProject
     <Modal open={open} onClose={() => { setQuery(''); setIndex(0); onClose() }} label="Search or jump to" className="ws-modal--palette">
       <div className="palette">
         <div className="quick-field"><Search size={18} aria-hidden="true" />
-          <input autoFocus role="combobox" aria-expanded="true" aria-controls="palette-list" aria-activedescendant={items[active] ? `pal-${items[active].id}` : undefined} aria-label="Search or jump to" autoComplete="off" value={query} onChange={(e) => { setQuery(e.target.value); setIndex(0) }} onKeyDown={onKey} placeholder="Search projects, files, or type a command" />
+          <input autoFocus role="combobox" aria-expanded="true" aria-controls="palette-list" aria-activedescendant={items[active] ? `pal-${items[active].id}` : undefined} aria-label="Search or jump to" autoComplete="off" value={query} onChange={(e) => { setQuery(e.target.value); setIndex(0) }} onKeyDown={onKey} placeholder="Search projects, notes, or type a command" />
         </div>
         <ul id="palette-list" role="listbox" className="palette__list" aria-label="Results">
           {items.map((item, i) => {

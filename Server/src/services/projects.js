@@ -1,9 +1,10 @@
 import { notFound, unprocessable } from '../errors.js'
 import { addDays, localDate } from '../lib/dates.js'
 import { templates } from '../lib/templates.js'
-import { ChangeModel, DocModel, DocVersionModel, FileModel, LinkModel, MilestoneModel, ProjectModel, RequirementModel, TaskModel } from '../models.js'
+import { ChangeModel, LinkModel, MilestoneModel, NoteModel, ProjectModel, RequirementModel, TaskModel } from '../models.js'
 import { recordChange, named } from './changes.js'
 import { loadProject, newId, scope } from './common.js'
+import { checkCount, checkStorage, projectLimit, taskLimit } from './limits.js'
 import { removeLinksFor, restoreLinks } from './links.js'
 
 const TONES = { software: 'blue', creative: 'pink', research: 'lilac', multimedia: 'green', blank: 'yellow' }
@@ -30,6 +31,9 @@ export async function createProject(ctx, input) {
   const template = templates.find((t) => t.kind === (input.templateKind ?? input.kind ?? 'blank')) ?? templates[4]
   const today = localDate(new Date(), ctx.timeZone)
   const phases = input.phases?.length ? input.phases : template.phases
+  await checkCount(ctx, ProjectModel, projectLimit())
+  await checkStorage(ctx, input)
+  if (input.templateKind && template.tasks.length) await checkCount(ctx, TaskModel, { ...taskLimit(), adding: template.tasks.length })
   const project = await ProjectModel.create({
     workspaceId: ctx.workspaceId,
     name: input.name,
@@ -74,6 +78,7 @@ export async function updateProject(ctx, id, patch) {
   if (start && end && end < start) throw unprocessable('project.bad_dates', 'The end date cannot be before the start date.')
   if (patch.archived === true) set.archivedAt = new Date()
   if (unarchiving) set.archivedAt = null
+  await checkStorage(ctx, set, project)
   const updated = await ProjectModel.findOneAndUpdate(scope(ctx, { _id: id }), { $set: set }, { returnDocument: 'after' }).lean()
   const notes = []
   if (set.status && set.status !== project.status) notes.push(`Changed ${named(project.name)} from ${project.status} to ${set.status}`)
@@ -94,7 +99,7 @@ export async function deleteProject(ctx, id) {
   const now = new Date()
   const mark = { deletedAt: now, deletedBatchId: batchId }
   const filter = scope(ctx, { projectId: project._id })
-  await Promise.all([TaskModel, MilestoneModel, RequirementModel, FileModel, DocModel, ChangeModel].map((M) => M.updateMany(filter, mark)))
+  await Promise.all([TaskModel, MilestoneModel, RequirementModel, NoteModel, ChangeModel].map((M) => M.updateMany(filter, mark)))
   await removeLinksFor(ctx, { projectId: project._id }, batchId)
   await ProjectModel.updateOne(scope(ctx, { _id: project._id }), mark)
   return { batchId: String(batchId) }
@@ -113,7 +118,7 @@ export async function restoreProject(ctx, id) {
   const filter = { workspaceId: ctx.workspaceId, deletedBatchId: batchId }
   let slug = project.slug
   if (await ProjectModel.exists(scope(ctx, { slug }))) slug = await uniqueSlug(ctx, project.name)
-  await Promise.all([TaskModel, MilestoneModel, RequirementModel, FileModel, DocModel, ChangeModel].map((M) => M.updateMany(filter, back)))
+  await Promise.all([TaskModel, MilestoneModel, RequirementModel, NoteModel, ChangeModel].map((M) => M.updateMany(filter, back)))
   await restoreLinks(ctx, batchId)
   await ProjectModel.updateOne({ _id: id, workspaceId: ctx.workspaceId }, { ...back, slug })
   return ProjectModel.findById(id).lean()
@@ -125,9 +130,7 @@ export async function purgeDeleted(days = 30) {
   const old = await ProjectModel.find({ deletedAt: { $lt: cutoff } }).lean()
   for (const p of old) {
     const filter = { projectId: p._id }
-    const docs = await DocModel.find(filter).select('_id').lean()
-    await Promise.all([TaskModel, MilestoneModel, RequirementModel, FileModel, DocModel, ChangeModel, LinkModel].map((M) => M.deleteMany(filter)))
-    await DocVersionModel.deleteMany({ documentId: { $in: docs.map((d) => d._id) } })
+    await Promise.all([TaskModel, MilestoneModel, RequirementModel, NoteModel, ChangeModel, LinkModel].map((M) => M.deleteMany(filter)))
     await ProjectModel.deleteOne({ _id: p._id })
   }
   return old.length

@@ -62,26 +62,27 @@ export const milestones = [
 ]
 
 const sub = (...items) => items.map(([text, done]) => ({ text, done }))
+const upd = (id, at, body) => ({ id, at, body })
 const task = (id, projectId, milestoneId, title, notes, status, priority, due, extra = {}) => ({
-  id, projectId, milestoneId, title, notes, status, priority, due, blocked: false, subtasks: [], requirementIds: [], fileIds: [], changeIds: [], ...extra,
+  id, projectId, milestoneId, title, notes, status, priority, due, start: null, blocked: false, subtasks: [], prerequisiteIds: [], updates: [], link: '', requirementIds: [], changeIds: [], ...extra,
 })
 
 export const tasks = [
-  task('t1', 'project-garden', 'm1', 'Review opening scene notes', 'Read the chapter one notes and confirm tone before the review.', 'Doing', 'high', '2026-11-12', { subtasks: sub(['Read the notes', true], ['Mark tone issues', false]), requirementIds: ['REQ-001'], fileIds: ['a-notes'], changeIds: ['r3'] }),
-  task('t2', 'project-garden', 'm1', 'Reconcile character names', 'Check every name against the character bible.', 'To do', 'high', '2026-11-13', { requirementIds: ['REQ-002'] }),
-  task('t3', 'project-garden', 'm3', 'Write character profiles', 'One page per main character: voice, goals, relationships.', 'Doing', 'high', '2026-11-09', { subtasks: sub(['Protagonist', true], ['Rival', true], ['Mentor', false], ['Villain', false]), requirementIds: ['REQ-002'] }),
-  task('t4', 'project-garden', 'm3', 'Collect reference art', 'Gather mood references for each character.', 'Doing', 'normal', '2026-11-11', { fileIds: ['a-moodboard'] }),
+  task('t1', 'project-garden', 'm1', 'Review opening scene notes', 'Read the chapter one notes and confirm tone before the review.', 'Doing', 'high', '2026-11-12', { start: '2026-11-09', link: 'https://github.com/PastelSalt/tsumugi-webapp', updates: [upd('u2', '2026-11-11T18:05:00', 'Two tone issues left in scene two.'), upd('u1', '2026-11-09T09:30:00', 'Started reading the notes.')], subtasks: sub(['Read the notes', true], ['Mark tone issues', false]), requirementIds: ['REQ-001'], changeIds: ['r3'] }),
+  task('t2', 'project-garden', 'm1', 'Reconcile character names', 'Check every name against the character bible.', 'To do', 'high', '2026-11-13', { start: '2026-11-12', prerequisiteIds: ['t3'], requirementIds: ['REQ-002'] }),
+  task('t3', 'project-garden', 'm3', 'Write character profiles', 'One page per main character: voice, goals, relationships.', 'Doing', 'high', '2026-11-09', { start: '2026-11-02', subtasks: sub(['Protagonist', true], ['Rival', true], ['Mentor', false], ['Villain', false]), requirementIds: ['REQ-002'] }),
+  task('t4', 'project-garden', 'm3', 'Collect reference art', 'Gather mood references for each character.', 'Doing', 'normal', '2026-11-11', { start: '2026-11-05' }),
   task('t5', 'project-garden', 'm4', 'Outline chapter two beats', 'List the main story beats for chapter two.', 'To do', 'normal', null),
-  task('t6', 'project-garden', 'm2', 'Lock outline v2', 'Final read-through and sign-off of the outline.', 'Done', 'high', '2026-10-15', { requirementIds: ['REQ-004'], fileIds: ['a-style'], changeIds: ['r8'] }),
-  task('t14', 'project-garden', 'm1', 'Proof chapter one dialogue', 'Read dialogue aloud and fix awkward lines.', 'To do', 'normal', '2026-11-18', { requirementIds: ['REQ-001'], changeIds: ['r2'] }),
-  task('t7', 'tsumugi-api', 'm5', 'Map sign-in states', 'Draw every state from first visit to recovery. Waiting on the session decision.', 'Doing', 'high', '2026-11-16', { blocked: true, subtasks: sub(['List states', true], ['Draw diagram', false]), requirementIds: ['REQ-005'] }),
-  task('t8', 'tsumugi-api', 'm5', 'Choose session strategy', 'Compare cookie and token sessions and write a recommendation.', 'To do', 'high', '2026-11-14', { requirementIds: ['REQ-005'], changeIds: ['r4'] }),
-  task('t10', 'tsumugi-api', 'm5', 'Write auth threat notes', 'List the main threats and mitigations for sign-in.', 'Doing', 'normal', '2026-11-18', { requirementIds: ['REQ-005'], changeIds: ['r7'] }),
-  task('t9', 'tsumugi-api', 'm6', 'Draft schema for projects', 'Fields and relationships for the projects collection.', 'To do', 'normal', '2026-11-25', { requirementIds: ['REQ-007'], fileIds: ['a-schema'] }),
-  task('t11', 'color-and-memory', 'm8', 'Schedule participant sessions', 'Book twelve sessions across three weeks.', 'Doing', 'normal', '2026-11-20', { subtasks: sub(['Send invitations', true], ['Confirm rooms', false]), requirementIds: ['REQ-008'] }),
-  task('t12', 'color-and-memory', 'm8', 'Prepare consent forms', 'Finalize and print consent forms.', 'Done', 'normal', '2026-11-05', { requirementIds: ['REQ-008'], fileIds: ['a-survey'] }),
-  task('t13', 'color-and-memory', 'm8', 'Transcribe first interviews', 'Waiting on a secure storage decision.', 'To do', 'normal', '2026-11-22', { blocked: true, requirementIds: ['REQ-009'], changeIds: ['r5'] }),
-  task('t15', 'atlas-zine', 'm9', 'Archive print files', 'Store final print-ready files.', 'Done', 'normal', '2026-10-01', { fileIds: ['a-export'] }),
+  task('t6', 'project-garden', 'm2', 'Lock outline v2', 'Final read-through and sign-off of the outline.', 'Done', 'high', '2026-10-15', { start: '2026-10-05', requirementIds: ['REQ-004'], changeIds: ['r8'] }),
+  task('t14', 'project-garden', 'm1', 'Proof chapter one dialogue', 'Read dialogue aloud and fix awkward lines.', 'To do', 'normal', '2026-11-18', { start: '2026-11-13', prerequisiteIds: ['t1', 't2'], requirementIds: ['REQ-001'], changeIds: ['r2'] }),
+  task('t7', 'tsumugi-api', 'm5', 'Map sign-in states', 'Draw every state from first visit to recovery. Waiting on the session decision.', 'Doing', 'high', '2026-11-16', { start: '2026-11-06', blocked: true, subtasks: sub(['List states', true], ['Draw diagram', false]), requirementIds: ['REQ-005'] }),
+  task('t8', 'tsumugi-api', 'm5', 'Choose session strategy', 'Compare cookie and token sessions and write a recommendation.', 'To do', 'high', '2026-11-14', { start: '2026-11-09', requirementIds: ['REQ-005'], changeIds: ['r4'] }),
+  task('t10', 'tsumugi-api', 'm5', 'Write auth threat notes', 'List the main threats and mitigations for sign-in.', 'Doing', 'normal', '2026-11-18', { start: '2026-11-10', prerequisiteIds: ['t8'], requirementIds: ['REQ-005'], changeIds: ['r7'] }),
+  task('t9', 'tsumugi-api', 'm6', 'Draft schema for projects', 'Fields and relationships for the projects collection.', 'To do', 'normal', '2026-11-25', { start: '2026-11-20', prerequisiteIds: ['t8'], requirementIds: ['REQ-007'] }),
+  task('t11', 'color-and-memory', 'm8', 'Schedule participant sessions', 'Book twelve sessions across three weeks.', 'Doing', 'normal', '2026-11-20', { start: '2026-11-02', subtasks: sub(['Send invitations', true], ['Confirm rooms', false]), requirementIds: ['REQ-008'] }),
+  task('t12', 'color-and-memory', 'm8', 'Prepare consent forms', 'Finalize and print consent forms.', 'Done', 'normal', '2026-11-05', { start: '2026-11-01', requirementIds: ['REQ-008'] }),
+  task('t13', 'color-and-memory', 'm8', 'Transcribe first interviews', 'Waiting on a secure storage decision.', 'To do', 'normal', '2026-11-22', { start: '2026-11-16', prerequisiteIds: ['t11'], blocked: true, requirementIds: ['REQ-009'], changeIds: ['r5'] }),
+  task('t15', 'atlas-zine', 'm9', 'Archive print files', 'Store final print-ready files.', 'Done', 'normal', '2026-10-01', { start: '2026-09-20' }),
 ]
 
 const crit = (...items) => items.map(([text, met]) => ({ text, met }))
@@ -99,44 +100,29 @@ export const requirements = [
   req('REQ-009', 'color-and-memory', 'Transcripts stored securely', 'Non-functional', 'Open', false, 'm8', 'Interview transcripts are stored with access limited to you.', crit(['Storage location approved', false])),
 ]
 
-const file = (id, projectId, name, kind, ext, bytes, tags, updatedAt, description, extra = {}) => ({ id, projectId, name, kind, ext, bytes, tags, updatedAt, description, requirementIds: [], taskIds: [], milestoneId: null, ...extra })
-const md = (body) => ({ body })
+const note = (id, projectId, title, updatedAt, body, extra = {}) => ({ id, projectId, title, body, tags: [], pinned: false, revision: 1, createdAt: updatedAt, updatedAt, editedAt: `${updatedAt}T09:00:00`, ...extra })
 
-export const files = [
-  file('a-notes', 'project-garden', 'opening-scene-notes.md', 'document', 'md', 18400, ['notes', 'chapter one'], '2026-11-11', 'Working notes for the opening scene.', { taskIds: ['t1'] }),
-  file('a-cover', 'project-garden', 'cover-art-v2.png', 'image', 'png', 2480000, ['cover', 'art'], '2026-11-09', 'Second pass of the cover illustration.'),
-  file('a-style', 'project-garden', 'style-guide.pdf', 'document', 'pdf', 5300000, ['style'], '2026-10-15', 'Approved visual and writing style guide.', { isFinal: true, requirementIds: ['REQ-004'], taskIds: ['t6'] }),
-  file('a-moodboard', 'project-garden', 'moodboard.jpg', 'image', 'jpg', 3100000, ['reference'], '2026-11-11', 'Mood references for the main cast.', { taskIds: ['t4'] }),
-  file('a-theme', 'project-garden', 'theme-sketch.wav', 'media', 'wav', 8900000, ['music'], '2026-11-02', 'Rough sketch of the main theme.'),
-  file('a-teaser', 'project-garden', 'teaser-cut.mp4', 'media', 'mp4', 48000000, ['teaser'], '2026-11-03', 'Unreleased teaser cut.'),
-  file('a-upload', 'project-garden', 'chapter-one-draft.docx', 'document', 'docx', 220000, ['draft'], '2026-11-12', 'Draft export being added to the library.', { progress: 62 }),
-  file('a-schema', 'tsumugi-api', 'schema-draft.xlsx', 'data', 'xlsx', 96000, ['schema'], '2026-11-08', 'Spreadsheet sketch of the projects schema.', { requirementIds: ['REQ-007'], taskIds: ['t9'] }),
-  file('a-repo', 'tsumugi-api', 'tsumugi-api repository', 'link', 'link', 0, ['code'], '2026-11-06', 'Source repository for the API.', { host: 'github.com' }),
-  file('a-survey', 'color-and-memory', 'survey-responses.csv', 'data', 'csv', 410000, ['survey', 'data'], '2026-10-20', 'Pilot survey responses.', { taskIds: ['t12'] }),
-  file('a-export', 'atlas-zine', 'atlas-final.pdf', 'document', 'pdf', 12000000, ['print'], '2026-09-29', 'Final print-ready export.', { isFinal: true, taskIds: ['t15'] }),
-  file('f-script', 'project-garden', 'Chapter one script', 'document', 'md', 9200, ['script'], '2026-11-12', 'The chapter one script, in progress.', { status: 'Draft', version: 1, requirementIds: ['REQ-001', 'REQ-002'], milestoneId: 'm1', ...md('# Chapter one script\n\n## Scene one\nThe garden gate is open. Someone has been here before.\n\n## Scene two\nA quiet conversation that sets the tone.') }),
-  file('d-brief', 'project-garden', 'Opening brief', 'document', 'md', 4800, ['brief'], '2026-11-12', 'Scope and goals for the opening chapter.', { status: 'Draft', version: 4, requirementIds: ['REQ-001'], taskIds: ['t1'], milestoneId: 'm1', ...md('# Opening brief\n\n## Overview\nThe opening chapter introduces the world and its main character. It must feel welcoming without explaining everything.\n\n## Goals\n- Establish tone and setting in the first page\n- Introduce the protagonist through action\n- End on a **clear hook** into chapter two\n\n## Scope\nThis brief covers chapter one only. Later chapters get their own briefs.\n\n## Open questions\n1. Should the narrator be named?\n2. How much backstory belongs in the first scene?\n\n> Review date: 13 November.') }),
-  file('d-style', 'project-garden', 'Style guide', 'document', 'md', 3100, ['style'], '2026-10-15', 'Voice, visual rules, and naming.', { status: 'Final', version: 2, requirementIds: ['REQ-004'], taskIds: ['t6'], milestoneId: 'm2', ...md('# Style guide\n\n## Voice\nWarm, concrete, and a little playful. Prefer short sentences.\n\n## Visual rules\n- Solid colors, no gradients\n- One accent color per scene\n- Characters are always outlined\n\n## Naming\nUse the spelling in the character bible. When unsure, decide once and note it here.') }),
-  file('d-auth', 'tsumugi-api', 'Auth design notes', 'document', 'md', 2900, ['decision'], '2026-11-11', 'Session strategy decision record.', { status: 'Draft', version: 2, requirementIds: ['REQ-005'], taskIds: ['t8'], milestoneId: 'm5', ...md('# Auth design notes\n\n## Decision\nUse server-side sessions with secure cookies.\n\n## Why\n- Simple revocation\n- No tokens stored in the browser\n- Works with the planned backend\n\n## Consequences\nThe client must send cookies with every request, and CSRF protection is required.\n\n## Alternatives\n1. Short-lived tokens with refresh\n2. Third-party sign-in only') }),
-  file('d-schema', 'tsumugi-api', 'API schema outline', 'document', 'md', 1800, ['spec'], '2026-11-08', 'Collections and relationships.', { status: 'Draft', version: 1, requirementIds: ['REQ-007'], taskIds: ['t9'], milestoneId: 'm6', ...md('# API schema outline\n\n## Collections\n- projects\n- milestones\n- tasks\n- requirements\n\n## Relationships\nEvery record stores its project ID. Links between records use IDs, not free text.') }),
-  file('d-interview', 'color-and-memory', 'Interview protocol', 'document', 'md', 2400, ['research'], '2026-10-30', 'Protocol and consent process.', { status: 'Final', version: 3, requirementIds: ['REQ-008'], taskIds: ['t11'], milestoneId: 'm7', ...md('# Interview protocol\n\n## Before the session\n1. Confirm consent\n2. Explain that the session is recorded\n\n## Questions\n- What color do you remember from that day?\n- What did it feel like?\n\n## After the session\nSend the transcript to the participant within a week.') }),
-  file('d-release', 'atlas-zine', 'Release notes: Atlas Zine 1.0', 'document', 'md', 900, ['release'], '2026-10-01', 'What shipped in the first edition.', { status: 'Final', version: 1, ...md('# Atlas Zine 1.0\n\n## Included\n- 24 pages of map illustrations\n- A short afterword\n\n## Print details\nRisograph, two colors, 150 copies.') }),
+export const notes = [
+  note('n-brief', 'project-garden', 'Opening brief', '2026-11-12', '## Overview\nThe opening chapter introduces the world and its main character. It must feel welcoming without explaining everything.\n\n## Goals\n- Establish tone and setting in the first page\n- Introduce the protagonist through action\n- End on a **clear hook** into chapter two\n\n## Open questions\n1. Should the narrator be named?\n2. How much backstory belongs in the first scene?\n\n> Review date: 13 November.', { tags: ['brief'], pinned: true }),
+  note('n-ideas', null, 'Ideas for later', '2026-11-11', '- A short story about the garden gate\n- Try a two-color palette\n- Reading: https://developer.mozilla.org/', { tags: ['ideas'] }),
+  note('n-script', 'project-garden', 'Chapter one script', '2026-11-10', '## Scene one\nThe garden gate is open. Someone has been here before.\n\n## Scene two\nA quiet conversation that sets the tone.', { tags: ['script'] }),
+  note('n-auth', 'tsumugi-api', 'Auth design notes', '2026-11-11', '## Decision\nUse server-side sessions with secure cookies.\n\n## Why\n- Simple revocation\n- No tokens stored in the browser\n\n## Alternatives\n1. Short-lived tokens with refresh\n2. Third-party sign-in only', { tags: ['decision'] }),
+  note('n-schema', 'tsumugi-api', 'API schema outline', '2026-11-08', '## Collections\n- projects\n- milestones\n- tasks\n- requirements\n\n## Relationships\nEvery record stores its project ID.', { tags: ['spec'] }),
+  note('n-week', null, 'This week', '2026-11-09', '- Call the printer on Friday\n- Back up the sketchbook\n- Rest on Sunday'),
+  note('n-interview', 'color-and-memory', 'Interview protocol', '2026-10-30', '## Before the session\n1. Confirm consent\n2. Explain that the session is recorded\n\n## Questions\n- What color do you remember from that day?\n- What did it feel like?', { tags: ['research'] }),
+  note('n-style', 'project-garden', 'Style guide', '2026-10-15', '## Voice\nWarm, concrete, and a little playful. Prefer short sentences.\n\n## Visual rules\n- Solid colors, no gradients\n- One accent color per scene\n\n## Naming\nUse the spelling in the character bible.', { tags: ['style'] }),
 ]
 
-const d = (...lines) => lines.map(([mark, text]) => ({ mark, text }))
 const change = (id, projectId, at, summary, recordType, recordId, reviewed, extra = {}) => ({ id, projectId, at, summary, recordType, recordId, reviewed, requirementIds: [], taskIds: [], ...extra })
 
 export const changes = [
-  change('r1', 'project-garden', '2026-11-12T10:42:00', 'Updated scope and goals in the Opening brief', 'File', 'd-brief', false, { fromVersion: 3, toVersion: 4, requirementIds: ['REQ-001'], taskIds: ['t1'],
-    diff: d(['=', '# Opening brief'], ['=', '## Goals'], ['-', '- Establish tone in the first scene'], ['+', '- Establish tone and setting in the first page'], ['+', '- Introduce the protagonist through action'], ['=', '- End on a clear hook into chapter two'], ['=', '## Scope'], ['-', 'This brief covers chapters one and two.'], ['+', 'This brief covers chapter one only.']) }),
+  change('r1', 'project-garden', '2026-11-12T10:42:00', 'Rewrote what the opening scene must do', 'Requirement', 'REQ-001', false, { requirementIds: ['REQ-001'], taskIds: ['t1'] }),
   change('r2', 'project-garden', '2026-11-12T09:15:00', 'Added a dialogue proofing task', 'Task', 't14', false, { requirementIds: ['REQ-001'], taskIds: ['t14'] }),
-  change('r3', 'project-garden', '2026-11-11T16:30:00', 'Replaced the opening scene notes', 'File', 'a-notes', true, { taskIds: ['t1'] }),
-  change('r4', 'tsumugi-api', '2026-11-11T11:05:00', 'Rewrote the session strategy section', 'File', 'd-auth', false, { fromVersion: 1, toVersion: 2, requirementIds: ['REQ-005'], taskIds: ['t8'],
-    diff: d(['=', '# Auth design notes'], ['=', '## Decision'], ['-', 'Use short-lived tokens stored in the browser.'], ['+', 'Use server-side sessions with secure cookies.'], ['=', '## Why'], ['+', '- Simple revocation'], ['+', '- No tokens stored in the browser']) }),
+  change('r3', 'project-garden', '2026-11-11T18:05:00', 'Added a progress update to “Review opening scene notes”', 'Task', 't1', true, { taskIds: ['t1'] }),
+  change('r4', 'tsumugi-api', '2026-11-11T11:05:00', 'Started “Choose session strategy” again', 'Task', 't8', false, { requirementIds: ['REQ-005'], taskIds: ['t8'] }),
   change('r5', 'color-and-memory', '2026-11-10T14:20:00', 'Marked transcript storage as not yet verified', 'Requirement', 'REQ-009', false, { requirementIds: ['REQ-009'], taskIds: ['t13'] }),
-  change('r6', 'project-garden', '2026-11-09T09:00:00', 'Uploaded cover art v2', 'File', 'a-cover', true),
-  change('r7', 'tsumugi-api', '2026-11-06T17:45:00', 'Added a threat model outline', 'File', 'd-auth', true, { fromVersion: 0, toVersion: 1, requirementIds: ['REQ-005'], taskIds: ['t10'],
-    diff: d(['+', '# Auth design notes'], ['+', '## Threats'], ['+', '- Credential stuffing'], ['+', '- Session theft']) }),
+  change('r6', 'project-garden', '2026-11-09T09:00:00', 'Updated the milestone “Character bible”', 'Milestone', 'm3', true),
+  change('r7', 'tsumugi-api', '2026-11-06T17:45:00', 'Added the task “Write auth threat notes”', 'Task', 't10', true, { requirementIds: ['REQ-005'], taskIds: ['t10'] }),
   change('r8', 'project-garden', '2026-10-28T10:10:00', 'Marked the outline as locked', 'Milestone', 'm2', true, { requirementIds: ['REQ-004'], taskIds: ['t6'] }),
-  change('r9', 'color-and-memory', '2026-10-20T13:00:00', 'Updated the survey export', 'File', 'a-survey', false),
+  change('r9', 'color-and-memory', '2026-10-20T13:00:00', 'Marked “Prepare consent forms” done', 'Task', 't12', false, { taskIds: ['t12'] }),
 ]

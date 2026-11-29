@@ -22,7 +22,7 @@ Users are responsible for keeping credentials confidential, using reasonable acc
 
 ## 4. Workspaces and user content
 
-Users retain ownership of content they submit, including project records, text, files, revisions, and deliverables. Users grant Moeko Works the limited rights needed to host, store, reproduce, transmit, secure, and display that content to provide and improve the service as disclosed in the final Privacy Policy.
+Users retain ownership of content they submit, including project records, notes, other text, and web addresses. Tsumugi does not accept file or image uploads, and limits how much each account can store. Users grant Moeko Works the limited rights needed to host, store, reproduce, transmit, secure, and display that content to provide and improve the service as disclosed in the final Privacy Policy.
 
 Users are responsible for having the rights and permissions needed to submit content and for maintaining independent backups of important materials.
 

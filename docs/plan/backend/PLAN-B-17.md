@@ -1,5 +1,7 @@
 # PLAN-B-17 — Frontend Integration and Fixture Migration
 
+> **Changed by [PLAN-E-01](../../PLAN-E-01.md) (2026-11-29):** the snapshot carries notes without bodies and no files; the Library screens became Notes.
+
 > **Implementation status (2026-11-16):** 🟡 Partly done (MVP). The frontend runs on the real API through a snapshot bridge; demo mode remains. See [Implementation status](#implementation-status-mvp) at the end.
 
 

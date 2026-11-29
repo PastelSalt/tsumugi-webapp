@@ -1,20 +1,18 @@
 import { unprocessable } from '../errors.js'
-import { DocModel, FileModel, LinkModel, RequirementModel, TaskModel } from '../models.js'
+import { LinkModel, RequirementModel, TaskModel } from '../models.js'
 import { newId, scope } from './common.js'
+import { checkCount, linkLimit } from './limits.js'
 
 // PLAN-B-12 section 2: a closed set of relations. The `a` side is always the type that sorts first
-// (Change < File < Requirement < Task), so each pair is stored once.
+// (Change < Requirement < Task), so each pair is stored once.
 const RELATIONS = {
   implements: ['Requirement', 'Task'],
-  satisfies: ['File', 'Requirement'],
-  attached: ['File', 'Task'],
   affects: ['Change', null], // Requirement or Task
 }
 
 const exists = {
   Task: (ctx, projectId, id) => TaskModel.exists(scope(ctx, { _id: id, projectId })),
   Requirement: (ctx, projectId, id) => RequirementModel.exists(scope(ctx, { _id: id, projectId })),
-  File: async (ctx, projectId, id) => (await FileModel.exists(scope(ctx, { _id: id, projectId }))) || (await DocModel.exists(scope(ctx, { _id: id, projectId }))),
 }
 
 /** Map of recordId -> { relationKey: [otherIds] } for many records at once (avoids N+1). */
@@ -53,6 +51,7 @@ export async function replaceLinks(ctx, { projectId, relation, type, id, otherTy
   const have = new Set(current.map((l) => String(l[oKey].id)))
   const add = wanted.filter((w) => !have.has(w))
   const drop = current.filter((l) => !wanted.includes(String(l[oKey].id)))
+  if (add.length > drop.length) await checkCount(ctx, LinkModel, linkLimit(add.length - drop.length))
   if (drop.length) await LinkModel.deleteMany({ _id: { $in: drop.map((l) => l._id) } })
   if (add.length) {
     await LinkModel.insertMany(add.map((other) => ({

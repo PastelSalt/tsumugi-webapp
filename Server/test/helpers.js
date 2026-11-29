@@ -7,6 +7,7 @@ import request from 'supertest'
 
 process.env.NODE_ENV = 'test'
 process.env.UPLOAD_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'tsumugi-uploads-'))
+process.env.BACKUP_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'tsumugi-backups-'))
 
 const { createApp } = await import('../src/app.js')
 const { connect } = await import('../src/db.js')

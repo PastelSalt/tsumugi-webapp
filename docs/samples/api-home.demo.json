@@ -1,322 +1,364 @@
 {
-  "today": "2026-11-16",
+  "today": "2026-11-29",
   "figures": {
-    "dueToday": 1,
-    "overdue": 4,
+    "dueToday": 0,
+    "overdue": 11,
     "doing": 6
   },
   "attention": {
     "overdue": [
       {
-        "id": "6afac1f3f17f6280b0c11698",
-        "projectId": "6afac1f3f17f6280b0c11689",
-        "milestoneId": "6afac1f3f17f6280b0c1168f",
+        "id": "6b0c16dde54df160cd55b8f0",
+        "projectId": "6b0c16dde54df160cd55b8e1",
+        "milestoneId": "6b0c16dde54df160cd55b8e7",
         "title": "Review opening scene notes",
         "notes": "Read the chapter one notes and confirm tone before the review.",
         "status": "Doing",
         "priority": "high",
+        "start": "2026-11-09",
         "due": "2026-11-12",
         "blocked": false,
         "subtasks": [
           {
             "text": "Read the notes",
             "done": true,
-            "id": "6afac1f3f17f6280b0c116d2"
+            "id": "6b0c16dde54df160cd55b918"
           },
           {
             "text": "Mark tone issues",
             "done": false,
-            "id": "6afac1f3f17f6280b0c116d3"
+            "id": "6b0c16dde54df160cd55b919"
           }
         ],
-        "requirementIds": [
-          "6afac1f3f17f6280b0c116a7"
+        "prerequisiteIds": [],
+        "updates": [
+          {
+            "id": "6b0c16dde54df160cd55b91b",
+            "body": "Two tone issues left in scene two.",
+            "at": "2026-11-11T18:05:00"
+          },
+          {
+            "id": "6b0c16dde54df160cd55b91a",
+            "body": "Started reading the notes.",
+            "at": "2026-11-09T09:30:00"
+          }
         ],
-        "fileIds": [
-          "6afac1f3f17f6280b0c116b0"
+        "link": "https://github.com/PastelSalt/tsumugi-webapp",
+        "recurrence": null,
+        "seriesId": null,
+        "requirementIds": [
+          "6b0c16dde54df160cd55b8ff"
         ],
         "changeIds": [
-          "6afac1f3f17f6280b0c11740",
-          "6afac1f3f17f6280b0c11748"
+          "6b0c16dde54df160cd55b961",
+          "6b0c16dde54df160cd55b969"
         ]
       },
       {
-        "id": "6afac1f3f17f6280b0c1169a",
-        "projectId": "6afac1f3f17f6280b0c11689",
-        "milestoneId": "6afac1f3f17f6280b0c11691",
+        "id": "6b0c16dde54df160cd55b8f1",
+        "projectId": "6b0c16dde54df160cd55b8e1",
+        "milestoneId": "6b0c16dde54df160cd55b8e7",
+        "title": "Reconcile character names",
+        "notes": "Check every name against the character bible.",
+        "status": "To do",
+        "priority": "high",
+        "start": "2026-11-12",
+        "due": "2026-11-13",
+        "blocked": false,
+        "subtasks": [],
+        "prerequisiteIds": [
+          "6b0c16dde54df160cd55b8f2"
+        ],
+        "updates": [],
+        "link": "",
+        "recurrence": null,
+        "seriesId": null,
+        "requirementIds": [
+          "6b0c16dde54df160cd55b900"
+        ],
+        "changeIds": []
+      },
+      {
+        "id": "6b0c16dde54df160cd55b8f2",
+        "projectId": "6b0c16dde54df160cd55b8e1",
+        "milestoneId": "6b0c16dde54df160cd55b8e9",
         "title": "Write character profiles",
         "notes": "One page per main character: voice, goals, relationships.",
         "status": "Doing",
         "priority": "high",
+        "start": "2026-11-02",
         "due": "2026-11-09",
         "blocked": false,
         "subtasks": [
           {
             "text": "Protagonist",
             "done": true,
-            "id": "6afac1f3f17f6280b0c116d6"
+            "id": "6b0c16dde54df160cd55b91e"
           },
           {
             "text": "Rival",
             "done": true,
-            "id": "6afac1f3f17f6280b0c116d7"
+            "id": "6b0c16dde54df160cd55b91f"
           },
           {
             "text": "Mentor",
             "done": false,
-            "id": "6afac1f3f17f6280b0c116d8"
+            "id": "6b0c16dde54df160cd55b920"
           },
           {
             "text": "Villain",
             "done": false,
-            "id": "6afac1f3f17f6280b0c116d9"
+            "id": "6b0c16dde54df160cd55b921"
           }
         ],
+        "prerequisiteIds": [],
+        "updates": [],
+        "link": "",
+        "recurrence": null,
+        "seriesId": null,
         "requirementIds": [
-          "6afac1f3f17f6280b0c116a8"
+          "6b0c16dde54df160cd55b900"
         ],
-        "fileIds": [],
         "changeIds": []
       },
       {
-        "id": "6afac1f3f17f6280b0c1169b",
-        "projectId": "6afac1f3f17f6280b0c11689",
-        "milestoneId": "6afac1f3f17f6280b0c11691",
+        "id": "6b0c16dde54df160cd55b8f3",
+        "projectId": "6b0c16dde54df160cd55b8e1",
+        "milestoneId": "6b0c16dde54df160cd55b8e9",
         "title": "Collect reference art",
         "notes": "Gather mood references for each character.",
         "status": "Doing",
         "priority": "normal",
+        "start": "2026-11-05",
         "due": "2026-11-11",
         "blocked": false,
         "subtasks": [],
+        "prerequisiteIds": [],
+        "updates": [],
+        "link": "",
+        "recurrence": null,
+        "seriesId": null,
         "requirementIds": [],
-        "fileIds": [
-          "6afac1f3f17f6280b0c116b3"
-        ],
         "changeIds": []
       },
       {
-        "id": "6afac1f3f17f6280b0c116a0",
-        "projectId": "6afac1f3f17f6280b0c1168a",
-        "milestoneId": "6afac1f3f17f6280b0c11693",
-        "title": "Choose session strategy",
-        "notes": "Compare cookie and token sessions and write a recommendation.",
+        "id": "6b0c16dde54df160cd55b8f6",
+        "projectId": "6b0c16dde54df160cd55b8e1",
+        "milestoneId": "6b0c16dde54df160cd55b8e7",
+        "title": "Proof chapter one dialogue",
+        "notes": "Read dialogue aloud and fix awkward lines.",
         "status": "To do",
-        "priority": "high",
-        "due": "2026-11-14",
+        "priority": "normal",
+        "start": "2026-11-13",
+        "due": "2026-11-18",
         "blocked": false,
         "subtasks": [],
-        "requirementIds": [
-          "6afac1f3f17f6280b0c116ab"
+        "prerequisiteIds": [
+          "6b0c16dde54df160cd55b8f0",
+          "6b0c16dde54df160cd55b8f1"
         ],
-        "fileIds": [],
+        "updates": [],
+        "link": "",
+        "recurrence": null,
+        "seriesId": null,
+        "requirementIds": [
+          "6b0c16dde54df160cd55b8ff"
+        ],
         "changeIds": [
-          "6afac1f3f17f6280b0c1174b"
+          "6b0c16dde54df160cd55b965"
         ]
-      }
-    ],
-    "today": [
+      },
       {
-        "id": "6afac1f3f17f6280b0c1169f",
-        "projectId": "6afac1f3f17f6280b0c1168a",
-        "milestoneId": "6afac1f3f17f6280b0c11693",
+        "id": "6b0c16dde54df160cd55b8f7",
+        "projectId": "6b0c16dde54df160cd55b8e2",
+        "milestoneId": "6b0c16dde54df160cd55b8eb",
         "title": "Map sign-in states",
         "notes": "Draw every state from first visit to recovery. Waiting on the session decision.",
         "status": "Doing",
         "priority": "high",
+        "start": "2026-11-06",
         "due": "2026-11-16",
         "blocked": true,
         "subtasks": [
           {
             "text": "List states",
             "done": true,
-            "id": "6afac1f3f17f6280b0c116df"
+            "id": "6b0c16dde54df160cd55b927"
           },
           {
             "text": "Draw diagram",
             "done": false,
-            "id": "6afac1f3f17f6280b0c116e0"
+            "id": "6b0c16dde54df160cd55b928"
           }
         ],
+        "prerequisiteIds": [],
+        "updates": [],
+        "link": "",
+        "recurrence": null,
+        "seriesId": null,
         "requirementIds": [
-          "6afac1f3f17f6280b0c116ab"
+          "6b0c16dde54df160cd55b903"
         ],
-        "fileIds": [],
         "changeIds": []
-      }
-    ],
-    "doing": [
+      },
       {
-        "id": "6afac1f3f17f6280b0c116a1",
-        "projectId": "6afac1f3f17f6280b0c1168a",
-        "milestoneId": "6afac1f3f17f6280b0c11693",
+        "id": "6b0c16dde54df160cd55b8f8",
+        "projectId": "6b0c16dde54df160cd55b8e2",
+        "milestoneId": "6b0c16dde54df160cd55b8eb",
+        "title": "Choose session strategy",
+        "notes": "Compare cookie and token sessions and write a recommendation.",
+        "status": "To do",
+        "priority": "high",
+        "start": "2026-11-09",
+        "due": "2026-11-14",
+        "blocked": false,
+        "subtasks": [],
+        "prerequisiteIds": [],
+        "updates": [],
+        "link": "",
+        "recurrence": null,
+        "seriesId": null,
+        "requirementIds": [
+          "6b0c16dde54df160cd55b903"
+        ],
+        "changeIds": [
+          "6b0c16dde54df160cd55b96c"
+        ]
+      },
+      {
+        "id": "6b0c16dde54df160cd55b8f9",
+        "projectId": "6b0c16dde54df160cd55b8e2",
+        "milestoneId": "6b0c16dde54df160cd55b8eb",
         "title": "Write auth threat notes",
         "notes": "List the main threats and mitigations for sign-in.",
         "status": "Doing",
         "priority": "normal",
+        "start": "2026-11-10",
         "due": "2026-11-18",
         "blocked": false,
         "subtasks": [],
-        "requirementIds": [
-          "6afac1f3f17f6280b0c116ab"
+        "prerequisiteIds": [
+          "6b0c16dde54df160cd55b8f8"
         ],
-        "fileIds": [],
+        "updates": [],
+        "link": "",
+        "recurrence": null,
+        "seriesId": null,
+        "requirementIds": [
+          "6b0c16dde54df160cd55b903"
+        ],
         "changeIds": [
-          "6afac1f3f17f6280b0c11755"
+          "6b0c16dde54df160cd55b976"
         ]
       },
       {
-        "id": "6afac1f3f17f6280b0c116a3",
-        "projectId": "6afac1f3f17f6280b0c1168b",
-        "milestoneId": "6afac1f3f17f6280b0c11696",
-        "title": "Schedule participant sessions",
-        "notes": "Book twelve sessions across three weeks.",
-        "status": "Doing",
-        "priority": "normal",
-        "due": "2026-11-20",
-        "blocked": false,
-        "subtasks": [
-          {
-            "text": "Send invitations",
-            "done": true,
-            "id": "6afac1f3f17f6280b0c116e5"
-          },
-          {
-            "text": "Confirm rooms",
-            "done": false,
-            "id": "6afac1f3f17f6280b0c116e6"
-          }
-        ],
-        "requirementIds": [
-          "6afac1f3f17f6280b0c116ae"
-        ],
-        "fileIds": [],
-        "changeIds": []
-      }
-    ]
-  },
-  "upNext": [
-    {
-      "kind": "task",
-      "record": {
-        "id": "6afac1f3f17f6280b0c1169e",
-        "projectId": "6afac1f3f17f6280b0c11689",
-        "milestoneId": "6afac1f3f17f6280b0c1168f",
-        "title": "Proof chapter one dialogue",
-        "notes": "Read dialogue aloud and fix awkward lines.",
+        "id": "6b0c16dde54df160cd55b8fa",
+        "projectId": "6b0c16dde54df160cd55b8e2",
+        "milestoneId": "6b0c16dde54df160cd55b8ec",
+        "title": "Draft schema for projects",
+        "notes": "Fields and relationships for the projects collection.",
         "status": "To do",
         "priority": "normal",
-        "due": "2026-11-18",
+        "start": "2026-11-20",
+        "due": "2026-11-25",
         "blocked": false,
         "subtasks": [],
-        "requirementIds": [
-          "6afac1f3f17f6280b0c116a7"
+        "prerequisiteIds": [
+          "6b0c16dde54df160cd55b8f8"
         ],
-        "fileIds": [],
-        "changeIds": [
-          "6afac1f3f17f6280b0c11744"
-        ]
-      },
-      "due": "2026-11-18"
-    },
-    {
-      "kind": "task",
-      "record": {
-        "id": "6afac1f3f17f6280b0c116a1",
-        "projectId": "6afac1f3f17f6280b0c1168a",
-        "milestoneId": "6afac1f3f17f6280b0c11693",
-        "title": "Write auth threat notes",
-        "notes": "List the main threats and mitigations for sign-in.",
-        "status": "Doing",
-        "priority": "normal",
-        "due": "2026-11-18",
-        "blocked": false,
-        "subtasks": [],
+        "updates": [],
+        "link": "",
+        "recurrence": null,
+        "seriesId": null,
         "requirementIds": [
-          "6afac1f3f17f6280b0c116ab"
+          "6b0c16dde54df160cd55b905"
         ],
-        "fileIds": [],
-        "changeIds": [
-          "6afac1f3f17f6280b0c11755"
-        ]
+        "changeIds": []
       },
-      "due": "2026-11-18"
-    },
-    {
-      "kind": "milestone",
-      "record": {
-        "id": "6afac1f3f17f6280b0c11693",
-        "projectId": "6afac1f3f17f6280b0c1168a",
-        "title": "Auth flow map",
-        "description": "Document every sign-in and recovery state.",
-        "start": "2026-11-05",
-        "due": "2026-11-19",
-        "phase": 1,
-        "done": false,
-        "blocked": true,
-        "afterId": null
-      },
-      "due": "2026-11-19"
-    },
-    {
-      "kind": "task",
-      "record": {
-        "id": "6afac1f3f17f6280b0c116a3",
-        "projectId": "6afac1f3f17f6280b0c1168b",
-        "milestoneId": "6afac1f3f17f6280b0c11696",
+      {
+        "id": "6b0c16dde54df160cd55b8fb",
+        "projectId": "6b0c16dde54df160cd55b8e3",
+        "milestoneId": "6b0c16dde54df160cd55b8ee",
         "title": "Schedule participant sessions",
         "notes": "Book twelve sessions across three weeks.",
         "status": "Doing",
         "priority": "normal",
+        "start": "2026-11-02",
         "due": "2026-11-20",
         "blocked": false,
         "subtasks": [
           {
             "text": "Send invitations",
             "done": true,
-            "id": "6afac1f3f17f6280b0c116e5"
+            "id": "6b0c16dde54df160cd55b92d"
           },
           {
             "text": "Confirm rooms",
             "done": false,
-            "id": "6afac1f3f17f6280b0c116e6"
+            "id": "6b0c16dde54df160cd55b92e"
           }
         ],
+        "prerequisiteIds": [],
+        "updates": [],
+        "link": "",
+        "recurrence": null,
+        "seriesId": null,
         "requirementIds": [
-          "6afac1f3f17f6280b0c116ae"
+          "6b0c16dde54df160cd55b906"
         ],
-        "fileIds": [],
         "changeIds": []
       },
-      "due": "2026-11-20"
-    },
-    {
-      "kind": "task",
-      "record": {
-        "id": "6afac1f3f17f6280b0c116a5",
-        "projectId": "6afac1f3f17f6280b0c1168b",
-        "milestoneId": "6afac1f3f17f6280b0c11696",
+      {
+        "id": "6b0c16dde54df160cd55b8fd",
+        "projectId": "6b0c16dde54df160cd55b8e3",
+        "milestoneId": "6b0c16dde54df160cd55b8ee",
         "title": "Transcribe first interviews",
         "notes": "Waiting on a secure storage decision.",
         "status": "To do",
         "priority": "normal",
+        "start": "2026-11-16",
         "due": "2026-11-22",
         "blocked": true,
         "subtasks": [],
-        "requirementIds": [
-          "6afac1f3f17f6280b0c116af"
+        "prerequisiteIds": [
+          "6b0c16dde54df160cd55b8fb"
         ],
-        "fileIds": [],
+        "updates": [],
+        "link": "",
+        "recurrence": null,
+        "seriesId": null,
+        "requirementIds": [
+          "6b0c16dde54df160cd55b907"
+        ],
         "changeIds": [
-          "6afac1f3f17f6280b0c1174f"
+          "6b0c16dde54df160cd55b970"
         ]
+      }
+    ],
+    "today": [],
+    "doing": []
+  },
+  "upNext": [
+    {
+      "kind": "milestone",
+      "record": {
+        "id": "6b0c16dde54df160cd55b8ee",
+        "projectId": "6b0c16dde54df160cd55b8e3",
+        "title": "Data collection wave 1",
+        "description": "Run the first round of participant sessions.",
+        "start": "2026-11-01",
+        "due": "2026-11-30",
+        "phase": 2,
+        "done": false,
+        "blocked": false,
+        "afterId": "6b0c16dde54df160cd55b8ed"
       },
-      "due": "2026-11-22"
+      "due": "2026-11-30"
     }
   ],
   "recentProjects": [
     {
-      "id": "6afac1f3f17f6280b0c11689",
+      "id": "6b0c16dde54df160cd55b8e1",
       "name": "Project Garden",
       "slug": "project-garden",
       "category": "Creative",
@@ -345,7 +387,7 @@
       "archived": false
     },
     {
-      "id": "6afac1f3f17f6280b0c1168a",
+      "id": "6b0c16dde54df160cd55b8e2",
       "name": "Tsumugi API",
       "slug": "tsumugi-api",
       "category": "Software",
@@ -374,7 +416,7 @@
       "archived": false
     },
     {
-      "id": "6afac1f3f17f6280b0c1168d",
+      "id": "6b0c16dde54df160cd55b8e5",
       "name": "Sketchbook Sprint",
       "slug": "sketchbook-sprint",
       "category": "Multimedia",
@@ -399,7 +441,7 @@
       "archived": false
     },
     {
-      "id": "6afac1f3f17f6280b0c1168b",
+      "id": "6b0c16dde54df160cd55b8e3",
       "name": "Color & Memory",
       "slug": "color-and-memory",
       "category": "Research",
@@ -427,6 +469,5 @@
       "updatedAt": "2026-11-05",
       "archived": false
     }
-  ],
-  "_note": "Shape sample only: numbers reflect the demo account when captured, not the pristine seed."
+  ]
 }

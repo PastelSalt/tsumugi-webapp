@@ -1,5 +1,7 @@
 # PLAN-A-04C — `/projects/:projectId` Project page (Revision 3)
 
+> **Changed by [PLAN-E-01](../../PLAN-E-01.md) (2026-11-29):** the **Files** tab is now **Notes**.
+
 **Parent:** [PLAN-A-04.md](PLAN-A-04.md) · **Replaces:** Project workspace with nine tabs · **Status:** Implemented (2026-11-14) · **Evidence:** RESEARCH.md D1–D3, section 11.5
 
 ## 1. Purpose

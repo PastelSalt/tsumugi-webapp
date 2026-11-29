@@ -1,5 +1,7 @@
 # PLAN-B-16 — Deployment, Operations, and Observability
 
+> **Changed by [PLAN-E-01](../../PLAN-E-01.md) (2026-11-29):** no object storage is needed. Hosting cost is the database and web hosting, held down by the per-account limits.
+
 > **Implementation status (2026-11-16):** 🟡 Partly done (MVP). Deployment is intentionally out of scope for the local MVP. Only the local run story and CI exist. See [Implementation status](#implementation-status-mvp) at the end.
 
 

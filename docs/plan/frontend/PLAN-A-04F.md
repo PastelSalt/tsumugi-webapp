@@ -1,5 +1,7 @@
 # PLAN-A-04F — Specs (project **Specs** tab) (Revision 3)
 
+> **Changed by [PLAN-E-01](../../PLAN-E-01.md) (2026-11-29):** the coverage table has no final-file column, and a gap is a requirement with no task.
+
 **Parent:** [PLAN-A-04.md](PLAN-A-04.md) · **Replaces:** the `/requirements` page · **Status:** Implemented (2026-11-14) · **Evidence:** RESEARCH.md D1, 3.6, section 11.3 item 9
 
 ## 1. Purpose

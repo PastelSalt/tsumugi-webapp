@@ -1,6 +1,6 @@
 # PLAN-D-01 — Backend Handoff for the Mobile App (Flutter / Android)
 
-**Revision:** 2 · **Status:** Handoff, current as of 2026-11-16 · **Series:** PLAN-D is the mobile-app series (PLAN-A frontend, PLAN-B backend, PLAN-C owner actions).
+**Revision:** 3 · **Status:** Handoff, current as of 2026-11-29 · **Read [section 23](#23-notes-and-planning-2026-11-29) first:** it replaces everything below about the Library, files, and documents. · **Series:** PLAN-D is the mobile-app series (PLAN-A frontend, PLAN-B backend, PLAN-C owner actions).
 **Audience:** whoever works on `tsumugi-mobile` (Flutter / Dart, Riverpod, go_router). This document says what the backend does today, exactly how to talk to it, how the current mobile code maps onto it, and what has to change on each side.
 **Mobile repository reviewed:** `../tsumugi-mobile` at commit `d98db05` ("Add reference sheet for aligning the website with the mobile app"), 2026-11-16: `README.md`, `CONTEXT.md`, `pubspec.yaml`, `lib/core/data/*`, `lib/core/settings/preferences.dart`, `lib/core/quickadd/parse.dart`, the Android manifests, and the privacy test. **Nothing in the mobile repository was changed.**
 **Source of truth:** the running code in `Server/` (routes in `Server/src/routes/`, rules in `Server/src/services/`) and its tests. Where this document and the code disagree, the code wins; please tell us. Design intent is in [PLAN-B-00](plan/backend/PLAN-B-00.md) and the module plans.
@@ -163,6 +163,8 @@ All records are returned in the **same shape the app's models already expect** (
 **The Dart model has no `key`.** Add it and show `key` wherever the app shows `requirement.id` today. `key` is unique per project and never reused.
 
 ### 5.6 Library item (file, link, or document)
+
+> **Replaced on 2026-11-29:** there are no files or documents any more. See [section 23](#23-notes-and-planning-2026-11-29).
 Common: `id, projectId, name, kind, ext, bytes, tags[], description, isFinal, milestoneId?, requirementIds[], taskIds[], updatedAt (date)`
 - **Uploaded file:** also `downloadable: true`, no `body`. **Link:** `kind: "link"`, `ext: "link"`, `url`, `host`.
 - **Document (Markdown):** `status`, `version`, `body` (possibly `""`), `isDoc: true`, `kind: "document"`, `ext: "md"`. The app's existing rule `body != null` identifies documents correctly.
@@ -227,6 +229,8 @@ All require a session (including `/vocab`, `/templates`, `/metrics/definitions`)
 Rules to mirror in the UI: `Met` needs **every** criterion met (none defined is allowed) or `422 requirement.criteria_open`; un-ticking a criterion on a `Met` requirement **reopens** it and clears `verified`; `verified` only while `Met` (`422 requirement.not_met`).
 
 ### 6.6 Library: files, links, documents
+
+> **Replaced on 2026-11-29:** there are no files or documents any more. See [section 23](#23-notes-and-planning-2026-11-29).
 | Call | Notes |
 |---|---|
 | `GET /library?projectId=` | Files, links, and documents in one list (what the app's `files` list is) |
@@ -273,6 +277,8 @@ Only `GET /page/tasks` and `GET /page/changes` are paginated; other lists return
 ---
 
 ## 9. Files
+
+> **Replaced on 2026-11-29:** there are no files or documents any more. See [section 23](#23-notes-and-planning-2026-11-29).
 
 - **Upload:** `POST /files` as `multipart/form-data` with parts `file`, `projectId`, optional `description`, optional `tags` (comma-separated). In Dio use `FormData` with `MultipartFile.fromFile(path, filename: 'name.ext')` (a plain file name, never a path).
 - **Allowed types** (by extension, and the contents must match): documents (`pdf docx doc odt rtf txt md pptx epub`), images (`png jpg jpeg gif webp svg`), audio/video (`mp3 wav ogg flac mp4 webm mov m4a`), data (`csv tsv json xlsx ods zip`). Otherwise `422 file.type_not_allowed` / `file.content_mismatch`.
@@ -521,7 +527,7 @@ Send answers and anything surprising; we will update this document and the match
 
 ## 22. Mobile status (2026-11-16)
 
-The first slice of this plan is built in `../tsumugi-mobile` (not committed there yet; see its `LOG.md`). It followed sections 3, 4, 10 and 11, with these differences and findings worth knowing:
+The first slice of this plan is built in `../tsumugi-mobile` (see its `LOG.md`). It followed sections 3, 4, 10 and 11, with these differences and findings worth knowing:
 
 **Built:** Dio client in `lib/core/net/` that keeps **only the `tsumugi_sid` cookie value** in secure storage (Android Keystore) and sends it back as a `Cookie` header, so no cookie-jar package is needed; sign-in, sign-up, resuming a saved session at launch, one-request workspace load (snapshot + templates), the account's time zone and server "today" (`setClock`), requirement keys, task actions (complete, status, reschedule, block, priority, edit, subtasks, delete, Quick add) saved to the server with the existing Undo also undone there, New project from a template, sign-out, plain-words error messages, and the permanent offline demo. Release manifest asks for `INTERNET` only; the debug manifest alone allows plain http.
 
@@ -536,3 +542,49 @@ The first slice of this plan is built in `../tsumugi-mobile` (not committed ther
 | ID | Need | Proposed work |
 | --- | --- | --- |
 | D-01-O | New accounts start in the wrong time zone | Accept an optional `timeZone` on `POST /auth/login`, or a client-zone header, and set it once if the account still has the placeholder |
+
+## 23. Notes and planning (2026-11-29)
+
+[PLAN-E-01](PLAN-E-01.md) removed uploads and replaced the Library with notes. The mobile app in `../tsumugi-mobile` was updated in the same pass. Where an earlier section disagrees with this one, this one and the server code are right.
+
+### 23.1 Gone
+
+All `/files…`, `/documents…`, and `/library` routes, `GET /files/usage`, multipart requests, version history and diffs. Records no longer carry `fileIds`, the snapshot has no `files`, and History entries have no `diff`, `fromVersion`, or `toVersion`.
+
+### 23.2 Notes
+
+| Route | Body or query | Returns |
+| --- | --- | --- |
+| `GET /notes` | `projectId` (id or `none`), `q` | Every note without `body`, pinned first, then newest |
+| `POST /notes` | `title?`, `body?`, `projectId?`, `tags?`, `pinned?` | `201`, the note with `body` |
+| `GET /notes/:id` | | The note with `body` |
+| `PATCH /notes/:id` | Any of the above; `baseRevision` required with `title` or `body` | The note with `body` |
+| `DELETE /notes/:id` | | `204`; restore with `POST /trash/note/:id/restore` |
+| `GET /notes/:id/export` | | Markdown |
+| `GET /notes/usage` | | `count`, `countLimit`, `usedBytes`, `limitBytes`, `accountBytes`, `accountLimitBytes` |
+
+A note: `id, projectId (or null), title, excerpt, tags[], pinned, revision, bytes, createdAt, updatedAt (dates), editedAt (local datetime)`, plus `body` on single-note responses. The snapshot's `notes` have no `body`. Sample: [api-note.demo.json](samples/api-note.demo.json).
+
+**Saving.** Send the `revision` you started from as `baseRevision`. If the text changed elsewhere the answer is `412 version_mismatch` with `details.current { revision, title, body }`: offer to keep the person's text (send it again with the new revision) or take the server's. Never overwrite silently. Saves are limited to 120 a minute per account, so save after a pause in typing.
+
+### 23.3 Tasks
+
+New fields: `start` (date or null, not after `due`), `prerequisiteIds[]` (same project, no loops, at most 50; deleted tasks are left out), `link` (`http`/`https` or `""`), `updates[{ id, body, at }]` newest first. `POST` and `PATCH /tasks` accept the first three. `POST /tasks/:id/updates { body }` and `DELETE /tasks/:id/updates/:updateId` return the task. Moving `due` before `start` moves `start` with it. Prerequisites inform; they never block completing a task.
+
+`GET /projects/:id/tasks.csv` exports a project's tasks. A requirement is a gap only when it has no task.
+
+### 23.4 New error codes
+
+| Status | Code | When |
+| --- | --- | --- |
+| 403 | `auth.signups_closed` | The owner closed sign-up. Show the message; sign-in still works |
+| 412 | `version_mismatch` | A note was saved from old text |
+| 422 | `task.bad_dates`, `task.bad_prerequisites` | Dates out of order; a prerequisite that is not allowed |
+| 422 | `note.too_long`, `note.bad_body` | Note text refused |
+| 422 | `limit.projects`, `limit.tasks`, `limit.notes`, `limit.links`, `limit.updates`, `limit.storage` | An account limit. The `message` is written for people: show it, keep the person's text, do not retry |
+
+Task notes over 5,000 characters return `400` unless they are unchanged.
+
+### 23.5 Mobile status
+
+Built: the Notes tab and editor with autosave and the conflict choice, a project's Notes tab, new task fields in the task panel, "Waiting on N", Month with Next up, and signed-in writes for notes, start, prerequisites, link, and updates. `flutter analyze` is clean; 271 tests pass, and the 2 live-server tests passed against this backend. **Not built:** a bar chart; opening links (they are copied); full-text note search while signed in (titles, excerpts, and tags only). **Not checked:** a phone or emulator, TalkBack, a release build.

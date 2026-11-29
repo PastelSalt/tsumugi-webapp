@@ -137,7 +137,7 @@ export default function TasksPage() {
             </div>
           )}
         </Toolbar>
-        <SplitLayout panel={selected && <TaskPanel task={selected} onClose={close} />}>{body}</SplitLayout>
+        <SplitLayout panel={selected && <TaskPanel task={selected} onClose={close} onOpen={open} />}>{body}</SplitLayout>
       </StateGate>
     </>
   )

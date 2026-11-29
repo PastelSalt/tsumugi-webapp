@@ -4,7 +4,7 @@ import { DEMO_TODAY, daysFromToday } from './format'
 // All derived numbers (counts, progress, states, gaps) are computed here so Home, Insights, and the
 // project page can never disagree. Selectors read the merged store and never mutate it.
 
-const LISTS = { project: 'projects', milestone: 'milestones', task: 'tasks', requirement: 'requirements', file: 'files', change: 'changes' }
+const LISTS = { project: 'projects', milestone: 'milestones', task: 'tasks', requirement: 'requirements', note: 'notes', change: 'changes' }
 export const get = (type, id) => data()[LISTS[type]]?.find((item) => item.id === id) ?? null
 
 export const scoped = (list, projectId) => (!projectId || projectId === 'all' ? list : list.filter((item) => item.projectId === projectId))
@@ -39,7 +39,7 @@ export const projectHealth = (projectId) => (data().tasks.some((t) => t.projectI
 export function projectCounts(projectId) {
   const mine = (list) => list.filter((item) => item.projectId === projectId).length
   const d = data()
-  return { tasks: mine(d.tasks), milestones: mine(d.milestones), requirements: mine(d.requirements), files: mine(d.files), changes: mine(d.changes) }
+  return { tasks: mine(d.tasks), milestones: mine(d.milestones), requirements: mine(d.requirements), notes: mine(d.notes), changes: mine(d.changes) }
 }
 
 export const nextMilestone = (projectId) => data().milestones
@@ -78,16 +78,26 @@ export function recents(limit = 6) {
   const d = data()
   const items = [
     ...activeProjects().map((p) => ({ type: 'Project', id: p.id, title: p.name, at: p.lastOpenedAt })),
-    ...d.files.map((f) => ({ type: 'File', id: f.id, title: f.name, at: `${f.updatedAt}T00:00:00` })),
+    ...d.notes.map((n) => ({ type: 'Note', id: n.id, title: n.title, at: n.editedAt })),
     ...d.changes.map((c) => ({ type: 'Change', id: c.id, title: c.summary, at: c.at })),
   ]
   return items.sort((a, b) => b.at.localeCompare(a.at)).slice(0, limit)
 }
 
+/* ---------- Notes ---------- */
+/** Pinned first, then the most recently edited. `projectId` is 'all', 'none' (no project), or a project's id. */
+export function notesFor(projectId = 'all') {
+  const list = data().notes.filter((n) => (projectId === 'all' ? true : projectId === 'none' ? !n.projectId : n.projectId === projectId))
+  return [...list].sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.editedAt.localeCompare(a.editedAt))
+}
+
+/** The first words of a note without Markdown marks. The server sends this; the demo works it out. */
+export function noteExcerpt(note) {
+  if (note.body === undefined) return note.excerpt ?? ''
+  return note.body.slice(0, 600).replace(/^\s{0,3}(#{1,6}|>|[-*+]|\d+\.)\s+/gm, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim().slice(0, 160)
+}
+
 /* ---------- Specs ---------- */
-/** Markdown documents carry a `body` (possibly empty); uploaded files and links never do. */
-export const isDoc = (file) => file != null && 'body' in file
-export const isFinalFile = (file) => (isDoc(file) ? file.status === 'Final' : Boolean(file.isFinal))
 /** What people read for a requirement: its key (REQ-001) in live data, its id in the sample data. */
 export const reqLabel = (id) => get('requirement', id)?.key ?? id
 export const criteriaProgress = (req) => ({ met: req.acceptance.filter((c) => c.met).length, total: req.acceptance.length })
@@ -96,16 +106,15 @@ export const criteriaProgress = (req) => ({ met: req.acceptance.filter((c) => c.
 export function requirementLinks(req) {
   const d = data()
   const tasks = d.tasks.filter((t) => t.requirementIds.includes(req.id))
-  const files = d.files.filter((f) => f.requirementIds.includes(req.id))
   const changes = d.changes.filter((c) => c.requirementIds.includes(req.id))
   const milestone = req.milestoneId ? get('milestone', req.milestoneId) : null
-  return { tasks, files, changes, milestone, gaps: { task: tasks.length === 0, file: !files.some(isFinalFile) } }
+  return { tasks, changes, milestone, gaps: { task: tasks.length === 0 } }
 }
 
 export function coverage(projectId = 'all') {
   const list = scoped(data().requirements, projectId)
   const complete = list.filter((r) => r.status === 'Met' && r.verified).length
-  const withGaps = list.filter((r) => { const g = requirementLinks(r).gaps; return g.task || g.file }).length
+  const withGaps = list.filter((r) => requirementLinks(r).gaps.task).length
   return { total: list.length, complete, withGaps }
 }
 
@@ -120,7 +129,7 @@ export function recordHref(type, id) {
   if (type === 'Task') return `/tasks?select=${id}`
   const record = get(type.toLowerCase(), id)
   if (!record) return '/home'
-  if (type === 'File') return isDoc(record) ? `/library?doc=${id}` : `/library?select=${id}`
+  if (type === 'Note') return `/notes?note=${id}`
   const view = { Requirement: 'specs', Milestone: 'work', Change: 'history' }[type]
   return `/projects/${record.projectId}?view=${view}&select=${id}`
 }

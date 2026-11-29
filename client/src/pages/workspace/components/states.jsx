@@ -1,4 +1,4 @@
-import { CircleAlert, FileQuestion, Inbox, SearchX } from 'lucide-react'
+import { CircleAlert, Inbox, SearchX } from 'lucide-react'
 import { usePreviewState } from '../../../hooks/usePreviewState'
 
 export function EmptyState({ icon: Icon = Inbox, title, body, action }) {
@@ -25,16 +25,6 @@ export function ErrorState() {
       <h3>This page couldn’t load</h3>
       <p>Something went wrong while loading the records. This is a demo state; nothing is actually wrong.</p>
       <button className="button button--small button--secondary" type="button" disabled>Try again</button>
-    </div>
-  )
-}
-
-export function UnsupportedPreview({ kind, reason }) {
-  return (
-    <div className="state state--compact" role="status">
-      <FileQuestion size={26} aria-hidden="true" />
-      <h3>No preview for {kind}</h3>
-      <p>{reason}</p>
     </div>
   )
 }

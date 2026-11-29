@@ -8,7 +8,7 @@ import { activeProjects, coverage, overdueRecords, projectHealth, projectProgres
 
 const DEFINITIONS = [
   ['Progress', 'Done tasks divided by all tasks in scope.'],
-  ['Coverage', 'A requirement is complete when it is met, verified, and has a task and a final file.'],
+  ['Coverage', 'A requirement is complete when it is met and verified. A gap is a requirement with no task yet.'],
   ['Overdue', 'Open tasks and milestones with a date before today.'],
 ]
 

@@ -1,5 +1,7 @@
 # PLAN-A-04G — `/library` Library and project Files (Revision 3)
 
+> **Changed by [PLAN-E-01](../../PLAN-E-01.md) (2026-11-29):** ⛔ **Replaced** by the Notes page. This plan is history.
+
 **Parent:** [PLAN-A-04.md](PLAN-A-04.md) · **Replaces:** the Assets and Documentation pages · **Status:** Implemented (2026-11-14) · **Evidence:** RESEARCH.md D2, D3; the "makers juggle two or three tools" pattern (section 10.1)
 
 ## 1. Purpose

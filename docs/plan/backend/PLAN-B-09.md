@@ -1,5 +1,7 @@
 # PLAN-B-09 — Requirements and Acceptance Criteria
 
+> **Changed by [PLAN-E-01](../../PLAN-E-01.md) (2026-11-29):** requirements no longer link to files. A gap is a requirement with no task; Met and Verified prove it.
+
 > **Implementation status (2026-11-16):** ✅ Done (MVP). Requirements, acceptance criteria, and their rules are enforced on the server. See [Implementation status](#implementation-status-mvp) at the end.
 
 

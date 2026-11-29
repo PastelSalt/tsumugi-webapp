@@ -1,5 +1,7 @@
 # PLAN-A-04L — Quick add, templates, first run, and command palette (Revision 3)
 
+> **Changed by [PLAN-E-01](../../PLAN-E-01.md) (2026-11-29):** "Add file" became **New note**, and the command palette searches notes.
+
 **Parent:** [PLAN-A-04.md](PLAN-A-04.md) · **Status:** Implemented (2026-11-14) · **New in Revision 3** · **Evidence:** RESEARCH.md 3.3, 3.5, section 10 (Todoist and Linear speed; Notion templates), section 11.3 items 7, 8, 10, 13
 
 ## 1. Purpose

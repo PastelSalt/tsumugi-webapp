@@ -27,7 +27,7 @@ const staticRoutes = {
 // /demo is the stable, shareable way into the sample workspace (no account, nothing saved).
 const demoEntry = '/demo'
 
-const workspacePaths = ['/home', '/projects', '/tasks', '/library', '/insights', '/account', '/help']
+const workspacePaths = ['/home', '/projects', '/tasks', '/notes', '/insights', '/account', '/help']
 
 // Paths from the earlier ten-module workspace keep working by redirecting to their new home.
 const legacyRedirects = {
@@ -35,8 +35,8 @@ const legacyRedirects = {
   '/milestones': '/projects?view=timeline',
   '/requirements': '/projects',
   '/revisions': '/projects',
-  '/assets': '/library',
-  '/documentation': '/library',
+  '/assets': '/notes',
+  '/documentation': '/notes',
   '/reports': '/insights',
   '/settings': '/account',
 }
@@ -51,6 +51,11 @@ function Route({ pathname }) {
   if (Page) return <Page />
 
   if (pathname === demoEntry) return <Redirect to="/home?demo=1" />
+  // The Library became Notes. Documents kept their ids, so an old link to one still opens it.
+  if (pathname === '/library') {
+    const old = new URLSearchParams(window.location.search).get('doc')
+    return <Redirect to={old ? `/notes?note=${encodeURIComponent(old)}` : '/notes'} />
+  }
   if (legacyRedirects[pathname]) return <Redirect to={legacyRedirects[pathname]} />
   if (workspacePaths.includes(pathname) || /^\/projects\/[^/]+$/.test(pathname)) return <WorkspaceApp pathname={pathname} />
   return <NotFoundPage />

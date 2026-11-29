@@ -22,7 +22,7 @@ export function useLocation() {
 
 // The sample workspace is marked by `?demo` in the address, so a reload or a shared link stays in the demo and nothing
 // is stored in the browser. Moving around inside the workspace carries the marker along.
-const WORKSPACE = /^\/(home|projects|tasks|library|insights|account|help)(\/|$)/
+const WORKSPACE = /^\/(home|projects|tasks|notes|library|insights|account|help)(\/|$)/
 const inDemo = () => new URLSearchParams(window.location.search).has('demo')
 
 export function navigate(to, { replace = false, scroll = true, focus = true } = {}) {

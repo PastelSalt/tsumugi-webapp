@@ -31,9 +31,10 @@ export function originCheck(req, _res, next) {
 
 const buckets = new Map()
 /** Small in-memory limiter, fine for one local process. Replaced by a shared store before deployment (PLAN-B-14). */
-export const rateLimit = ({ windowMs, max, key = (req) => req.ip }) => (req, _res, next) => {
+export const rateLimit = ({ windowMs, max, name, key = (req) => req.ip }) => (req, _res, next) => {
   if (config.env === 'test') return next()
-  const k = `${req.path}:${key(req)}`
+  // `name` shares one allowance across paths that differ only by an id.
+  const k = `${name ?? req.path}:${key(req)}`
   const now = Date.now()
   const bucket = buckets.get(k)
   if (!bucket || bucket.resetAt < now) { buckets.set(k, { count: 1, resetAt: now + windowMs }); return next() }

@@ -1,8 +1,9 @@
+import { LIMITS } from '../config.js'
 import { notFound, unprocessable } from '../errors.js'
-import { DocModel, FileModel, MilestoneModel, ProjectModel, TaskModel } from '../models.js'
+import { MilestoneModel, ProjectModel, TaskModel } from '../models.js'
 import { named, recordChange } from './changes.js'
 import { loadOne, loadProject, scope } from './common.js'
-import { coverage, isFinalFile, milestoneProgress, milestoneState, projectHealth, projectProgress, snapshot } from './insights.js'
+import { coverage, milestoneProgress, milestoneState, projectHealth, projectProgress, snapshot } from './insights.js'
 import { replaceLinks } from './links.js'
 import { deleteTask, updateTask } from './tasks.js'
 
@@ -21,16 +22,16 @@ export async function projectSummary(ctx, projectId) {
   const s = await snapshot(ctx)
   const tasks = s.tasks.filter((t) => t.projectId === projectId)
   const reqs = s.requirements.filter((r) => r.projectId === projectId)
-  const files = s.files.filter((f) => f.projectId === projectId)
+  const notes = s.notes.filter((n) => n.projectId === projectId)
   const miles = s.milestones.filter((m) => m.projectId === projectId)
   const next = miles.filter((m) => !m.done).sort((a, b) => a.due.localeCompare(b.due))[0] ?? null
   return {
     today: s.today,
     progress: projectProgress(s.tasks, projectId),
     health: projectHealth(s.tasks, projectId, s.today),
-    counts: { tasks: tasks.length, milestones: miles.length, requirements: reqs.length, files: files.length, changes: s.changes.filter((c) => c.projectId === projectId).length },
+    counts: { tasks: tasks.length, milestones: miles.length, requirements: reqs.length, notes: notes.length, changes: s.changes.filter((c) => c.projectId === projectId).length },
     nextMilestone: next,
-    coverage: coverage(reqs, tasks, files),
+    coverage: coverage(reqs, tasks),
   }
 }
 
@@ -40,17 +41,13 @@ export async function projectCoverage(ctx, projectId) {
   const s = await snapshot(ctx)
   const tasks = s.tasks.filter((t) => t.projectId === projectId)
   const reqs = s.requirements.filter((r) => r.projectId === projectId)
-  const files = s.files.filter((f) => f.projectId === projectId)
-  const gaps = reqs.flatMap((r) => {
-    const out = []
-    if (!tasks.some((t) => t.requirementIds.includes(r.id))) out.push({ code: 'requirement_has_no_task', requirementId: r.id, key: r.key, title: r.title })
-    if (!files.some((f) => f.requirementIds.includes(r.id) && isFinalFile(f))) out.push({ code: 'requirement_has_no_final_file', requirementId: r.id, key: r.key, title: r.title })
-    return out
-  })
+  const gaps = reqs
+    .filter((r) => !tasks.some((t) => t.requirementIds.includes(r.id)))
+    .map((r) => ({ code: 'requirement_has_no_task', requirementId: r.id, key: r.key, title: r.title }))
   const project = s.projects.find((p) => p.id === projectId)
   if (!project?.objective) gaps.push({ code: 'project_has_no_objective' })
   for (const m of s.milestones.filter((x) => x.projectId === projectId && !tasks.some((t) => t.milestoneId === x.id))) gaps.push({ code: 'milestone_has_no_tasks', milestoneId: m.id, title: m.title })
-  return { coverage: coverage(reqs, tasks, files), gaps }
+  return { coverage: coverage(reqs, tasks), gaps }
 }
 
 /** Milestones with derived state and progress, plus the project's date window, in one call (PLAN-B-07 section 5). */
@@ -82,7 +79,7 @@ export async function bulkTasks(ctx, { ids, action, value }) {
   return results
 }
 
-/** Moves a task to another project. Its milestone and links to the old project's requirements and files are cleared. */
+/** Moves a task to another project. Its milestone, requirement links, and prerequisites stay behind. */
 export async function moveTask(ctx, id, { projectId, milestoneId }) {
   const task = await loadOne(ctx, TaskModel, id, 'That task')
   await loadProject(ctx, task.projectId, { write: true })
@@ -91,26 +88,10 @@ export async function moveTask(ctx, id, { projectId, milestoneId }) {
   const milestone = milestoneId ? await MilestoneModel.findOne(scope(ctx, { _id: milestoneId, projectId })).lean() : null
   if (milestoneId && !milestone) throw notFound('That milestone')
   await replaceLinks(ctx, { projectId: task.projectId, relation: 'implements', type: 'Task', id: task._id, otherType: 'Requirement', otherIds: [] })
-  await replaceLinks(ctx, { projectId: task.projectId, relation: 'attached', type: 'Task', id: task._id, otherType: 'File', otherIds: [] })
-  const moved = await TaskModel.findOneAndUpdate(scope(ctx, { _id: id }), { projectId, milestoneId: milestone?._id ?? null }, { returnDocument: 'after' }).lean()
+  await TaskModel.updateMany({ workspaceId: ctx.workspaceId, prerequisiteIds: task._id }, { $pull: { prerequisiteIds: task._id } })
+  const moved = await TaskModel.findOneAndUpdate(scope(ctx, { _id: id }), { projectId, milestoneId: milestone?._id ?? null, prerequisiteIds: [] }, { returnDocument: 'after' }).lean()
   await recordChange(ctx, { projectId: task.projectId, recordType: 'Task', recordId: task._id, action: 'moved', summary: `Moved ${named(task.title)} to ${named(target.name)}` })
   await recordChange(ctx, { projectId, recordType: 'Task', recordId: task._id, action: 'moved', summary: `Moved ${named(task.title)} here from another project`, taskIds: [task._id] })
-  return moved
-}
-
-/** Moves a file or document to another project (links to the old project are removed). */
-export async function moveLibraryItem(ctx, kind, id, projectId) {
-  const Model = kind === 'document' ? DocModel : FileModel
-  const rec = await loadOne(ctx, Model, id, kind === 'document' ? 'That document' : 'That file')
-  await loadProject(ctx, rec.projectId, { write: true })
-  const target = await loadProject(ctx, projectId, { write: true })
-  if (String(target._id) === String(rec.projectId)) throw unprocessable('file.same_project', 'It is already in that project.')
-  const name = rec.title ?? rec.name
-  await replaceLinks(ctx, { projectId: rec.projectId, relation: 'satisfies', type: 'File', id: rec._id, otherType: 'Requirement', otherIds: [] })
-  await replaceLinks(ctx, { projectId: rec.projectId, relation: 'attached', type: 'File', id: rec._id, otherType: 'Task', otherIds: [] })
-  const moved = await Model.findOneAndUpdate(scope(ctx, { _id: id }), { projectId, milestoneId: null }, { returnDocument: 'after' }).lean()
-  await recordChange(ctx, { projectId: rec.projectId, recordType: 'File', recordId: rec._id, action: 'moved', summary: `Moved ${named(name)} to ${named(target.name)}` })
-  await recordChange(ctx, { projectId, recordType: 'File', recordId: rec._id, action: 'moved', summary: `Moved ${named(name)} here from another project` })
   return moved
 }
 
@@ -119,7 +100,7 @@ export async function moveLibraryItem(ctx, kind, id, projectId) {
 export async function trace(ctx, type, id) {
   const s = await snapshot(ctx)
   const project = (pid) => { const p = s.projects.find((x) => x.id === pid); return p && { type: 'Project', id: p.id, title: p.name, objective: p.objective } }
-  const node = (t, r) => r && { type: t, id: r.id, title: r.title ?? r.name, ...(r.key ? { key: r.key } : {}), ...(r.status ? { status: r.status } : {}), ...(r.isFinal || r.status === 'Final' ? { final: true } : {}) }
+  const node = (t, r) => r && { type: t, id: r.id, title: r.title, ...(r.key ? { key: r.key } : {}), ...(r.status ? { status: r.status } : {}) }
   const why = []
   const becomes = []
   const gaps = []
@@ -130,7 +111,6 @@ export async function trace(ctx, type, id) {
     const m = s.milestones.find((x) => x.id === t.milestoneId)
     if (m) why.push(node('Milestone', m))
     why.push(project(t.projectId))
-    t.fileIds.forEach((fid) => becomes.push(node('File', s.files.find((f) => f.id === fid))))
     t.changeIds.forEach((cid) => becomes.push({ type: 'Change', id: cid, title: s.changes.find((c) => c.id === cid)?.summary }))
     if (!t.requirementIds.length && t.status !== 'Done') gaps.push({ code: 'task_has_no_requirement' })
   } else if (type === 'requirement') {
@@ -140,17 +120,8 @@ export async function trace(ctx, type, id) {
     if (m) why.push(node('Milestone', m))
     why.push(project(r.projectId))
     s.tasks.filter((t) => t.requirementIds.includes(r.id)).forEach((t) => becomes.push(node('Task', t)))
-    s.files.filter((f) => f.requirementIds.includes(r.id)).forEach((f) => becomes.push(node('File', f)))
     s.changes.filter((c) => c.requirementIds.includes(r.id)).forEach((c) => becomes.push({ type: 'Change', id: c.id, title: c.summary }))
     if (!s.tasks.some((t) => t.requirementIds.includes(r.id))) gaps.push({ code: 'requirement_has_no_task' })
-    if (!s.files.some((f) => f.requirementIds.includes(r.id) && isFinalFile(f))) gaps.push({ code: 'requirement_has_no_final_file' })
-  } else if (type === 'file') {
-    const f = s.files.find((x) => x.id === id)
-    if (!f) throw notFound('That file')
-    f.requirementIds.forEach((rid) => why.push(node('Requirement', s.requirements.find((r) => r.id === rid))))
-    f.taskIds.forEach((tid) => why.push(node('Task', s.tasks.find((t) => t.id === tid))))
-    why.push(project(f.projectId))
-    s.changes.filter((c) => c.recordId === f.id).forEach((c) => becomes.push({ type: 'Change', id: c.id, title: c.summary }))
   } else if (type === 'milestone') {
     const m = s.milestones.find((x) => x.id === id)
     if (!m) throw notFound('That milestone')
@@ -162,11 +133,26 @@ export async function trace(ctx, type, id) {
   return { root: { type, id }, why: why.filter(Boolean), becomes: becomes.filter(Boolean), gaps }
 }
 
-/* ---------- files: usage and replacing bytes ---------- */
-export const QUOTA_BYTES = 1024 * 1024 * 1024
-export async function storageUsage(ctx) {
-  const rows = await FileModel.aggregate([{ $match: { workspaceId: ctx.workspaceId, deletedAt: null, storageKey: { $ne: null } } }, { $group: { _id: null, used: { $sum: '$bytes' }, count: { $sum: 1 } } }])
-  return { usedBytes: rows[0]?.used ?? 0, limitBytes: QUOTA_BYTES, fileCount: rows[0]?.count ?? 0 }
+/* ---------- task list export (CSV) ---------- */
+// A spreadsheet treats a cell starting with one of these as a formula, so it is quoted with a leading apostrophe.
+const cell = (value) => {
+  const text = String(value ?? '')
+  const safe = /^[=+\-@\t\r]/.test(text) ? `'${text}` : text
+  return /[",\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe
+}
+
+export async function tasksCsv(ctx, projectId) {
+  const project = await loadProject(ctx, projectId)
+  const s = await snapshot(ctx)
+  const tasks = s.tasks.filter((t) => t.projectId === projectId)
+  const milestone = new Map(s.milestones.map((m) => [m.id, m.title]))
+  const title = new Map(tasks.map((t) => [t.id, t.title]))
+  const rows = [
+    ['Title', 'Status', 'Priority', 'Blocked', 'Start', 'Due', 'Milestone', 'Waits on', 'Link', 'Notes'],
+    ...tasks.map((t) => [t.title, t.status, t.priority, t.blocked ? 'Yes' : 'No', t.start, t.due, milestone.get(t.milestoneId), t.prerequisiteIds.map((id) => title.get(id)).filter(Boolean).join('; '), t.link, t.notes]),
+  ]
+  // The byte order mark lets spreadsheet apps read the file as UTF-8.
+  return { name: `${project.slug}-tasks.csv`, content: `\ufeff${rows.map((r) => r.map(cell).join(',')).join('\r\n')}\r\n` }
 }
 
 /* ---------- calendar export (iCalendar) ---------- */
@@ -193,7 +179,7 @@ export const metricDefinitions = [
   { id: 'project_progress', name: 'Project progress', rule: 'Done tasks divided by all tasks in the project, rounded to a whole percent. Shown as "no tasks yet" when there are none.' },
   { id: 'milestone_state', name: 'Milestone state', rule: 'Done if marked done; otherwise Overdue if its due date has passed; otherwise Doing if it has started; otherwise Upcoming.' },
   { id: 'project_health', name: 'Project health', rule: 'At risk if any open task of the project is overdue; otherwise On track.' },
-  { id: 'coverage', name: 'Requirement coverage', rule: 'Complete means Met and verified. A gap is a requirement with no linked task, or with no linked Final file or document.' },
+  { id: 'coverage', name: 'Requirement coverage', rule: 'Complete means Met and verified. A gap is a requirement with no linked task.' },
 ]
 
 export const vocab = {
@@ -202,9 +188,7 @@ export const vocab = {
   priority: ['normal', 'high'],
   requirementType: ['Functional', 'Non-functional'],
   requirementStatus: ['Open', 'Met'],
-  documentStatus: ['Draft', 'Final'],
-  fileKind: ['document', 'image', 'media', 'data', 'link'],
   repeat: ['daily', 'weekly', 'monthly', 'yearly'],
-  limits: { title: 200, notes: 20000, documentBytes: 200000, uploadBytes: 100 * 1024 * 1024, storageBytes: QUOTA_BYTES },
+  limits: { title: LIMITS.title, notes: LIMITS.notes, noteCharacters: LIMITS.noteBody, noteCount: LIMITS.noteCount, noteBytes: LIMITS.noteBytes, projects: LIMITS.projects, tasks: LIMITS.tasks, updates: LIMITS.updates, prerequisites: LIMITS.prerequisites },
 }
 

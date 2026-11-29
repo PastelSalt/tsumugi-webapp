@@ -11,12 +11,9 @@ const PREVIEW_COPY = {
   'Mark done': ['Milestones close from their tasks', 'In the real product a milestone is done when you mark it, and it shows as Done once its tasks are finished. In this demo, finish its tasks to see its progress change.'],
   'Mark met': ['Marking a requirement met isn’t in the demo yet', 'In the real product this records that the acceptance criteria are satisfied and updates the project’s coverage. The demo shows requirements read-only.'],
   'Mark verified': ['Verifying isn’t in the demo yet', 'In the real product you tick Verified once you have checked the result yourself, which counts towards coverage. The demo shows this read-only.'],
-  'Link work': ['Linking work isn’t in the demo yet', 'In the real product you would connect tasks and files to this requirement so you can see what is behind it. The demo shows the links that already exist.'],
+  'Link work': ['Linking work isn’t in the demo yet', 'In the real product you would connect tasks to this requirement so you can see what is behind it. The demo shows the links that already exist.'],
   'Edit project': ['Editing projects isn’t in the demo yet', 'In the real product you would change the name, objective, dates, and phase here. You can create a project from a template today (it lasts for this visit).'],
-  'Add file': ['Adding files isn’t in the demo yet', 'In the real product you would upload a file or write a note and link it to a project and its requirements. Files here are sample data; nothing is uploaded.'],
   'Add requirement': ['Adding requirements isn’t in the demo yet', 'In the real product you would write what must be true when the project is done, then add acceptance criteria. The demo shows sample requirements.'],
-  Download: ['Downloading isn’t in the demo yet', 'In the real product this downloads the file. The demo shows only the file’s details, and no files are stored.'],
-  Edit: ['Editing documents isn’t in the demo yet', 'In the real product you would edit the Markdown and save a new version, which appears in History. In the demo you can read the document and view its source.'],
 }
 
 /**

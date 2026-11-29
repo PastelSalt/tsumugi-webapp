@@ -1,0 +1,47 @@
+/* Notes: the list beside the editor on wide screens; one at a time on narrow ones (PLAN-E-01 section 4). */
+.notes { display: grid; gap: var(--space-4); align-items: start; min-width: 0; }
+.notes__side { display: grid; gap: var(--space-3); align-content: start; min-width: 0; }
+.notes__blank { display: none; }
+.note-list__row { align-content: start; }
+.note-list__excerpt { display: -webkit-box; overflow: hidden; color: var(--muted); font-size: 13px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; }
+.note-list .row__title { overflow-wrap: anywhere; }
+.note-list .row__title svg { color: var(--pink); vertical-align: -1px; }
+
+.note-editor { display: grid; gap: var(--space-3); align-content: start; min-width: 0; padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper); }
+.note-editor--message { justify-items: start; }
+.note-editor__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.note-editor__back { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; }
+.note-editor__tools { display: flex; gap: 6px; margin-left: auto; }
+.note-editor__tools [aria-pressed="true"] { color: var(--paper); background: var(--ink); }
+.note-editor__tools button:disabled { opacity: 0.45; cursor: default; }
+.note-status { color: var(--muted); font-size: 13px; font-weight: 600; }
+.note-status--failed, .note-status--conflict { color: var(--danger); }
+.note-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--tone-warning-fg); border-radius: var(--radius-md); color: var(--tone-warning-fg); background: var(--tone-warning-bg); }
+.note-banner p { margin: 0; }
+.note-editor__title { width: 100%; min-width: 0; padding: 4px 0; border: 0; border-bottom: 2px solid var(--line); color: var(--ink); background: transparent; font: inherit; font-size: var(--text-title); font-weight: 700; }
+.note-editor__title:focus-visible { border-bottom-color: var(--pink); }
+.note-editor__meta { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3); }
+.note-field { display: grid; gap: 4px; font-size: 13px; font-weight: 700; }
+.note-field--tags { flex: 1 1 180px; }
+.note-field select, .note-field input { min-height: 40px; max-width: 100%; padding: 0 var(--space-3); border: 1px solid var(--control-border); border-radius: 10px; color: var(--ink); background: var(--paper); font: inherit; font-weight: 400; }
+.note-editor__body { width: 100%; min-height: 46vh; padding: var(--space-3) var(--space-4); border: 1px solid var(--control-border); border-radius: var(--radius-md); color: var(--ink); background: var(--paper); font: inherit; font-size: 16px; line-height: 1.6; resize: vertical; }
+.note-editor__preview { min-height: 46vh; padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md); overflow-wrap: anywhere; }
+.note-editor__preview > * + * { margin-top: var(--space-3); }
+.note-editor__preview a { color: var(--pink); text-decoration: underline; }
+.note-editor__preview ul, .note-editor__preview ol { padding-left: 22px; }
+.note-editor__preview blockquote { margin-inline: 0; padding-left: var(--space-3); border-left: 3px solid var(--lilac); color: var(--muted); }
+.note-editor__count { justify-self: end; margin: 0; font-size: 12px; }
+
+/* Narrow screens show the list or the open note, never both. */
+@media (max-width: 899px) {
+  .notes--open .notes__side { display: none; }
+  /* An open note takes the screen. The page heading stays for screen readers. */
+  .ws-content:has(.notes--open) .ws-page-header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ws-content:has(.notes--open) .ws-page-header__actions, .ws-content:has(.notes--open) .demo-note { display: none; }
+}
+@media (min-width: 900px) {
+  .notes { grid-template-columns: minmax(250px, 340px) minmax(0, 1fr); }
+  .notes__side { max-height: calc(100vh - 140px); overflow-y: auto; padding-right: 2px; position: sticky; top: 84px; }
+  .notes__blank { display: grid; justify-items: center; align-content: center; gap: var(--space-2); min-height: 320px; border: 2px dashed var(--line-strong); border-radius: var(--radius-lg); color: var(--muted); }
+  .note-editor__back { display: none; }
+}

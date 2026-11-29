@@ -30,9 +30,11 @@ function buildGrid(key, weekStart) {
  * Calendar view of tasks and milestone due dates. Selecting a day lists it in the agenda below the grid;
  * selecting a task there opens the usual task panel.
  */
-export default function CalendarView({ month, onMonth, day, onDay, matches, project, selectedId, onSelectTask }) {
+export default function CalendarView({ month, onMonth, day, onDay, matches, project, selectedId, onSelectTask, defaultDay, endDate, showProject = true }) {
   const { weekStart } = useWorkspace()
-  const key = month || DEMO_TODAY.slice(0, 7)
+  // A project's month opens on `defaultDay` (its next deadline); the Tasks calendar opens on today.
+  const key = month || (defaultDay ?? DEMO_TODAY).slice(0, 7)
+  const monthParam = (value) => (!defaultDay && value === DEMO_TODAY.slice(0, 7) ? null : value)
   const cells = buildGrid(key, weekStart)
   const refs = useRef({})
   const pendingFocus = useRef(null)
@@ -41,7 +43,7 @@ export default function CalendarView({ month, onMonth, day, onDay, matches, proj
   const milestones = data().milestones.filter((m) => project === 'all' || m.projectId === project)
   const byDay = (date) => ({ tasks: tasks.filter((t) => t.due === date), milestones: milestones.filter((m) => m.due === date) })
   const title = monthStart(key).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })
-  const selectedDay = day && cells.includes(day) ? day : (DEMO_TODAY.startsWith(key) ? DEMO_TODAY : `${key}-01`)
+  const selectedDay = day && cells.includes(day) ? day : defaultDay?.startsWith(key) ? defaultDay : (DEMO_TODAY.startsWith(key) ? DEMO_TODAY : `${key}-01`)
   const agenda = byDay(selectedDay)
   const isCurrent = key === DEMO_TODAY.slice(0, 7)
   const rovingDate = focusDate && cells.includes(focusDate) ? focusDate : selectedDay
@@ -80,7 +82,7 @@ export default function CalendarView({ month, onMonth, day, onDay, matches, proj
     pendingFocus.current = next
     setFocusDate(next)
     const nextMonth = next.slice(0, 7)
-    if (nextMonth !== key) onMonth(nextMonth === DEMO_TODAY.slice(0, 7) ? null : nextMonth)
+    if (nextMonth !== key) onMonth(monthParam(nextMonth))
   }
 
   return (
@@ -89,7 +91,7 @@ export default function CalendarView({ month, onMonth, day, onDay, matches, proj
         <h2 className="cal__title" aria-live="polite">{title}</h2>
         <div className="cal__nav" role="group" aria-label="Change month">
           <button className="ws-icon-button" type="button" aria-label="Previous month" onClick={() => onMonth(shiftMonth(key, -1))}><ChevronLeft size={18} aria-hidden="true" /></button>
-          <button className="button button--small button--secondary" type="button" disabled={isCurrent} onClick={() => onMonth(null)}>Today</button>
+          <button className="button button--small button--secondary" type="button" disabled={isCurrent && !defaultDay} onClick={() => { onMonth(monthParam(DEMO_TODAY.slice(0, 7))); if (defaultDay) onDay(DEMO_TODAY) }}>Today</button>
           <button className="ws-icon-button" type="button" aria-label="Next month" onClick={() => onMonth(shiftMonth(key, 1))}><ChevronRight size={18} aria-hidden="true" /></button>
         </div>
       </div>
@@ -100,9 +102,10 @@ export default function CalendarView({ month, onMonth, day, onDay, matches, proj
         {cells.map((date) => {
           const { tasks: dayTasks, milestones: dayMilestones } = byDay(date)
           const count = dayTasks.length + dayMilestones.length
+          const ends = endDate === date
           const inMonth = date.startsWith(key)
-          const label = `${formatDate(date)}${date === DEMO_TODAY ? ', today' : ''}, ${count} ${count === 1 ? 'item' : 'items'}`
-          const shown = [...dayMilestones.map((m) => ({ id: m.id, text: m.title, kind: 'milestone' })), ...dayTasks.map((t) => ({ id: t.id, text: t.title, kind: t.status === 'Done' ? 'done' : t.due < DEMO_TODAY ? 'overdue' : 'task', high: t.priority === 'high' }))]
+          const label = `${formatDate(date)}${date === DEMO_TODAY ? ', today' : ''}, ${count} ${count === 1 ? 'item' : 'items'}${ends ? ', the project ends' : ''}`
+          const shown = [...(ends ? [{ id: 'target', text: 'Project ends', kind: 'target' }] : []), ...dayMilestones.map((m) => ({ id: m.id, text: m.title, kind: 'milestone' })), ...dayTasks.map((t) => ({ id: t.id, text: t.title, kind: t.status === 'Done' ? 'done' : t.due < DEMO_TODAY ? 'overdue' : 'task', high: t.priority === 'high' }))]
           return (
             <li key={date}>
               <button type="button" className={`cal__day ${inMonth ? '' : 'cal__day--out'} ${date === DEMO_TODAY ? 'cal__day--today' : ''} ${date === selectedDay ? 'cal__day--selected' : ''}`} aria-pressed={date === selectedDay} aria-label={label} tabIndex={date === rovingDate ? 0 : -1} ref={(node) => { if (node) refs.current[date] = node }} onKeyDown={(event) => onDayKey(event, date)} onFocus={() => setFocusDate(date)} onClick={() => onDay(date)}>
@@ -130,7 +133,7 @@ export default function CalendarView({ month, onMonth, day, onDay, matches, proj
               {agenda.milestones.map((m) => (
                 <li key={m.id}><a className="row" href={`/projects/${m.projectId}?view=work&select=${m.id}`}><span className="row__main"><span className="row__title"><FlagIcon size={14} aria-hidden="true" /> {m.title}</span><span className="row__meta"><span>Milestone</span><span>{m.done ? 'Done' : 'Due'}</span></span></span></a></li>
               ))}
-              {agenda.tasks.map((t) => <li key={t.id}><TaskRow task={t} selected={selectedId === t.id} onSelect={onSelectTask} showProject /></li>)}
+              {agenda.tasks.map((t) => <li key={t.id}><TaskRow task={t} selected={selectedId === t.id} onSelect={onSelectTask} showProject={showProject} /></li>)}
             </ul>
           )}
       </section>

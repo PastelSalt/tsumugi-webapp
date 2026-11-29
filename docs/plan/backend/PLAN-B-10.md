@@ -1,5 +1,7 @@
 # PLAN-B-10 — Files and Object Storage
 
+> **Changed by [PLAN-E-01](../../PLAN-E-01.md) (2026-11-29):** ⛔ **Replaced.** Tsumugi has no file uploads, downloads, or storage. This plan and its status below are history; see Notes in PLAN-E-01 Part A.
+
 > **Implementation status (2026-11-16):** 🟡 Partly done (MVP). Files are stored on this computer instead of object storage, as chosen for the local MVP. See [Implementation status](#implementation-status-mvp) at the end.
 
 

@@ -1,7 +1,6 @@
 import request from 'supertest'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { nextDue } from '../src/lib/recurrence.js'
-import { contentMatches } from '../src/services/sniff.js'
 import { app, clearDb, makeProject, signUp, startDb, stopDb } from './helpers.js'
 
 beforeAll(startDb, 180_000)
@@ -9,7 +8,6 @@ afterAll(stopDb)
 beforeEach(clearDb)
 
 const api = '/api/v1'
-const PNG = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(32)])
 
 describe('recently deleted', () => {
   it('lists deleted records and restores each kind, with their links', async () => {
@@ -18,11 +16,12 @@ describe('recently deleted', () => {
     const req = (await a.post(`${api}/requirements`).send({ projectId: p.id, title: 'R' })).body.data
     const task = (await a.post(`${api}/tasks`).send({ projectId: p.id, title: 'T', requirementIds: [req.id] })).body.data
     const ms = (await a.post(`${api}/milestones`).send({ projectId: p.id, title: 'M', start: '2026-01-01', due: '2026-02-01' })).body.data
-    const doc = (await a.post(`${api}/documents`).send({ projectId: p.id, title: 'D', body: 'x' })).body.data
-    const file = (await a.post(`${api}/files`).field('projectId', p.id).attach('file', Buffer.from('hi'), 'n.txt')).body.data
-    await a.delete(`${api}/tasks/${task.id}`); await a.delete(`${api}/milestones/${ms.id}`); await a.delete(`${api}/documents/${doc.id}`); await a.delete(`${api}/files/${file.id}`)
+    const note = (await a.post(`${api}/notes`).send({ projectId: p.id, title: 'In project', body: 'x' })).body.data
+    const loose = (await a.post(`${api}/notes`).send({ title: 'Loose', body: 'y' })).body.data
+    await a.delete(`${api}/tasks/${task.id}`); await a.delete(`${api}/milestones/${ms.id}`); await a.delete(`${api}/notes/${note.id}`); await a.delete(`${api}/notes/${loose.id}`)
     const trash = (await a.get(`${api}/trash`)).body.data
-    expect(trash.map((t) => t.type).sort()).toEqual(['document', 'file', 'milestone', 'task'])
+    expect(trash.map((t) => t.type).sort()).toEqual(['milestone', 'note', 'note', 'task'])
+    expect(trash.find((t) => t.id === loose.id)).toMatchObject({ projectId: null, projectName: 'No project' })
     for (const t of trash) expect((await a.post(`${api}/trash/${t.type}/${t.id}/restore`)).status).toBe(200)
     expect((await a.get(`${api}/trash`)).body.data).toEqual([])
     expect((await a.get(`${api}/requirements/${req.id}`)).body.data.taskIds).toEqual([task.id]) // the link came back too
@@ -63,7 +62,7 @@ describe('account', () => {
     expect(exp.status).toBe(200)
     expect(exp.headers['content-disposition']).toMatch(/attachment/)
     const data = JSON.parse(exp.text)
-    expect(data.format).toBe('tsumugi-export-v1')
+    expect(data.format).toBe('tsumugi-export-v2')
     expect(data.tasks).toHaveLength(1)
     expect(exp.text).not.toMatch(/passwordHash|tokenHash/)
     const other = request.agent(app)
@@ -83,7 +82,7 @@ describe('account', () => {
     const pa = await makeProject(a); const pb = await makeProject(b)
     await a.post(`${api}/requirements`).send({ projectId: pa.id, title: 'R' })
     await b.post(`${api}/requirements`).send({ projectId: pb.id, title: 'R' })
-    await a.post(`${api}/files`).field('projectId', pa.id).attach('file', Buffer.from('hi'), 'n.txt')
+    await a.post(`${api}/notes`).send({ title: 'Mine', body: 'gone with the account' })
     expect((await a.patch(`${api}/workspace`).send({ name: 'Ada’s studio' })).body.data.name).toBe('Ada’s studio')
     expect((await a.post(`${api}/me/delete`).send({ password: 'wrong wrong wrong', confirm: 'DELETE' })).status).toBe(401)
     expect((await a.post(`${api}/me/delete`).send({ password: 'correct horse battery', confirm: 'nope' })).status).toBe(400)
@@ -113,7 +112,7 @@ describe('lookups and summaries', () => {
     const req = (await a.post(`${api}/requirements`).send({ projectId: p.id, title: 'R' })).body.data
     expect((await a.get(`${api}/requirements/by-key/${p.id}/req-001`)).body.data.id).toBe(req.id)
     const cov = (await a.get(`${api}/projects/${p.id}/coverage`)).body.data
-    expect(cov.gaps.map((g) => g.code)).toEqual(expect.arrayContaining(['requirement_has_no_task', 'requirement_has_no_final_file', 'project_has_no_objective']))
+    expect(cov.gaps.map((g) => g.code)).toEqual(expect.arrayContaining(['requirement_has_no_task', 'project_has_no_objective']))
     expect((await a.get(`${api}/vocab`)).body.data.workStatus).toEqual(['To do', 'Doing', 'Done'])
     expect((await a.get(`${api}/metrics/definitions`)).body.data.length).toBeGreaterThan(3)
   })
@@ -127,11 +126,11 @@ describe('lookups and summaries', () => {
     expect(t.why.map((n) => n.type)).toEqual(['Requirement', 'Project'])
     const r = (await a.get(`${api}/records/requirement/${req.id}/trace`)).body.data
     expect(r.becomes.some((n) => n.type === 'Task' && n.id === task.id)).toBe(true)
-    expect(r.gaps.map((g) => g.code)).toEqual(['requirement_has_no_final_file'])
+    expect(r.gaps).toEqual([])
     expect((await a.get(`${api}/records/task/${req.id}/trace`)).status).toBe(404)
   })
 
-  it('exports a calendar and reports storage use', async () => {
+  it('exports a calendar', async () => {
     const a = await signUp()
     const p = await makeProject(a)
     await a.post(`${api}/tasks`).send({ projectId: p.id, title: 'Send, the; draft', due: '2026-12-01' })
@@ -139,8 +138,6 @@ describe('lookups and summaries', () => {
     expect(ics.headers['content-type']).toMatch(/text\/calendar/)
     expect(ics.text).toContain('SUMMARY:Send\\, the\\; draft')
     expect(ics.text).toContain('DTSTART;VALUE=DATE:20261201')
-    await a.post(`${api}/files`).field('projectId', p.id).attach('file', Buffer.from('hello'), 'a.txt')
-    expect((await a.get(`${api}/files/usage`)).body.data).toMatchObject({ usedBytes: 5, fileCount: 1 })
   })
 })
 
@@ -161,7 +158,7 @@ describe('bulk and move', () => {
     expect((await a.get(`${api}/tasks`)).body.data).toHaveLength(0)
   })
 
-  it('moves tasks, files, and documents between projects and clears old links', async () => {
+  it('moves tasks between projects and clears old links', async () => {
     const a = await signUp()
     const p1 = await makeProject(a, { name: 'One', templateKind: 'blank' }); const p2 = await makeProject(a, { name: 'Two', templateKind: 'blank' })
     const req = (await a.post(`${api}/requirements`).send({ projectId: p1.id, title: 'R' })).body.data
@@ -169,10 +166,6 @@ describe('bulk and move', () => {
     const moved = (await a.post(`${api}/tasks/${t.id}/move`).send({ projectId: p2.id })).body.data
     expect(moved).toMatchObject({ projectId: p2.id, requirementIds: [] })
     expect((await a.post(`${api}/tasks/${t.id}/move`).send({ projectId: p2.id })).status).toBe(422)
-    const doc = (await a.post(`${api}/documents`).send({ projectId: p1.id, title: 'D', body: 'x' })).body.data
-    expect((await a.post(`${api}/documents/${doc.id}/move`).send({ projectId: p2.id })).body.data.projectId).toBe(p2.id)
-    const f = (await a.post(`${api}/files`).field('projectId', p1.id).attach('file', Buffer.from('hi'), 'n.txt')).body.data
-    expect((await a.post(`${api}/files/${f.id}/move`).send({ projectId: p2.id })).body.data.projectId).toBe(p2.id)
   })
 })
 
@@ -230,21 +223,17 @@ describe('recurring tasks', () => {
   })
 })
 
-describe('uploads and headers', () => {
-  it('checks file contents against the extension and replaces bytes in place', async () => {
+describe('headers and removed uploads', () => {
+  it('accepts no files on any route', async () => {
     const a = await signUp()
     const p = await makeProject(a)
-    expect(contentMatches('png', PNG)).toBe(true)
-    expect(contentMatches('png', Buffer.from('MZ\u0090 not an image'))).toBe(false)
-    const fake = await a.post(`${api}/files`).field('projectId', p.id).attach('file', Buffer.from('#!/bin/sh\necho hi'), 'pic.png')
-    expect(fake.status).toBe(422)
-    expect(fake.body.error.code).toBe('file.content_mismatch')
-    const ok = await a.post(`${api}/files`).field('projectId', p.id).attach('file', PNG, 'pic.png')
-    expect(ok.status).toBe(201)
-    const bigger = Buffer.concat([PNG, Buffer.alloc(100)])
-    const rep = await a.post(`${api}/files/${ok.body.data.id}/replace`).attach('file', bigger, 'other.png')
-    expect(rep.body.data.bytes).toBe(bigger.length)
-    expect((await a.post(`${api}/files/${ok.body.data.id}/replace`).attach('file', Buffer.from('x'), 'other.txt')).status).toBe(422)
+    for (const url of ['/files', '/files/links', '/documents', '/library']) {
+      expect((await a.post(`${api}${url}`).send({ projectId: p.id })).status, url).toBe(404)
+    }
+    // A multipart body is not read at all, so no file can reach the database or the disk.
+    const res = await a.post(`${api}/notes`).field('title', 'x').attach('file', Buffer.from('hello'), 'a.txt')
+    expect(res.status).toBe(201)
+    expect(res.body.data).toMatchObject({ title: 'Untitled note', body: '' })
   })
 
   it('sends locked-down security headers', async () => {

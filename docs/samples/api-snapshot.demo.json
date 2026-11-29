@@ -1,9 +1,9 @@
 {
-  "today": "2026-11-16",
-  "now": "2026-11-16T12:00:00.000Z",
+  "today": "2026-11-29",
+  "now": "2026-11-29T12:13:18.068Z",
   "projects": [
     {
-      "id": "6afac1f3f17f6280b0c1168e",
+      "id": "6b0c16dde54df160cd55b8e6",
       "name": "Field Notes 2025",
       "slug": "field-notes-2025",
       "category": "Research",
@@ -29,7 +29,7 @@
       "archived": true
     },
     {
-      "id": "6afac1f3f17f6280b0c1168c",
+      "id": "6b0c16dde54df160cd55b8e4",
       "name": "Atlas Zine",
       "slug": "atlas-zine",
       "category": "Creative",
@@ -58,7 +58,7 @@
       "archived": false
     },
     {
-      "id": "6afac1f3f17f6280b0c1168b",
+      "id": "6b0c16dde54df160cd55b8e3",
       "name": "Color & Memory",
       "slug": "color-and-memory",
       "category": "Research",
@@ -87,7 +87,7 @@
       "archived": false
     },
     {
-      "id": "6afac1f3f17f6280b0c11689",
+      "id": "6b0c16dde54df160cd55b8e1",
       "name": "Project Garden",
       "slug": "project-garden",
       "category": "Creative",
@@ -116,7 +116,7 @@
       "archived": false
     },
     {
-      "id": "6afac1f3f17f6280b0c1168a",
+      "id": "6b0c16dde54df160cd55b8e2",
       "name": "Tsumugi API",
       "slug": "tsumugi-api",
       "category": "Software",
@@ -145,7 +145,7 @@
       "archived": false
     },
     {
-      "id": "6afac1f3f17f6280b0c1168d",
+      "id": "6b0c16dde54df160cd55b8e5",
       "name": "Sketchbook Sprint",
       "slug": "sketchbook-sprint",
       "category": "Multimedia",
@@ -172,8 +172,8 @@
   ],
   "milestones": [
     {
-      "id": "6afac1f3f17f6280b0c11697",
-      "projectId": "6afac1f3f17f6280b0c1168c",
+      "id": "6b0c16dde54df160cd55b8ef",
+      "projectId": "6b0c16dde54df160cd55b8e4",
       "title": "Print run",
       "description": "Send final files to the printer and receive copies.",
       "start": "2026-08-01",
@@ -184,8 +184,8 @@
       "afterId": null
     },
     {
-      "id": "6afac1f3f17f6280b0c11690",
-      "projectId": "6afac1f3f17f6280b0c11689",
+      "id": "6b0c16dde54df160cd55b8e8",
+      "projectId": "6b0c16dde54df160cd55b8e1",
       "title": "Outline locked",
       "description": "Freeze the story outline for chapters one to three.",
       "start": "2026-09-15",
@@ -196,8 +196,8 @@
       "afterId": null
     },
     {
-      "id": "6afac1f3f17f6280b0c11695",
-      "projectId": "6afac1f3f17f6280b0c1168b",
+      "id": "6b0c16dde54df160cd55b8ed",
+      "projectId": "6b0c16dde54df160cd55b8e3",
       "title": "Interview protocol",
       "description": "Final protocol and consent process.",
       "start": "2026-09-20",
@@ -208,8 +208,8 @@
       "afterId": null
     },
     {
-      "id": "6afac1f3f17f6280b0c11691",
-      "projectId": "6afac1f3f17f6280b0c11689",
+      "id": "6b0c16dde54df160cd55b8e9",
+      "projectId": "6b0c16dde54df160cd55b8e1",
       "title": "Character bible",
       "description": "Finish profiles and reference art for the main cast.",
       "start": "2026-11-01",
@@ -217,11 +217,11 @@
       "phase": 2,
       "done": false,
       "blocked": false,
-      "afterId": "6afac1f3f17f6280b0c11690"
+      "afterId": "6b0c16dde54df160cd55b8e8"
     },
     {
-      "id": "6afac1f3f17f6280b0c1168f",
-      "projectId": "6afac1f3f17f6280b0c11689",
+      "id": "6b0c16dde54df160cd55b8e7",
+      "projectId": "6b0c16dde54df160cd55b8e1",
       "title": "Chapter one review",
       "description": "Review the opening chapter against the style guide.",
       "start": "2026-10-20",
@@ -232,8 +232,8 @@
       "afterId": null
     },
     {
-      "id": "6afac1f3f17f6280b0c11693",
-      "projectId": "6afac1f3f17f6280b0c1168a",
+      "id": "6b0c16dde54df160cd55b8eb",
+      "projectId": "6b0c16dde54df160cd55b8e2",
       "title": "Auth flow map",
       "description": "Document every sign-in and recovery state.",
       "start": "2026-11-05",
@@ -244,8 +244,8 @@
       "afterId": null
     },
     {
-      "id": "6afac1f3f17f6280b0c11696",
-      "projectId": "6afac1f3f17f6280b0c1168b",
+      "id": "6b0c16dde54df160cd55b8ee",
+      "projectId": "6b0c16dde54df160cd55b8e3",
       "title": "Data collection wave 1",
       "description": "Run the first round of participant sessions.",
       "start": "2026-11-01",
@@ -253,11 +253,11 @@
       "phase": 2,
       "done": false,
       "blocked": false,
-      "afterId": "6afac1f3f17f6280b0c11695"
+      "afterId": "6b0c16dde54df160cd55b8ed"
     },
     {
-      "id": "6afac1f3f17f6280b0c11694",
-      "projectId": "6afac1f3f17f6280b0c1168a",
+      "id": "6b0c16dde54df160cd55b8ec",
+      "projectId": "6b0c16dde54df160cd55b8e2",
       "title": "API schema v1",
       "description": "First reviewed schema for projects and requirements.",
       "start": "2026-11-20",
@@ -265,11 +265,11 @@
       "phase": 2,
       "done": false,
       "blocked": false,
-      "afterId": "6afac1f3f17f6280b0c11693"
+      "afterId": "6b0c16dde54df160cd55b8eb"
     },
     {
-      "id": "6afac1f3f17f6280b0c11692",
-      "projectId": "6afac1f3f17f6280b0c11689",
+      "id": "6b0c16dde54df160cd55b8ea",
+      "projectId": "6b0c16dde54df160cd55b8e1",
       "title": "Chapter two draft",
       "description": "First full draft of chapter two.",
       "start": "2026-11-16",
@@ -277,1320 +277,894 @@
       "phase": 3,
       "done": false,
       "blocked": false,
-      "afterId": "6afac1f3f17f6280b0c1168f"
+      "afterId": "6b0c16dde54df160cd55b8e7"
     }
   ],
   "tasks": [
     {
-      "id": "6afac1f3f17f6280b0c11698",
-      "projectId": "6afac1f3f17f6280b0c11689",
-      "milestoneId": "6afac1f3f17f6280b0c1168f",
+      "id": "6b0c16dde54df160cd55b8f0",
+      "projectId": "6b0c16dde54df160cd55b8e1",
+      "milestoneId": "6b0c16dde54df160cd55b8e7",
       "title": "Review opening scene notes",
       "notes": "Read the chapter one notes and confirm tone before the review.",
       "status": "Doing",
       "priority": "high",
+      "start": "2026-11-09",
       "due": "2026-11-12",
       "blocked": false,
       "subtasks": [
         {
           "text": "Read the notes",
           "done": true,
-          "id": "6afac1f3f17f6280b0c116d2"
+          "id": "6b0c16dde54df160cd55b918"
         },
         {
           "text": "Mark tone issues",
           "done": false,
-          "id": "6afac1f3f17f6280b0c116d3"
+          "id": "6b0c16dde54df160cd55b919"
         }
       ],
-      "requirementIds": [
-        "6afac1f3f17f6280b0c116a7"
+      "prerequisiteIds": [],
+      "updates": [
+        {
+          "id": "6b0c16dde54df160cd55b91b",
+          "body": "Two tone issues left in scene two.",
+          "at": "2026-11-11T18:05:00"
+        },
+        {
+          "id": "6b0c16dde54df160cd55b91a",
+          "body": "Started reading the notes.",
+          "at": "2026-11-09T09:30:00"
+        }
       ],
-      "fileIds": [
-        "6afac1f3f17f6280b0c116b0"
+      "link": "https://github.com/PastelSalt/tsumugi-webapp",
+      "recurrence": null,
+      "seriesId": null,
+      "requirementIds": [
+        "6b0c16dde54df160cd55b8ff"
       ],
       "changeIds": [
-        "6afac1f3f17f6280b0c11740",
-        "6afac1f3f17f6280b0c11748"
+        "6b0c16dde54df160cd55b961",
+        "6b0c16dde54df160cd55b969"
       ]
     },
     {
-      "id": "6afac1f3f17f6280b0c11699",
-      "projectId": "6afac1f3f17f6280b0c11689",
-      "milestoneId": "6afac1f3f17f6280b0c1168f",
+      "id": "6b0c16dde54df160cd55b8f1",
+      "projectId": "6b0c16dde54df160cd55b8e1",
+      "milestoneId": "6b0c16dde54df160cd55b8e7",
       "title": "Reconcile character names",
       "notes": "Check every name against the character bible.",
       "status": "To do",
       "priority": "high",
+      "start": "2026-11-12",
       "due": "2026-11-13",
       "blocked": false,
       "subtasks": [],
-      "requirementIds": [
-        "6afac1f3f17f6280b0c116a8"
+      "prerequisiteIds": [
+        "6b0c16dde54df160cd55b8f2"
       ],
-      "fileIds": [],
-      "changeIds": [
-        "6afac37fd00b4d956c8e61fc"
-      ]
+      "updates": [],
+      "link": "",
+      "recurrence": null,
+      "seriesId": null,
+      "requirementIds": [
+        "6b0c16dde54df160cd55b900"
+      ],
+      "changeIds": []
     },
     {
-      "id": "6afac1f3f17f6280b0c1169a",
-      "projectId": "6afac1f3f17f6280b0c11689",
-      "milestoneId": "6afac1f3f17f6280b0c11691",
+      "id": "6b0c16dde54df160cd55b8f2",
+      "projectId": "6b0c16dde54df160cd55b8e1",
+      "milestoneId": "6b0c16dde54df160cd55b8e9",
       "title": "Write character profiles",
       "notes": "One page per main character: voice, goals, relationships.",
       "status": "Doing",
       "priority": "high",
+      "start": "2026-11-02",
       "due": "2026-11-09",
       "blocked": false,
       "subtasks": [
         {
           "text": "Protagonist",
           "done": true,
-          "id": "6afac1f3f17f6280b0c116d6"
+          "id": "6b0c16dde54df160cd55b91e"
         },
         {
           "text": "Rival",
           "done": true,
-          "id": "6afac1f3f17f6280b0c116d7"
+          "id": "6b0c16dde54df160cd55b91f"
         },
         {
           "text": "Mentor",
           "done": false,
-          "id": "6afac1f3f17f6280b0c116d8"
+          "id": "6b0c16dde54df160cd55b920"
         },
         {
           "text": "Villain",
           "done": false,
-          "id": "6afac1f3f17f6280b0c116d9"
+          "id": "6b0c16dde54df160cd55b921"
         }
       ],
+      "prerequisiteIds": [],
+      "updates": [],
+      "link": "",
+      "recurrence": null,
+      "seriesId": null,
       "requirementIds": [
-        "6afac1f3f17f6280b0c116a8"
+        "6b0c16dde54df160cd55b900"
       ],
-      "fileIds": [],
       "changeIds": []
     },
     {
-      "id": "6afac1f3f17f6280b0c1169b",
-      "projectId": "6afac1f3f17f6280b0c11689",
-      "milestoneId": "6afac1f3f17f6280b0c11691",
+      "id": "6b0c16dde54df160cd55b8f3",
+      "projectId": "6b0c16dde54df160cd55b8e1",
+      "milestoneId": "6b0c16dde54df160cd55b8e9",
       "title": "Collect reference art",
       "notes": "Gather mood references for each character.",
       "status": "Doing",
       "priority": "normal",
+      "start": "2026-11-05",
       "due": "2026-11-11",
       "blocked": false,
       "subtasks": [],
+      "prerequisiteIds": [],
+      "updates": [],
+      "link": "",
+      "recurrence": null,
+      "seriesId": null,
       "requirementIds": [],
-      "fileIds": [
-        "6afac1f3f17f6280b0c116b3"
-      ],
       "changeIds": []
     },
     {
-      "id": "6afac1f3f17f6280b0c1169c",
-      "projectId": "6afac1f3f17f6280b0c11689",
-      "milestoneId": "6afac1f3f17f6280b0c11692",
+      "id": "6b0c16dde54df160cd55b8f4",
+      "projectId": "6b0c16dde54df160cd55b8e1",
+      "milestoneId": "6b0c16dde54df160cd55b8ea",
       "title": "Outline chapter two beats",
       "notes": "List the main story beats for chapter two.",
       "status": "To do",
       "priority": "normal",
+      "start": null,
       "due": null,
       "blocked": false,
       "subtasks": [],
+      "prerequisiteIds": [],
+      "updates": [],
+      "link": "",
+      "recurrence": null,
+      "seriesId": null,
       "requirementIds": [],
-      "fileIds": [],
       "changeIds": []
     },
     {
-      "id": "6afac1f3f17f6280b0c1169d",
-      "projectId": "6afac1f3f17f6280b0c11689",
-      "milestoneId": "6afac1f3f17f6280b0c11690",
+      "id": "6b0c16dde54df160cd55b8f5",
+      "projectId": "6b0c16dde54df160cd55b8e1",
+      "milestoneId": "6b0c16dde54df160cd55b8e8",
       "title": "Lock outline v2",
       "notes": "Final read-through and sign-off of the outline.",
       "status": "Done",
       "priority": "high",
+      "start": "2026-10-05",
       "due": "2026-10-15",
       "blocked": false,
       "subtasks": [],
+      "prerequisiteIds": [],
+      "updates": [],
+      "link": "",
+      "recurrence": null,
+      "seriesId": null,
       "requirementIds": [
-        "6afac1f3f17f6280b0c116aa"
-      ],
-      "fileIds": [
-        "6afac1f3f17f6280b0c116b2"
+        "6b0c16dde54df160cd55b902"
       ],
       "changeIds": [
-        "6afac1f3f17f6280b0c11759"
+        "6b0c16dde54df160cd55b97a"
       ]
     },
     {
-      "id": "6afac1f3f17f6280b0c1169e",
-      "projectId": "6afac1f3f17f6280b0c11689",
-      "milestoneId": "6afac1f3f17f6280b0c1168f",
+      "id": "6b0c16dde54df160cd55b8f6",
+      "projectId": "6b0c16dde54df160cd55b8e1",
+      "milestoneId": "6b0c16dde54df160cd55b8e7",
       "title": "Proof chapter one dialogue",
       "notes": "Read dialogue aloud and fix awkward lines.",
       "status": "To do",
       "priority": "normal",
+      "start": "2026-11-13",
       "due": "2026-11-18",
       "blocked": false,
       "subtasks": [],
-      "requirementIds": [
-        "6afac1f3f17f6280b0c116a7"
+      "prerequisiteIds": [
+        "6b0c16dde54df160cd55b8f0",
+        "6b0c16dde54df160cd55b8f1"
       ],
-      "fileIds": [],
+      "updates": [],
+      "link": "",
+      "recurrence": null,
+      "seriesId": null,
+      "requirementIds": [
+        "6b0c16dde54df160cd55b8ff"
+      ],
       "changeIds": [
-        "6afac1f3f17f6280b0c11744"
+        "6b0c16dde54df160cd55b965"
       ]
     },
     {
-      "id": "6afac1f3f17f6280b0c1169f",
-      "projectId": "6afac1f3f17f6280b0c1168a",
-      "milestoneId": "6afac1f3f17f6280b0c11693",
+      "id": "6b0c16dde54df160cd55b8f7",
+      "projectId": "6b0c16dde54df160cd55b8e2",
+      "milestoneId": "6b0c16dde54df160cd55b8eb",
       "title": "Map sign-in states",
       "notes": "Draw every state from first visit to recovery. Waiting on the session decision.",
       "status": "Doing",
       "priority": "high",
+      "start": "2026-11-06",
       "due": "2026-11-16",
       "blocked": true,
       "subtasks": [
         {
           "text": "List states",
           "done": true,
-          "id": "6afac1f3f17f6280b0c116df"
+          "id": "6b0c16dde54df160cd55b927"
         },
         {
           "text": "Draw diagram",
           "done": false,
-          "id": "6afac1f3f17f6280b0c116e0"
+          "id": "6b0c16dde54df160cd55b928"
         }
       ],
+      "prerequisiteIds": [],
+      "updates": [],
+      "link": "",
+      "recurrence": null,
+      "seriesId": null,
       "requirementIds": [
-        "6afac1f3f17f6280b0c116ab"
+        "6b0c16dde54df160cd55b903"
       ],
-      "fileIds": [],
       "changeIds": []
     },
     {
-      "id": "6afac1f3f17f6280b0c116a0",
-      "projectId": "6afac1f3f17f6280b0c1168a",
-      "milestoneId": "6afac1f3f17f6280b0c11693",
+      "id": "6b0c16dde54df160cd55b8f8",
+      "projectId": "6b0c16dde54df160cd55b8e2",
+      "milestoneId": "6b0c16dde54df160cd55b8eb",
       "title": "Choose session strategy",
       "notes": "Compare cookie and token sessions and write a recommendation.",
       "status": "To do",
       "priority": "high",
+      "start": "2026-11-09",
       "due": "2026-11-14",
       "blocked": false,
       "subtasks": [],
+      "prerequisiteIds": [],
+      "updates": [],
+      "link": "",
+      "recurrence": null,
+      "seriesId": null,
       "requirementIds": [
-        "6afac1f3f17f6280b0c116ab"
+        "6b0c16dde54df160cd55b903"
       ],
-      "fileIds": [],
       "changeIds": [
-        "6afac1f3f17f6280b0c1174b"
+        "6b0c16dde54df160cd55b96c"
       ]
     },
     {
-      "id": "6afac1f3f17f6280b0c116a1",
-      "projectId": "6afac1f3f17f6280b0c1168a",
-      "milestoneId": "6afac1f3f17f6280b0c11693",
+      "id": "6b0c16dde54df160cd55b8f9",
+      "projectId": "6b0c16dde54df160cd55b8e2",
+      "milestoneId": "6b0c16dde54df160cd55b8eb",
       "title": "Write auth threat notes",
       "notes": "List the main threats and mitigations for sign-in.",
       "status": "Doing",
       "priority": "normal",
+      "start": "2026-11-10",
       "due": "2026-11-18",
       "blocked": false,
       "subtasks": [],
-      "requirementIds": [
-        "6afac1f3f17f6280b0c116ab"
+      "prerequisiteIds": [
+        "6b0c16dde54df160cd55b8f8"
       ],
-      "fileIds": [],
+      "updates": [],
+      "link": "",
+      "recurrence": null,
+      "seriesId": null,
+      "requirementIds": [
+        "6b0c16dde54df160cd55b903"
+      ],
       "changeIds": [
-        "6afac1f3f17f6280b0c11755"
+        "6b0c16dde54df160cd55b976"
       ]
     },
     {
-      "id": "6afac1f3f17f6280b0c116a2",
-      "projectId": "6afac1f3f17f6280b0c1168a",
-      "milestoneId": "6afac1f3f17f6280b0c11694",
+      "id": "6b0c16dde54df160cd55b8fa",
+      "projectId": "6b0c16dde54df160cd55b8e2",
+      "milestoneId": "6b0c16dde54df160cd55b8ec",
       "title": "Draft schema for projects",
       "notes": "Fields and relationships for the projects collection.",
       "status": "To do",
       "priority": "normal",
+      "start": "2026-11-20",
       "due": "2026-11-25",
       "blocked": false,
       "subtasks": [],
-      "requirementIds": [
-        "6afac1f3f17f6280b0c116ad"
+      "prerequisiteIds": [
+        "6b0c16dde54df160cd55b8f8"
       ],
-      "fileIds": [
-        "6afac1f3f17f6280b0c116b7"
+      "updates": [],
+      "link": "",
+      "recurrence": null,
+      "seriesId": null,
+      "requirementIds": [
+        "6b0c16dde54df160cd55b905"
       ],
       "changeIds": []
     },
     {
-      "id": "6afac1f3f17f6280b0c116a3",
-      "projectId": "6afac1f3f17f6280b0c1168b",
-      "milestoneId": "6afac1f3f17f6280b0c11696",
+      "id": "6b0c16dde54df160cd55b8fb",
+      "projectId": "6b0c16dde54df160cd55b8e3",
+      "milestoneId": "6b0c16dde54df160cd55b8ee",
       "title": "Schedule participant sessions",
       "notes": "Book twelve sessions across three weeks.",
       "status": "Doing",
       "priority": "normal",
+      "start": "2026-11-02",
       "due": "2026-11-20",
       "blocked": false,
       "subtasks": [
         {
           "text": "Send invitations",
           "done": true,
-          "id": "6afac1f3f17f6280b0c116e5"
+          "id": "6b0c16dde54df160cd55b92d"
         },
         {
           "text": "Confirm rooms",
           "done": false,
-          "id": "6afac1f3f17f6280b0c116e6"
+          "id": "6b0c16dde54df160cd55b92e"
         }
       ],
+      "prerequisiteIds": [],
+      "updates": [],
+      "link": "",
+      "recurrence": null,
+      "seriesId": null,
       "requirementIds": [
-        "6afac1f3f17f6280b0c116ae"
+        "6b0c16dde54df160cd55b906"
       ],
-      "fileIds": [],
       "changeIds": []
     },
     {
-      "id": "6afac1f3f17f6280b0c116a4",
-      "projectId": "6afac1f3f17f6280b0c1168b",
-      "milestoneId": "6afac1f3f17f6280b0c11696",
+      "id": "6b0c16dde54df160cd55b8fc",
+      "projectId": "6b0c16dde54df160cd55b8e3",
+      "milestoneId": "6b0c16dde54df160cd55b8ee",
       "title": "Prepare consent forms",
       "notes": "Finalize and print consent forms.",
       "status": "Done",
       "priority": "normal",
+      "start": "2026-11-01",
       "due": "2026-11-05",
       "blocked": false,
       "subtasks": [],
+      "prerequisiteIds": [],
+      "updates": [],
+      "link": "",
+      "recurrence": null,
+      "seriesId": null,
       "requirementIds": [
-        "6afac1f3f17f6280b0c116ae"
+        "6b0c16dde54df160cd55b906"
       ],
-      "fileIds": [
-        "6afac1f3f17f6280b0c116b9"
-      ],
-      "changeIds": []
+      "changeIds": [
+        "6b0c16dde54df160cd55b97e"
+      ]
     },
     {
-      "id": "6afac1f3f17f6280b0c116a5",
-      "projectId": "6afac1f3f17f6280b0c1168b",
-      "milestoneId": "6afac1f3f17f6280b0c11696",
+      "id": "6b0c16dde54df160cd55b8fd",
+      "projectId": "6b0c16dde54df160cd55b8e3",
+      "milestoneId": "6b0c16dde54df160cd55b8ee",
       "title": "Transcribe first interviews",
       "notes": "Waiting on a secure storage decision.",
       "status": "To do",
       "priority": "normal",
+      "start": "2026-11-16",
       "due": "2026-11-22",
       "blocked": true,
       "subtasks": [],
-      "requirementIds": [
-        "6afac1f3f17f6280b0c116af"
+      "prerequisiteIds": [
+        "6b0c16dde54df160cd55b8fb"
       ],
-      "fileIds": [],
+      "updates": [],
+      "link": "",
+      "recurrence": null,
+      "seriesId": null,
+      "requirementIds": [
+        "6b0c16dde54df160cd55b907"
+      ],
       "changeIds": [
-        "6afac1f3f17f6280b0c1174f"
+        "6b0c16dde54df160cd55b970"
       ]
     },
     {
-      "id": "6afac1f3f17f6280b0c116a6",
-      "projectId": "6afac1f3f17f6280b0c1168c",
-      "milestoneId": "6afac1f3f17f6280b0c11697",
+      "id": "6b0c16dde54df160cd55b8fe",
+      "projectId": "6b0c16dde54df160cd55b8e4",
+      "milestoneId": "6b0c16dde54df160cd55b8ef",
       "title": "Archive print files",
       "notes": "Store final print-ready files.",
       "status": "Done",
       "priority": "normal",
+      "start": "2026-09-20",
       "due": "2026-10-01",
       "blocked": false,
       "subtasks": [],
+      "prerequisiteIds": [],
+      "updates": [],
+      "link": "",
+      "recurrence": null,
+      "seriesId": null,
       "requirementIds": [],
-      "fileIds": [
-        "6afac1f3f17f6280b0c116ba"
-      ],
       "changeIds": []
     }
   ],
   "requirements": [
     {
-      "id": "6afac1f3f17f6280b0c116a7",
-      "projectId": "6afac1f3f17f6280b0c11689",
+      "id": "6b0c16dde54df160cd55b8ff",
+      "projectId": "6b0c16dde54df160cd55b8e1",
       "key": "REQ-001",
       "title": "Opening scene sets the tone",
       "type": "Functional",
       "status": "Open",
       "verified": false,
-      "milestoneId": "6afac1f3f17f6280b0c1168f",
+      "milestoneId": "6b0c16dde54df160cd55b8e7",
       "description": "The first scene must establish mood, setting, and the main character within one page.",
       "acceptance": [
         {
           "text": "Tone matches the style guide",
           "met": true,
-          "id": "6afac1f3f17f6280b0c116eb"
+          "id": "6b0c16dde54df160cd55b933"
         },
         {
           "text": "Scene is under 600 words",
           "met": false,
-          "id": "6afac1f3f17f6280b0c116ec"
+          "id": "6b0c16dde54df160cd55b934"
         },
         {
           "text": "Sign-off recorded",
           "met": false,
-          "id": "6afac1f3f17f6280b0c116ed"
+          "id": "6b0c16dde54df160cd55b935"
         }
       ],
       "taskIds": [
-        "6afac1f3f17f6280b0c11698",
-        "6afac1f3f17f6280b0c1169e"
-      ],
-      "fileIds": [
-        "6afac1f3f17f6280b0c116bb",
-        "6afac1f3f17f6280b0c116bc"
+        "6b0c16dde54df160cd55b8f0",
+        "6b0c16dde54df160cd55b8f6"
       ]
     },
     {
-      "id": "6afac1f3f17f6280b0c116a8",
-      "projectId": "6afac1f3f17f6280b0c11689",
+      "id": "6b0c16dde54df160cd55b900",
+      "projectId": "6b0c16dde54df160cd55b8e1",
       "key": "REQ-002",
       "title": "Characters keep consistent names",
       "type": "Functional",
       "status": "Open",
       "verified": false,
-      "milestoneId": "6afac1f3f17f6280b0c11691",
+      "milestoneId": "6b0c16dde54df160cd55b8e9",
       "description": "Every named character uses the spelling in the character bible.",
       "acceptance": [
         {
           "text": "No spelling conflicts across chapters",
           "met": false,
-          "id": "6afac1f3f17f6280b0c116ef"
+          "id": "6b0c16dde54df160cd55b937"
         },
         {
           "text": "Bible lists every named character",
           "met": false,
-          "id": "6afac1f3f17f6280b0c116f0"
+          "id": "6b0c16dde54df160cd55b938"
         }
       ],
       "taskIds": [
-        "6afac1f3f17f6280b0c11699",
-        "6afac1f3f17f6280b0c1169a"
-      ],
-      "fileIds": [
-        "6afac1f3f17f6280b0c116bb"
+        "6b0c16dde54df160cd55b8f1",
+        "6b0c16dde54df160cd55b8f2"
       ]
     },
     {
-      "id": "6afac1f3f17f6280b0c116a9",
-      "projectId": "6afac1f3f17f6280b0c11689",
+      "id": "6b0c16dde54df160cd55b901",
+      "projectId": "6b0c16dde54df160cd55b8e1",
       "key": "REQ-003",
       "title": "Script exports to PDF in under 10 seconds",
       "type": "Non-functional",
       "status": "Open",
       "verified": false,
-      "milestoneId": "6afac1f3f17f6280b0c11692",
+      "milestoneId": "6b0c16dde54df160cd55b8ea",
       "description": "Exporting the full script to PDF must feel immediate.",
       "acceptance": [],
-      "taskIds": [],
-      "fileIds": []
+      "taskIds": []
     },
     {
-      "id": "6afac1f3f17f6280b0c116aa",
-      "projectId": "6afac1f3f17f6280b0c11689",
+      "id": "6b0c16dde54df160cd55b902",
+      "projectId": "6b0c16dde54df160cd55b8e1",
       "key": "REQ-004",
       "title": "Style guide approved",
       "type": "Functional",
       "status": "Met",
       "verified": true,
-      "milestoneId": "6afac1f3f17f6280b0c11690",
+      "milestoneId": "6b0c16dde54df160cd55b8e8",
       "description": "The style guide is reviewed and approved.",
       "acceptance": [
         {
           "text": "Reviewed",
           "met": true,
-          "id": "6afac1f3f17f6280b0c116f3"
+          "id": "6b0c16dde54df160cd55b93b"
         },
         {
           "text": "Approved",
           "met": true,
-          "id": "6afac1f3f17f6280b0c116f4"
+          "id": "6b0c16dde54df160cd55b93c"
         }
       ],
       "taskIds": [
-        "6afac1f3f17f6280b0c1169d"
-      ],
-      "fileIds": [
-        "6afac1f3f17f6280b0c116b2",
-        "6afac1f3f17f6280b0c116bd"
+        "6b0c16dde54df160cd55b8f5"
       ]
     },
     {
-      "id": "6afac1f3f17f6280b0c116ab",
-      "projectId": "6afac1f3f17f6280b0c1168a",
+      "id": "6b0c16dde54df160cd55b903",
+      "projectId": "6b0c16dde54df160cd55b8e2",
       "key": "REQ-005",
       "title": "Users can sign in with email",
       "type": "Functional",
       "status": "Open",
       "verified": false,
-      "milestoneId": "6afac1f3f17f6280b0c11693",
+      "milestoneId": "6b0c16dde54df160cd55b8eb",
       "description": "A returning user can sign in with an email address and password.",
       "acceptance": [
         {
           "text": "All sign-in states are documented",
           "met": false,
-          "id": "6afac1f3f17f6280b0c116f6"
+          "id": "6b0c16dde54df160cd55b93e"
         },
         {
           "text": "Session strategy is chosen",
           "met": false,
-          "id": "6afac1f3f17f6280b0c116f7"
+          "id": "6b0c16dde54df160cd55b93f"
         },
         {
           "text": "Threats are reviewed",
           "met": false,
-          "id": "6afac1f3f17f6280b0c116f8"
+          "id": "6b0c16dde54df160cd55b940"
         }
       ],
       "taskIds": [
-        "6afac1f3f17f6280b0c1169f",
-        "6afac1f3f17f6280b0c116a0",
-        "6afac1f3f17f6280b0c116a1"
-      ],
-      "fileIds": [
-        "6afac1f3f17f6280b0c116be"
+        "6b0c16dde54df160cd55b8f7",
+        "6b0c16dde54df160cd55b8f8",
+        "6b0c16dde54df160cd55b8f9"
       ]
     },
     {
-      "id": "6afac1f3f17f6280b0c116ac",
-      "projectId": "6afac1f3f17f6280b0c1168a",
+      "id": "6b0c16dde54df160cd55b904",
+      "projectId": "6b0c16dde54df160cd55b8e2",
       "key": "REQ-006",
       "title": "Auth responses under 300 ms",
       "type": "Non-functional",
       "status": "Open",
       "verified": false,
-      "milestoneId": "6afac1f3f17f6280b0c11694",
+      "milestoneId": "6b0c16dde54df160cd55b8ec",
       "description": "Authentication endpoints respond quickly under normal load.",
       "acceptance": [
         {
           "text": "Measured at the 95th percentile",
           "met": false,
-          "id": "6afac1f3f17f6280b0c116fa"
+          "id": "6b0c16dde54df160cd55b942"
         }
       ],
-      "taskIds": [],
-      "fileIds": []
+      "taskIds": []
     },
     {
-      "id": "6afac1f3f17f6280b0c116ad",
-      "projectId": "6afac1f3f17f6280b0c1168a",
+      "id": "6b0c16dde54df160cd55b905",
+      "projectId": "6b0c16dde54df160cd55b8e2",
       "key": "REQ-007",
       "title": "Projects store their metadata",
       "type": "Functional",
       "status": "Open",
       "verified": false,
-      "milestoneId": "6afac1f3f17f6280b0c11694",
+      "milestoneId": "6b0c16dde54df160cd55b8ec",
       "description": "Every project record stores its descriptive metadata.",
       "acceptance": [
         {
           "text": "Metadata fields are documented",
           "met": false,
-          "id": "6afac1f3f17f6280b0c116fc"
+          "id": "6b0c16dde54df160cd55b944"
         }
       ],
       "taskIds": [
-        "6afac1f3f17f6280b0c116a2"
-      ],
-      "fileIds": [
-        "6afac1f3f17f6280b0c116b7",
-        "6afac1f3f17f6280b0c116bf"
+        "6b0c16dde54df160cd55b8fa"
       ]
     },
     {
-      "id": "6afac1f3f17f6280b0c116ae",
-      "projectId": "6afac1f3f17f6280b0c1168b",
+      "id": "6b0c16dde54df160cd55b906",
+      "projectId": "6b0c16dde54df160cd55b8e3",
       "key": "REQ-008",
       "title": "Consent recorded for each participant",
       "type": "Functional",
       "status": "Met",
       "verified": true,
-      "milestoneId": "6afac1f3f17f6280b0c11696",
+      "milestoneId": "6b0c16dde54df160cd55b8ee",
       "description": "Each participant gives written consent before a session.",
       "acceptance": [
         {
           "text": "Form signed before the session",
           "met": true,
-          "id": "6afac1f3f17f6280b0c116fe"
+          "id": "6b0c16dde54df160cd55b946"
         },
         {
           "text": "Forms stored securely",
           "met": true,
-          "id": "6afac1f3f17f6280b0c116ff"
+          "id": "6b0c16dde54df160cd55b947"
         }
       ],
       "taskIds": [
-        "6afac1f3f17f6280b0c116a3",
-        "6afac1f3f17f6280b0c116a4"
-      ],
-      "fileIds": [
-        "6afac1f3f17f6280b0c116c0"
+        "6b0c16dde54df160cd55b8fb",
+        "6b0c16dde54df160cd55b8fc"
       ]
     },
     {
-      "id": "6afac1f3f17f6280b0c116af",
-      "projectId": "6afac1f3f17f6280b0c1168b",
+      "id": "6b0c16dde54df160cd55b907",
+      "projectId": "6b0c16dde54df160cd55b8e3",
       "key": "REQ-009",
       "title": "Transcripts stored securely",
       "type": "Non-functional",
       "status": "Open",
       "verified": false,
-      "milestoneId": "6afac1f3f17f6280b0c11696",
+      "milestoneId": "6b0c16dde54df160cd55b8ee",
       "description": "Interview transcripts are stored with access limited to you.",
       "acceptance": [
         {
           "text": "Storage location approved",
           "met": false,
-          "id": "6afac1f3f17f6280b0c11701"
+          "id": "6b0c16dde54df160cd55b949"
         }
       ],
       "taskIds": [
-        "6afac1f3f17f6280b0c116a5"
-      ],
-      "fileIds": []
+        "6b0c16dde54df160cd55b8fd"
+      ]
     }
   ],
-  "files": [
+  "notes": [
     {
-      "id": "6afac1f3f17f6280b0c116b6",
-      "projectId": "6afac1f3f17f6280b0c11689",
-      "name": "chapter-one-draft.docx",
-      "kind": "document",
-      "ext": "docx",
-      "mime": "",
-      "bytes": 220000,
-      "tags": [
-        "draft"
-      ],
-      "description": "Draft export being added to the library.",
-      "isFinal": false,
-      "milestoneId": null,
-      "url": null,
-      "host": null,
-      "updatedAt": "2026-11-12",
-      "requirementIds": [],
-      "taskIds": [],
-      "downloadable": false
-    },
-    {
-      "id": "6afac1f3f17f6280b0c116b0",
-      "projectId": "6afac1f3f17f6280b0c11689",
-      "name": "opening-scene-notes.md",
-      "kind": "document",
-      "ext": "md",
-      "mime": "",
-      "bytes": 18400,
-      "tags": [
-        "notes",
-        "chapter one"
-      ],
-      "description": "Working notes for the opening scene.",
-      "isFinal": false,
-      "milestoneId": null,
-      "url": null,
-      "host": null,
-      "updatedAt": "2026-11-11",
-      "requirementIds": [],
-      "taskIds": [
-        "6afac1f3f17f6280b0c11698"
-      ],
-      "downloadable": false
-    },
-    {
-      "id": "6afac1f3f17f6280b0c116b3",
-      "projectId": "6afac1f3f17f6280b0c11689",
-      "name": "moodboard.jpg",
-      "kind": "image",
-      "ext": "jpg",
-      "mime": "",
-      "bytes": 3100000,
-      "tags": [
-        "reference"
-      ],
-      "description": "Mood references for the main cast.",
-      "isFinal": false,
-      "milestoneId": null,
-      "url": null,
-      "host": null,
-      "updatedAt": "2026-11-11",
-      "requirementIds": [],
-      "taskIds": [
-        "6afac1f3f17f6280b0c1169b"
-      ],
-      "downloadable": false
-    },
-    {
-      "id": "6afac1f3f17f6280b0c116b1",
-      "projectId": "6afac1f3f17f6280b0c11689",
-      "name": "cover-art-v2.png",
-      "kind": "image",
-      "ext": "png",
-      "mime": "",
-      "bytes": 2480000,
-      "tags": [
-        "cover",
-        "art"
-      ],
-      "description": "Second pass of the cover illustration.",
-      "isFinal": false,
-      "milestoneId": null,
-      "url": null,
-      "host": null,
-      "updatedAt": "2026-11-09",
-      "requirementIds": [],
-      "taskIds": [],
-      "downloadable": false
-    },
-    {
-      "id": "6afac1f3f17f6280b0c116b7",
-      "projectId": "6afac1f3f17f6280b0c1168a",
-      "name": "schema-draft.xlsx",
-      "kind": "data",
-      "ext": "xlsx",
-      "mime": "",
-      "bytes": 96000,
-      "tags": [
-        "schema"
-      ],
-      "description": "Spreadsheet sketch of the projects schema.",
-      "isFinal": false,
-      "milestoneId": null,
-      "url": null,
-      "host": null,
-      "updatedAt": "2026-11-08",
-      "requirementIds": [
-        "6afac1f3f17f6280b0c116ad"
-      ],
-      "taskIds": [
-        "6afac1f3f17f6280b0c116a2"
-      ],
-      "downloadable": false
-    },
-    {
-      "id": "6afac1f3f17f6280b0c116b8",
-      "projectId": "6afac1f3f17f6280b0c1168a",
-      "name": "tsumugi-api repository",
-      "kind": "link",
-      "ext": "link",
-      "mime": "",
-      "bytes": 0,
-      "tags": [
-        "code"
-      ],
-      "description": "Source repository for the API.",
-      "isFinal": false,
-      "milestoneId": null,
-      "url": "https://github.com/",
-      "host": "github.com",
-      "updatedAt": "2026-11-06",
-      "requirementIds": [],
-      "taskIds": [],
-      "downloadable": false
-    },
-    {
-      "id": "6afac1f3f17f6280b0c116b5",
-      "projectId": "6afac1f3f17f6280b0c11689",
-      "name": "teaser-cut.mp4",
-      "kind": "media",
-      "ext": "mp4",
-      "mime": "",
-      "bytes": 48000000,
-      "tags": [
-        "teaser"
-      ],
-      "description": "Unreleased teaser cut.",
-      "isFinal": false,
-      "milestoneId": null,
-      "url": null,
-      "host": null,
-      "updatedAt": "2026-11-03",
-      "requirementIds": [],
-      "taskIds": [],
-      "downloadable": false
-    },
-    {
-      "id": "6afac1f3f17f6280b0c116b4",
-      "projectId": "6afac1f3f17f6280b0c11689",
-      "name": "theme-sketch.wav",
-      "kind": "media",
-      "ext": "wav",
-      "mime": "",
-      "bytes": 8900000,
-      "tags": [
-        "music"
-      ],
-      "description": "Rough sketch of the main theme.",
-      "isFinal": false,
-      "milestoneId": null,
-      "url": null,
-      "host": null,
-      "updatedAt": "2026-11-02",
-      "requirementIds": [],
-      "taskIds": [],
-      "downloadable": false
-    },
-    {
-      "id": "6afac1f3f17f6280b0c116b9",
-      "projectId": "6afac1f3f17f6280b0c1168b",
-      "name": "survey-responses.csv",
-      "kind": "data",
-      "ext": "csv",
-      "mime": "",
-      "bytes": 410000,
-      "tags": [
-        "survey",
-        "data"
-      ],
-      "description": "Pilot survey responses.",
-      "isFinal": false,
-      "milestoneId": null,
-      "url": null,
-      "host": null,
-      "updatedAt": "2026-10-20",
-      "requirementIds": [],
-      "taskIds": [
-        "6afac1f3f17f6280b0c116a4"
-      ],
-      "downloadable": false
-    },
-    {
-      "id": "6afac1f3f17f6280b0c116b2",
-      "projectId": "6afac1f3f17f6280b0c11689",
-      "name": "style-guide.pdf",
-      "kind": "document",
-      "ext": "pdf",
-      "mime": "",
-      "bytes": 5300000,
-      "tags": [
-        "style"
-      ],
-      "description": "Approved visual and writing style guide.",
-      "isFinal": true,
-      "milestoneId": null,
-      "url": null,
-      "host": null,
-      "updatedAt": "2026-10-15",
-      "requirementIds": [
-        "6afac1f3f17f6280b0c116aa"
-      ],
-      "taskIds": [
-        "6afac1f3f17f6280b0c1169d"
-      ],
-      "downloadable": false
-    },
-    {
-      "id": "6afac1f3f17f6280b0c116ba",
-      "projectId": "6afac1f3f17f6280b0c1168c",
-      "name": "atlas-final.pdf",
-      "kind": "document",
-      "ext": "pdf",
-      "mime": "",
-      "bytes": 12000000,
-      "tags": [
-        "print"
-      ],
-      "description": "Final print-ready export.",
-      "isFinal": true,
-      "milestoneId": null,
-      "url": null,
-      "host": null,
-      "updatedAt": "2026-09-29",
-      "requirementIds": [],
-      "taskIds": [
-        "6afac1f3f17f6280b0c116a6"
-      ],
-      "downloadable": false
-    },
-    {
-      "id": "6afac1f3f17f6280b0c116bb",
-      "projectId": "6afac1f3f17f6280b0c11689",
-      "name": "Chapter one script",
-      "kind": "document",
-      "ext": "md",
-      "bytes": 144,
-      "tags": [
-        "script"
-      ],
-      "description": "The chapter one script, in progress.",
-      "status": "Draft",
-      "version": 1,
-      "body": "# Chapter one script\n\n## Scene one\nThe garden gate is open. Someone has been here before.\n\n## Scene two\nA quiet conversation that sets the tone.",
-      "isDoc": true,
-      "isFinal": false,
-      "requirementIds": [
-        "6afac1f3f17f6280b0c116a7",
-        "6afac1f3f17f6280b0c116a8"
-      ],
-      "taskIds": [],
-      "milestoneId": "6afac1f3f17f6280b0c1168f",
-      "updatedAt": "2026-11-12"
-    },
-    {
-      "id": "6afac1f3f17f6280b0c116bc",
-      "projectId": "6afac1f3f17f6280b0c11689",
-      "name": "Opening brief",
-      "kind": "document",
-      "ext": "md",
-      "bytes": 504,
+      "id": "6b0c16dde54df160cd55b94d",
+      "projectId": "6b0c16dde54df160cd55b8e1",
+      "title": "Opening brief",
+      "excerpt": "Overview The opening chapter introduces the world and its main character. It must feel welcoming without explaining everything. Goals Establish tone and settin…",
       "tags": [
         "brief"
       ],
-      "description": "Scope and goals for the opening chapter.",
-      "status": "Draft",
-      "version": 4,
-      "body": "# Opening brief\n\n## Overview\nThe opening chapter introduces the world and its main character. It must feel welcoming without explaining everything.\n\n## Goals\n- Establish tone and setting in the first page\n- Introduce the protagonist through action\n- End on a **clear hook** into chapter two\n\n## Scope\nThis brief covers chapter one only. Later chapters get their own briefs.\n\n## Open questions\n1. Should the narrator be named?\n2. How much backstory belongs in the first scene?\n\n> Review date: 13 November.",
-      "isDoc": true,
-      "isFinal": false,
-      "requirementIds": [
-        "6afac1f3f17f6280b0c116a7"
-      ],
-      "taskIds": [],
-      "milestoneId": "6afac1f3f17f6280b0c1168f",
-      "updatedAt": "2026-11-12"
+      "pinned": true,
+      "revision": 1,
+      "bytes": 417,
+      "createdAt": "2026-11-12",
+      "updatedAt": "2026-11-12",
+      "editedAt": "2026-11-12T09:00:00"
     },
     {
-      "id": "6afac1f3f17f6280b0c116be",
-      "projectId": "6afac1f3f17f6280b0c1168a",
-      "name": "Auth design notes",
-      "kind": "document",
-      "ext": "md",
-      "bytes": 352,
+      "id": "6b0c16dde54df160cd55b950",
+      "projectId": "6b0c16dde54df160cd55b8e2",
+      "title": "Auth design notes",
+      "excerpt": "Decision Use server-side sessions with secure cookies. Why Simple revocation No tokens stored in the browser Alternatives Short-lived tokens with refresh Third…",
       "tags": [
         "decision"
       ],
-      "description": "Session strategy decision record.",
-      "status": "Draft",
-      "version": 2,
-      "body": "# Auth design notes\n\n## Decision\nUse server-side sessions with secure cookies.\n\n## Why\n- Simple revocation\n- No tokens stored in the browser\n- Works with the planned backend\n\n## Consequences\nThe client must send cookies with every request, and CSRF protection is required.\n\n## Alternatives\n1. Short-lived tokens with refresh\n2. Third-party sign-in only",
-      "isDoc": true,
-      "isFinal": false,
-      "requirementIds": [
-        "6afac1f3f17f6280b0c116ab"
-      ],
-      "taskIds": [],
-      "milestoneId": "6afac1f3f17f6280b0c11693",
-      "updatedAt": "2026-11-11"
+      "pinned": false,
+      "revision": 1,
+      "bytes": 216,
+      "createdAt": "2026-11-11",
+      "updatedAt": "2026-11-11",
+      "editedAt": "2026-11-11T09:00:00"
     },
     {
-      "id": "6afac1f3f17f6280b0c116bf",
-      "projectId": "6afac1f3f17f6280b0c1168a",
-      "name": "API schema outline",
-      "kind": "document",
-      "ext": "md",
-      "bytes": 183,
+      "id": "6b0c16dde54df160cd55b94e",
+      "projectId": null,
+      "title": "Ideas for later",
+      "excerpt": "A short story about the garden gate Try a two-color palette Reading: https://developer.mozilla.org/",
+      "tags": [
+        "ideas"
+      ],
+      "pinned": false,
+      "revision": 1,
+      "bytes": 120,
+      "createdAt": "2026-11-11",
+      "updatedAt": "2026-11-11",
+      "editedAt": "2026-11-11T09:00:00"
+    },
+    {
+      "id": "6b0c16dde54df160cd55b94f",
+      "projectId": "6b0c16dde54df160cd55b8e1",
+      "title": "Chapter one script",
+      "excerpt": "Scene one The garden gate is open. Someone has been here before. Scene two A quiet conversation that sets the tone.",
+      "tags": [
+        "script"
+      ],
+      "pinned": false,
+      "revision": 1,
+      "bytes": 140,
+      "createdAt": "2026-11-10",
+      "updatedAt": "2026-11-10",
+      "editedAt": "2026-11-10T09:00:00"
+    },
+    {
+      "id": "6b0c16dde54df160cd55b952",
+      "projectId": null,
+      "title": "This week",
+      "excerpt": "Call the printer on Friday Back up the sketchbook Rest on Sunday",
+      "tags": [],
+      "pinned": false,
+      "revision": 1,
+      "bytes": 79,
+      "createdAt": "2026-11-09",
+      "updatedAt": "2026-11-09",
+      "editedAt": "2026-11-09T09:00:00"
+    },
+    {
+      "id": "6b0c16dde54df160cd55b951",
+      "projectId": "6b0c16dde54df160cd55b8e2",
+      "title": "API schema outline",
+      "excerpt": "Collections projects milestones tasks requirements Relationships Every record stores its project ID.",
       "tags": [
         "spec"
       ],
-      "description": "Collections and relationships.",
-      "status": "Draft",
-      "version": 1,
-      "body": "# API schema outline\n\n## Collections\n- projects\n- milestones\n- tasks\n- requirements\n\n## Relationships\nEvery record stores its project ID. Links between records use IDs, not free text.",
-      "isDoc": true,
-      "isFinal": false,
-      "requirementIds": [
-        "6afac1f3f17f6280b0c116ad"
-      ],
-      "taskIds": [],
-      "milestoneId": "6afac1f3f17f6280b0c11694",
-      "updatedAt": "2026-11-08"
+      "pinned": false,
+      "revision": 1,
+      "bytes": 133,
+      "createdAt": "2026-11-08",
+      "updatedAt": "2026-11-08",
+      "editedAt": "2026-11-08T09:00:00"
     },
     {
-      "id": "6afac1f3f17f6280b0c116c0",
-      "projectId": "6afac1f3f17f6280b0c1168b",
-      "name": "Interview protocol",
-      "kind": "document",
-      "ext": "md",
-      "bytes": 261,
+      "id": "6b0c16dde54df160cd55b953",
+      "projectId": "6b0c16dde54df160cd55b8e3",
+      "title": "Interview protocol",
+      "excerpt": "Before the session Confirm consent Explain that the session is recorded Questions What color do you remember from that day? What did it feel like?",
       "tags": [
         "research"
       ],
-      "description": "Protocol and consent process.",
-      "status": "Final",
-      "version": 3,
-      "body": "# Interview protocol\n\n## Before the session\n1. Confirm consent\n2. Explain that the session is recorded\n\n## Questions\n- What color do you remember from that day?\n- What did it feel like?\n\n## After the session\nSend the transcript to the participant within a week.",
-      "isDoc": true,
-      "isFinal": true,
-      "requirementIds": [
-        "6afac1f3f17f6280b0c116ae"
-      ],
-      "taskIds": [],
-      "milestoneId": "6afac1f3f17f6280b0c11695",
-      "updatedAt": "2026-10-30"
+      "pinned": false,
+      "revision": 1,
+      "bytes": 181,
+      "createdAt": "2026-10-30",
+      "updatedAt": "2026-10-30",
+      "editedAt": "2026-10-30T09:00:00"
     },
     {
-      "id": "6afac1f3f17f6280b0c116bd",
-      "projectId": "6afac1f3f17f6280b0c11689",
-      "name": "Style guide",
-      "kind": "document",
-      "ext": "md",
-      "bytes": 288,
+      "id": "6b0c16dde54df160cd55b954",
+      "projectId": "6b0c16dde54df160cd55b8e1",
+      "title": "Style guide",
+      "excerpt": "Voice Warm, concrete, and a little playful. Prefer short sentences. Visual rules Solid colors, no gradients One accent color per scene Naming Use the spelling …",
       "tags": [
         "style"
       ],
-      "description": "Voice, visual rules, and naming.",
-      "status": "Final",
-      "version": 2,
-      "body": "# Style guide\n\n## Voice\nWarm, concrete, and a little playful. Prefer short sentences.\n\n## Visual rules\n- Solid colors, no gradients\n- One accent color per scene\n- Characters are always outlined\n\n## Naming\nUse the spelling in the character bible. When unsure, decide once and note it here.",
-      "isDoc": true,
-      "isFinal": true,
-      "requirementIds": [
-        "6afac1f3f17f6280b0c116aa"
-      ],
-      "taskIds": [],
-      "milestoneId": "6afac1f3f17f6280b0c11690",
-      "updatedAt": "2026-10-15"
-    },
-    {
-      "id": "6afac1f3f17f6280b0c116c1",
-      "projectId": "6afac1f3f17f6280b0c1168c",
-      "name": "Release notes: Atlas Zine 1.0",
-      "kind": "document",
-      "ext": "md",
-      "bytes": 134,
-      "tags": [
-        "release"
-      ],
-      "description": "What shipped in the first edition.",
-      "status": "Final",
-      "version": 1,
-      "body": "# Atlas Zine 1.0\n\n## Included\n- 24 pages of map illustrations\n- A short afterword\n\n## Print details\nRisograph, two colors, 150 copies.",
-      "isDoc": true,
-      "isFinal": true,
-      "requirementIds": [],
-      "taskIds": [],
-      "milestoneId": null,
-      "updatedAt": "2026-10-01"
+      "pinned": false,
+      "revision": 1,
+      "bytes": 208,
+      "createdAt": "2026-10-15",
+      "updatedAt": "2026-10-15",
+      "editedAt": "2026-10-15T09:00:00"
     }
   ],
   "changes": [
     {
-      "id": "6afac37fd00b4d956c8e61fc",
-      "projectId": "6afac1f3f17f6280b0c11689",
-      "at": "2026-11-16T08:49:03",
-      "summary": "Marked “Reconcile character names” done",
-      "recordType": "Task",
-      "recordId": "6afac1f3f17f6280b0c11699",
-      "reviewed": false,
-      "requirementIds": [],
-      "taskIds": [
-        "6afac1f3f17f6280b0c11699"
-      ]
-    },
-    {
-      "id": "6afac1f3f17f6280b0c11740",
-      "projectId": "6afac1f3f17f6280b0c11689",
+      "id": "6b0c16dde54df160cd55b961",
+      "projectId": "6b0c16dde54df160cd55b8e1",
       "at": "2026-11-12T10:42:00",
-      "summary": "Updated scope and goals in the Opening brief",
-      "recordType": "File",
-      "recordId": "6afac1f3f17f6280b0c116bc",
+      "summary": "Rewrote what the opening scene must do",
+      "recordType": "Requirement",
+      "recordId": "6b0c16dde54df160cd55b8ff",
       "reviewed": false,
-      "fromVersion": 3,
-      "toVersion": 4,
       "requirementIds": [
-        "6afac1f3f17f6280b0c116a7"
+        "6b0c16dde54df160cd55b8ff"
       ],
       "taskIds": [
-        "6afac1f3f17f6280b0c11698"
-      ],
-      "diff": [
-        {
-          "mark": "=",
-          "text": "# Opening brief"
-        },
-        {
-          "mark": "+",
-          "text": ""
-        },
-        {
-          "mark": "+",
-          "text": "## Overview"
-        },
-        {
-          "mark": "+",
-          "text": "The opening chapter introduces the world and its main character. It must feel welcoming without explaining everything."
-        },
-        {
-          "mark": "+",
-          "text": ""
-        },
-        {
-          "mark": "=",
-          "text": "## Goals"
-        },
-        {
-          "mark": "-",
-          "text": "- Establish tone in the first scene"
-        },
-        {
-          "mark": "-",
-          "text": "- End on a clear hook into chapter two"
-        },
-        {
-          "mark": "+",
-          "text": "- Establish tone and setting in the first page"
-        },
-        {
-          "mark": "+",
-          "text": "- Introduce the protagonist through action"
-        },
-        {
-          "mark": "+",
-          "text": "- End on a **clear hook** into chapter two"
-        },
-        {
-          "mark": "+",
-          "text": ""
-        },
-        {
-          "mark": "=",
-          "text": "## Scope"
-        },
-        {
-          "mark": "-",
-          "text": "This brief covers chapters one and two."
-        },
-        {
-          "mark": "+",
-          "text": "This brief covers chapter one only. Later chapters get their own briefs."
-        },
-        {
-          "mark": "+",
-          "text": ""
-        },
-        {
-          "mark": "+",
-          "text": "## Open questions"
-        },
-        {
-          "mark": "+",
-          "text": "1. Should the narrator be named?"
-        },
-        {
-          "mark": "+",
-          "text": "2. How much backstory belongs in the first scene?"
-        },
-        {
-          "mark": "+",
-          "text": ""
-        },
-        {
-          "mark": "+",
-          "text": "> Review date: 13 November."
-        }
+        "6b0c16dde54df160cd55b8f0"
       ]
     },
     {
-      "id": "6afac1f3f17f6280b0c11744",
-      "projectId": "6afac1f3f17f6280b0c11689",
+      "id": "6b0c16dde54df160cd55b965",
+      "projectId": "6b0c16dde54df160cd55b8e1",
       "at": "2026-11-12T09:15:00",
       "summary": "Added a dialogue proofing task",
       "recordType": "Task",
-      "recordId": "6afac1f3f17f6280b0c1169e",
+      "recordId": "6b0c16dde54df160cd55b8f6",
       "reviewed": false,
       "requirementIds": [
-        "6afac1f3f17f6280b0c116a7"
+        "6b0c16dde54df160cd55b8ff"
       ],
       "taskIds": [
-        "6afac1f3f17f6280b0c1169e"
+        "6b0c16dde54df160cd55b8f6"
       ]
     },
     {
-      "id": "6afac1f3f17f6280b0c11748",
-      "projectId": "6afac1f3f17f6280b0c11689",
-      "at": "2026-11-11T16:30:00",
-      "summary": "Replaced the opening scene notes",
-      "recordType": "File",
-      "recordId": "6afac1f3f17f6280b0c116b0",
+      "id": "6b0c16dde54df160cd55b969",
+      "projectId": "6b0c16dde54df160cd55b8e1",
+      "at": "2026-11-11T18:05:00",
+      "summary": "Added a progress update to “Review opening scene notes”",
+      "recordType": "Task",
+      "recordId": "6b0c16dde54df160cd55b8f0",
       "reviewed": true,
       "requirementIds": [],
       "taskIds": [
-        "6afac1f3f17f6280b0c11698"
+        "6b0c16dde54df160cd55b8f0"
       ]
     },
     {
-      "id": "6afac1f3f17f6280b0c1174b",
-      "projectId": "6afac1f3f17f6280b0c1168a",
+      "id": "6b0c16dde54df160cd55b96c",
+      "projectId": "6b0c16dde54df160cd55b8e2",
       "at": "2026-11-11T11:05:00",
-      "summary": "Rewrote the session strategy section",
-      "recordType": "File",
-      "recordId": "6afac1f3f17f6280b0c116be",
+      "summary": "Started “Choose session strategy” again",
+      "recordType": "Task",
+      "recordId": "6b0c16dde54df160cd55b8f8",
       "reviewed": false,
-      "fromVersion": 1,
-      "toVersion": 2,
       "requirementIds": [
-        "6afac1f3f17f6280b0c116ab"
+        "6b0c16dde54df160cd55b903"
       ],
       "taskIds": [
-        "6afac1f3f17f6280b0c116a0"
-      ],
-      "diff": [
-        {
-          "mark": "=",
-          "text": "# Auth design notes"
-        },
-        {
-          "mark": "+",
-          "text": ""
-        },
-        {
-          "mark": "=",
-          "text": "## Decision"
-        },
-        {
-          "mark": "-",
-          "text": "Use short-lived tokens stored in the browser."
-        },
-        {
-          "mark": "-",
-          "text": "## Why"
-        },
-        {
-          "mark": "+",
-          "text": "Use server-side sessions with secure cookies."
-        },
-        {
-          "mark": "+",
-          "text": ""
-        },
-        {
-          "mark": "+",
-          "text": "## Why"
-        },
-        {
-          "mark": "+",
-          "text": "- Simple revocation"
-        },
-        {
-          "mark": "+",
-          "text": "- No tokens stored in the browser"
-        },
-        {
-          "mark": "+",
-          "text": "- Works with the planned backend"
-        },
-        {
-          "mark": "+",
-          "text": ""
-        },
-        {
-          "mark": "+",
-          "text": "## Consequences"
-        },
-        {
-          "mark": "+",
-          "text": "The client must send cookies with every request, and CSRF protection is required."
-        },
-        {
-          "mark": "+",
-          "text": ""
-        },
-        {
-          "mark": "+",
-          "text": "## Alternatives"
-        },
-        {
-          "mark": "+",
-          "text": "1. Short-lived tokens with refresh"
-        },
-        {
-          "mark": "+",
-          "text": "2. Third-party sign-in only"
-        }
+        "6b0c16dde54df160cd55b8f8"
       ]
     },
     {
-      "id": "6afac1f3f17f6280b0c1174f",
-      "projectId": "6afac1f3f17f6280b0c1168b",
+      "id": "6b0c16dde54df160cd55b970",
+      "projectId": "6b0c16dde54df160cd55b8e3",
       "at": "2026-11-10T14:20:00",
       "summary": "Marked transcript storage as not yet verified",
       "recordType": "Requirement",
-      "recordId": "6afac1f3f17f6280b0c116af",
+      "recordId": "6b0c16dde54df160cd55b907",
       "reviewed": false,
       "requirementIds": [
-        "6afac1f3f17f6280b0c116af"
+        "6b0c16dde54df160cd55b907"
       ],
       "taskIds": [
-        "6afac1f3f17f6280b0c116a5"
+        "6b0c16dde54df160cd55b8fd"
       ]
     },
     {
-      "id": "6afac1f3f17f6280b0c11753",
-      "projectId": "6afac1f3f17f6280b0c11689",
+      "id": "6b0c16dde54df160cd55b974",
+      "projectId": "6b0c16dde54df160cd55b8e1",
       "at": "2026-11-09T09:00:00",
-      "summary": "Uploaded cover art v2",
-      "recordType": "File",
-      "recordId": "6afac1f3f17f6280b0c116b1",
+      "summary": "Updated the milestone “Character bible”",
+      "recordType": "Milestone",
+      "recordId": "6b0c16dde54df160cd55b8e9",
       "reviewed": true,
       "requirementIds": [],
       "taskIds": []
     },
     {
-      "id": "6afac1f3f17f6280b0c11755",
-      "projectId": "6afac1f3f17f6280b0c1168a",
+      "id": "6b0c16dde54df160cd55b976",
+      "projectId": "6b0c16dde54df160cd55b8e2",
       "at": "2026-11-06T17:45:00",
-      "summary": "Added a threat model outline",
-      "recordType": "File",
-      "recordId": "6afac1f3f17f6280b0c116be",
+      "summary": "Added the task “Write auth threat notes”",
+      "recordType": "Task",
+      "recordId": "6b0c16dde54df160cd55b8f9",
       "reviewed": true,
-      "fromVersion": 0,
-      "toVersion": 1,
       "requirementIds": [
-        "6afac1f3f17f6280b0c116ab"
+        "6b0c16dde54df160cd55b903"
       ],
       "taskIds": [
-        "6afac1f3f17f6280b0c116a1"
-      ],
-      "diff": [
-        {
-          "mark": "+",
-          "text": "# Auth design notes"
-        },
-        {
-          "mark": "+",
-          "text": "## Decision"
-        },
-        {
-          "mark": "+",
-          "text": "Use short-lived tokens stored in the browser."
-        },
-        {
-          "mark": "+",
-          "text": "## Why"
-        }
+        "6b0c16dde54df160cd55b8f9"
       ]
     },
     {
-      "id": "6afac1f3f17f6280b0c11759",
-      "projectId": "6afac1f3f17f6280b0c11689",
+      "id": "6b0c16dde54df160cd55b97a",
+      "projectId": "6b0c16dde54df160cd55b8e1",
       "at": "2026-10-28T10:10:00",
       "summary": "Marked the outline as locked",
       "recordType": "Milestone",
-      "recordId": "6afac1f3f17f6280b0c11690",
+      "recordId": "6b0c16dde54df160cd55b8e8",
       "reviewed": true,
       "requirementIds": [
-        "6afac1f3f17f6280b0c116aa"
+        "6b0c16dde54df160cd55b902"
       ],
       "taskIds": [
-        "6afac1f3f17f6280b0c1169d"
+        "6b0c16dde54df160cd55b8f5"
       ]
     },
     {
-      "id": "6afac1f3f17f6280b0c1175d",
-      "projectId": "6afac1f3f17f6280b0c1168b",
+      "id": "6b0c16dde54df160cd55b97e",
+      "projectId": "6b0c16dde54df160cd55b8e3",
       "at": "2026-10-20T13:00:00",
-      "summary": "Updated the survey export",
-      "recordType": "File",
-      "recordId": "6afac1f3f17f6280b0c116b9",
+      "summary": "Marked “Prepare consent forms” done",
+      "recordType": "Task",
+      "recordId": "6b0c16dde54df160cd55b8fc",
       "reviewed": false,
       "requirementIds": [],
-      "taskIds": []
+      "taskIds": [
+        "6b0c16dde54df160cd55b8fc"
+      ]
     }
   ]
 }

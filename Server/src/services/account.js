@@ -1,28 +1,32 @@
 import fs from 'node:fs'
+import path from 'node:path'
+import mongoose from 'mongoose'
+import { config } from '../config.js'
 import { AppError } from '../errors.js'
 import { verifyPassword } from '../lib/password.js'
-import { AuditModel, ChangeModel, CounterModel, DocModel, DocVersionModel, FileModel, LinkModel, MilestoneModel, ProjectModel, RequirementModel, SessionModel, TaskModel, UserModel, WorkspaceModel } from '../models.js'
+import { AuditModel, ChangeModel, CounterModel, LinkModel, MilestoneModel, NoteModel, ProjectModel, RequirementModel, SessionModel, TaskModel, UserModel, WorkspaceModel } from '../models.js'
 import { clean } from '../lib/serialize.js'
 import { snapshot } from './insights.js'
-import { workspaceDir } from './library.js'
+import { listNotes, shapeNote } from './notes.js'
 import { publicUser } from './auth.js'
+
+/** Collections written by earlier versions, which stored uploaded files and documents. */
+export const LEGACY_COLLECTIONS = ['files', 'docs', 'docversions']
 
 /** Everything the person has stored, as one JSON document (data portability, PLAN-B-05 section 8.1). Secrets are never included. */
 export async function exportData(ctx) {
   const snap = await snapshot(ctx)
-  const docs = await DocModel.find({ workspaceId: ctx.workspaceId }).select('_id').lean()
-  const versions = await DocVersionModel.find({ workspaceId: ctx.workspaceId, documentId: { $in: docs.map((d) => d._id) } }).sort({ documentId: 1, version: 1 }).lean()
+  const notes = (await listNotes(ctx)).map((n) => shapeNote(ctx, n, { withBody: true }))
   const links = await LinkModel.find({ workspaceId: ctx.workspaceId, deletedAt: null }).lean()
   const user = await UserModel.findById(ctx.userId).lean()
   return {
-    format: 'tsumugi-export-v1',
+    format: 'tsumugi-export-v2',
     exportedAt: new Date().toISOString(),
     account: publicUser(user),
     workspace: { id: String(ctx.workspaceId) },
-    ...Object.fromEntries(['projects', 'milestones', 'tasks', 'requirements', 'files', 'changes'].map((k) => [k, snap[k]])),
-    documentVersions: clean(versions),
+    ...Object.fromEntries(['projects', 'milestones', 'tasks', 'requirements', 'changes'].map((k) => [k, snap[k]])),
+    notes,
     links: clean(links),
-    note: 'Uploaded files are not included in this JSON; they are stored in the uploads folder of the server.',
   }
 }
 
@@ -48,15 +52,17 @@ export async function renameWorkspace(ctx, name) {
   return { id: String(ws._id), name: ws.name, type: ws.type }
 }
 
-/** Permanently deletes the account and everything in it, including uploaded files. Requires the password. */
+/** Permanently deletes the account and everything in it. Requires the password. */
 export async function deleteAccount(ctx, password) {
   const user = await UserModel.findById(ctx.userId).select('+passwordHash')
   if (!user || !(await verifyPassword(password, user.passwordHash))) throw new AppError(401, 'auth.invalid_credentials', 'Your password is not correct.')
   const w = { workspaceId: ctx.workspaceId }
   const projectIds = (await ProjectModel.find(w).select('_id').lean()).map((p) => `req:${p._id}`)
   await CounterModel.deleteMany({ scope: { $in: projectIds } })
-  await Promise.all([ProjectModel, MilestoneModel, TaskModel, RequirementModel, FileModel, DocModel, DocVersionModel, ChangeModel, LinkModel].map((M) => M.deleteMany(w)))
-  fs.rmSync(workspaceDir(ctx), { recursive: true, force: true })
+  await Promise.all([ProjectModel, MilestoneModel, TaskModel, RequirementModel, NoteModel, ChangeModel, LinkModel].map((M) => M.deleteMany(w)))
+  // Anything an earlier version stored for this account goes too.
+  await Promise.all(LEGACY_COLLECTIONS.map((name) => mongoose.connection.collection(name).deleteMany(w)))
+  fs.rmSync(path.join(config.legacyUploadDir, String(ctx.workspaceId)), { recursive: true, force: true })
   await Promise.all([SessionModel.deleteMany({ userId: ctx.userId }), AuditModel.deleteMany({ userId: ctx.userId }), WorkspaceModel.deleteOne({ _id: ctx.workspaceId })])
   await UserModel.deleteOne({ _id: ctx.userId })
 }

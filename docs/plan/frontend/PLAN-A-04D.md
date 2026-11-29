@@ -1,5 +1,7 @@
 # PLAN-A-04D — Work and milestones (project **Work** tab, Projects **Timeline**) (Revision 3)
 
+> **Changed by [PLAN-E-01](../../PLAN-E-01.md) (2026-11-29):** **Work** offers List, Chart, Month, and Both; the chart replaces the milestone timeline inside a project (the all-projects timeline stays).
+
 **Parent:** [PLAN-A-04.md](PLAN-A-04.md) · **Replaces:** the `/milestones` page · **Status:** Implemented (2026-11-14) · **Evidence:** RESEARCH.md D2, D3; Trello's "ceiling" lesson (section 10)
 
 ## 1. Purpose

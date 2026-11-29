@@ -101,7 +101,7 @@ function Ticker() {
 }
 
 function Scraps() {
-  const scraps = ['Notes in one app', 'Files in another', 'Tasks somewhere else', 'The “why” in a chat from March']
+  const scraps = ['Notes in one app', 'Links in another', 'Tasks somewhere else', 'The “why” in a chat from March']
   return (
     <div className="scraps" aria-hidden="true">
       <ThreadMark className="scraps__thread" />
@@ -313,7 +313,7 @@ export default function LandingPage() {
           <div className="hero__copy">
             <p className="eyebrow"><Sparkles size={14} strokeWidth={2.5} aria-hidden="true" /> Creative &amp; technical production management</p>
             <h1 id="hero-title"><Words text="Weaving ideas into" /> <em><Words text="finished work." /></em></h1>
-            <p className="hero__lead">Tsumugi brings projects, requirements, milestones, tasks, assets, and revisions into one living thread — so you can always see why a piece of work exists and what it became.</p>
+            <p className="hero__lead">Tsumugi brings projects, requirements, milestones, tasks, notes, and revisions into one living thread — so you can always see why a piece of work exists and what it became.</p>
             <div className="hero__actions">
               <a className="button button--primary" href="/register">Create your workspace <ArrowUpRight size={17} strokeWidth={2.5} aria-hidden="true" /></a>
               <a className="button button--secondary" href="/demo"><Play size={15} strokeWidth={2.5} aria-hidden="true" /> Explore the demo</a>
@@ -336,7 +336,7 @@ export default function LandingPage() {
             <p className="eyebrow" data-reveal>A workspace for the whole making</p>
             <h2 id="story-title" data-split><Words text="The work is more than a checklist." /></h2>
             <p data-reveal>Every project has a reason, a rhythm, and a record of how it became real. Tsumugi helps you hold those pieces together, whether you are shipping software, writing a story, researching a question, or making something entirely your own.</p>
-            <p data-reveal>Notes in one place, files in another, tasks somewhere else — and the reason behind it all lost along the way. Tsumugi ties them back into a single thread.</p>
+            <p data-reveal>Notes in one place, links in another, tasks somewhere else — and the reason behind it all lost along the way. Tsumugi ties them back into a single thread.</p>
           </div>
           <Scraps />
         </section>

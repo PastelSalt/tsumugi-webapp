@@ -1,4 +1,5 @@
 import { Fragment } from 'react'
+import { trimAddress } from '../pages/workspace/data/links'
 
 /**
  * Minimal Markdown parser/renderer for the project's own documents (legal drafts, later the
@@ -12,12 +13,16 @@ export const slugify = (text) => text
   .replace(/[^a-z0-9]+/g, '-')
   .replace(/^-+|-+$/g, '')
 
-const INLINE = /(`[^`]+`)|(\*\*[^*]+\*\*)|(\*[^*]+\*)|(\[[^\]]+\]\([^)]+\))/g
+const INLINE = /(`[^`]+`)|(\*\*[^*]+\*\*)|(\*[^*\s][^*]*\*)|(\[[^\]]+\]\([^)]+\))|(https?:\/\/[^\s<>"'`]+)/g
 
 function resolveHref(href) {
   const document = href.match(/^\.\/([a-z0-9-]+)\.md$/i)
   return document ? `/${document[1]}` : href
 }
+
+// Only web, mail, and in-site addresses become links.
+const isSafe = (href) => /^(https?:\/\/|mailto:|\/|\.\/|#)/i.test(href)
+const external = (href) => (/^https?:\/\//i.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})
 
 const isPlaceholder = (code) => /^\[[^\]]+\]$/.test(code)
 
@@ -27,7 +32,7 @@ export function renderInline(text, keyPrefix = 'i') {
   let index = 0
   for (const match of text.matchAll(INLINE)) {
     if (match.index > last) nodes.push(text.slice(last, match.index))
-    const [token] = match
+    let [token] = match
     const key = `${keyPrefix}-${index++}`
     if (token.startsWith('`')) {
       const code = token.slice(1, -1)
@@ -36,11 +41,13 @@ export function renderInline(text, keyPrefix = 'i') {
       nodes.push(<strong key={key}>{token.slice(2, -2)}</strong>)
     } else if (token.startsWith('*')) {
       nodes.push(<em key={key}>{token.slice(1, -1)}</em>)
-    } else {
+    } else if (token.startsWith('[')) {
       const [, label, href] = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
       const target = resolveHref(href)
-      const external = /^https?:\/\//i.test(target)
-      nodes.push(<a key={key} href={target} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{label}</a>)
+      nodes.push(isSafe(target) ? <a key={key} href={target} {...external(target)}>{label}</a> : label)
+    } else {
+      token = trimAddress(token) // a full stop after an address is not part of it
+      nodes.push(<a key={key} href={token} {...external(token)}>{token}</a>)
     }
     last = match.index + token.length
   }
@@ -115,6 +122,7 @@ export function renderBlocks(lines, keyPrefix = 'b') {
     const bullet = line.match(/^\s*[-*]\s+(.*)$/)
     const numbered = line.match(/^\s*\d+\.\s+(.*)$/)
     if (!line.trim()) { flushParagraph(); flushList(); flushQuote(); continue }
+    if (/^#{1,2} /.test(line)) { const text = line.replace(/^#+ /, ''); flushParagraph(); flushList(); flushQuote(); blocks.push(<h3 key={`${keyPrefix}-t${blocks.length}`} id={slugify(text)}>{renderInline(text)}</h3>); continue }
     if (line.startsWith('### ')) { flushParagraph(); flushList(); flushQuote(); blocks.push(<h3 key={`${keyPrefix}-h${blocks.length}`} id={slugify(line.slice(4))}>{renderInline(line.slice(4))}</h3>); continue }
     if (/^---+$/.test(line.trim())) { flushParagraph(); flushList(); flushQuote(); blocks.push(<hr key={`${keyPrefix}-r${blocks.length}`} />); continue }
     if (line.startsWith('>')) { flushParagraph(); flushList(); quote.push(line.replace(/^>\s?/, '')); continue }

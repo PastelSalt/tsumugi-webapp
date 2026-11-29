@@ -1,4 +1,4 @@
-import { FileText, FolderKanban, History, ListChecks, Milestone, ClipboardList } from 'lucide-react'
+import { FolderKanban, History, ListChecks, Milestone, ClipboardList, NotebookPen } from 'lucide-react'
 import { FLAGS, STATUS } from '../data/status'
 import { dueInfo } from '../data/format'
 import { get, recordHref, recordTitle } from '../data/selectors'
@@ -11,7 +11,7 @@ export function StatusBadge({ domain, status }) {
   return <span className={`badge badge--${entry.tone}`}><Icon size={13} strokeWidth={2.4} aria-hidden="true" />{status}</span>
 }
 
-/** A flag that applies to a record (Blocked, Verified, Reviewed, Final file, High priority). */
+/** A flag that applies to a record (Blocked, Verified, Reviewed, High priority, Waiting). */
 export function Flag({ name, label }) {
   const entry = FLAGS[name]
   const Icon = entry.icon
@@ -24,7 +24,7 @@ export function DueLabel({ due, done = false }) {
   return <span className={`due due--${info.tone}`} title={due || undefined}>{info.label}</span>
 }
 
-const CHIP_ICONS = { Project: FolderKanban, Milestone, Task: ListChecks, Requirement: ClipboardList, File: FileText, Change: History }
+const CHIP_ICONS = { Project: FolderKanban, Milestone, Task: ListChecks, Requirement: ClipboardList, Note: NotebookPen, Change: History }
 
 /** A relationship rendered as a link to the related record. */
 export function RelationChip({ type, id, label }) {

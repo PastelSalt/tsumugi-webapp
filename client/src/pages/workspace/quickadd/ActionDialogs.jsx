@@ -4,7 +4,7 @@ import { api, ApiError } from '../../../lib/api'
 import { navigate } from '../../../app/router'
 import { act, data } from '../data/store'
 import { DEMO_TODAY, addDays } from '../data/format'
-import { isFinalFile } from '../data/selectors'
+import { LIMITS } from '../data/limits'
 
 // The forms behind the actions that were "Preview only" in the demo. Each saves through the API, then the workspace
 // snapshot is refreshed (store.act) and the dialog closes. Errors from the server are shown in the dialog.
@@ -58,20 +58,21 @@ function EditTask({ task, onClose }) {
   const d = data()
   const milestones = d.milestones.filter((m) => m.projectId === task.projectId)
   const reqs = d.requirements.filter((r) => r.projectId === task.projectId)
-  const [v, set, setV] = useForm({ title: task.title, notes: task.notes || '', status: task.status, priority: task.priority, due: task.due || '', blocked: task.blocked, milestoneId: task.milestoneId || '', requirementIds: task.requirementIds, repeat: task.recurrence?.freq ?? '' })
+  const [v, set, setV] = useForm({ title: task.title, notes: task.notes || '', status: task.status, priority: task.priority, start: task.start || '', due: task.due || '', blocked: task.blocked, milestoneId: task.milestoneId || '', requirementIds: task.requirementIds, repeat: task.recurrence?.freq ?? '' })
   const { busy, error, run } = useSave(onClose)
   const toggleReq = (id) => setV((x) => ({ ...x, requirementIds: x.requirementIds.includes(id) ? x.requirementIds.filter((r) => r !== id) : [...x.requirementIds, id] }))
   const [confirm, setConfirm] = useState(false)
   return (
     <Shell title="Edit task" onClose={onClose} busy={busy} error={error}
-      onSubmit={(e) => { e.preventDefault(); run(() => api.patch(`/tasks/${task.id}`, { title: v.title, notes: v.notes, status: v.status, priority: v.priority, due: v.due || null, blocked: v.blocked, milestoneId: v.milestoneId || null, requirementIds: v.requirementIds, recurrence: v.repeat ? { freq: v.repeat, interval: task.recurrence?.interval ?? 1 } : null }), 'Task saved') }}
+      onSubmit={(e) => { e.preventDefault(); run(() => api.patch(`/tasks/${task.id}`, { title: v.title, notes: v.notes, status: v.status, priority: v.priority, start: v.start || null, due: v.due || null, blocked: v.blocked, milestoneId: v.milestoneId || null, requirementIds: v.requirementIds, recurrence: v.repeat ? { freq: v.repeat, interval: task.recurrence?.interval ?? 1 } : null }), 'Task saved') }}
       danger={<button type="button" className="button button--small button--quiet" onClick={() => (confirm ? run(() => api.delete(`/tasks/${task.id}`), 'Task deleted') : setConfirm(true))}>{confirm ? 'Really delete?' : 'Delete'}</button>}>
       <Field label="Title"><input value={v.title} onChange={set('title')} required maxLength={200} autoFocus /></Field>
-      <Field label="Notes"><textarea value={v.notes} onChange={set('notes')} rows={4} /></Field>
+      <Field label="Notes"><textarea value={v.notes} onChange={set('notes')} rows={4} maxLength={Math.max(LIMITS.taskNotes, task.notes?.length ?? 0)} /></Field>
       <div className="ws-form__row">
         <Field label="Status"><select value={v.status} onChange={set('status')}><option>To do</option><option>Doing</option><option>Done</option></select></Field>
         <Field label="Priority"><select value={v.priority} onChange={set('priority')}><option value="normal">Normal</option><option value="high">High</option></select></Field>
-        <Field label="Due date"><input type="date" value={v.due} onChange={set('due')} /></Field>
+        <Field label="Start date"><input type="date" value={v.start} max={v.due || undefined} onChange={set('start')} /></Field>
+        <Field label="Due date"><input type="date" value={v.due} min={v.start || undefined} onChange={set('due')} /></Field>
       </div>
       <Field label="Milestone"><select value={v.milestoneId} onChange={set('milestoneId')}><option value="">None</option>{milestones.map((m) => <option key={m.id} value={m.id}>{m.title}</option>)}</select></Field>
       <Field label="Repeat" hint="When you finish a repeating task, the next one is created for you."><select value={v.repeat} onChange={set('repeat')}><option value="">Does not repeat</option><option value="daily">Every day</option><option value="weekly">Every week</option><option value="monthly">Every month</option><option value="yearly">Every year</option></select></Field>
@@ -149,81 +150,14 @@ function AddRequirement({ project, onClose }) {
 }
 
 function LinkWork({ requirement, onClose }) {
-  const d = data()
-  const tasks = d.tasks.filter((t) => t.projectId === requirement.projectId)
-  const files = d.files.filter((f) => f.projectId === requirement.projectId)
+  const tasks = data().tasks.filter((t) => t.projectId === requirement.projectId)
   const [taskIds, setTaskIds] = useState(tasks.filter((t) => t.requirementIds.includes(requirement.id)).map((t) => t.id))
-  const [fileIds, setFileIds] = useState(files.filter((f) => f.requirementIds.includes(requirement.id)).map((f) => f.id))
   const { busy, error, run } = useSave(onClose)
-  const flip = (list, setList, id) => setList(list.includes(id) ? list.filter((x) => x !== id) : [...list, id])
+  const flip = (id) => setTaskIds((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]))
   return (
-    <Shell title={`Link work to ${requirement.key}`} lede="Tick the tasks that carry this requirement and the files that prove it." onClose={onClose} busy={busy} error={error}
-      onSubmit={(e) => { e.preventDefault(); run(() => api.patch(`/requirements/${requirement.id}`, { taskIds, fileIds }), 'Links saved') }}>
-      <fieldset className="ws-form__group"><legend>Tasks</legend>{tasks.length ? tasks.map((t) => <label className="field--check" key={t.id}><input type="checkbox" checked={taskIds.includes(t.id)} onChange={() => flip(taskIds, setTaskIds, t.id)} /> <span>{t.title}</span></label>) : <p className="muted">No tasks in this project yet.</p>}</fieldset>
-      <fieldset className="ws-form__group"><legend>Files and documents</legend>{files.length ? files.map((f) => <label className="field--check" key={f.id}><input type="checkbox" checked={fileIds.includes(f.id)} onChange={() => flip(fileIds, setFileIds, f.id)} /> <span>{f.name}{isFinalFile(f) ? ' (final)' : ''}</span></label>) : <p className="muted">No files in this project yet.</p>}</fieldset>
-    </Shell>
-  )
-}
-
-function AddFile({ project, onClose }) {
-  const projects = data().projects.filter((p) => !p.archived)
-  const [mode, setMode] = useState('upload')
-  const [v, set] = useForm({ projectId: project?.id ?? projects[0]?.id ?? '', name: '', url: '', title: '', body: '', tags: '' })
-  const [file, setFile] = useState(null)
-  const { busy, error, run } = useSave(onClose)
-  const submit = (e) => {
-    e.preventDefault()
-    if (mode === 'upload') {
-      const form = new FormData()
-      form.append('projectId', v.projectId)
-      if (v.tags) form.append('tags', v.tags)
-      if (file) form.append('file', file)
-      run(() => api.post('/files', form), 'File added')
-    } else if (mode === 'link') run(() => api.post('/files/links', { projectId: v.projectId, name: v.name, url: v.url }), 'Link added')
-    else run(() => api.post('/documents', { projectId: v.projectId, title: v.title, body: v.body }), 'Note added')
-  }
-  return (
-    <Shell title="Add to the library" lede="Upload a file, save a link, or write a note." onClose={onClose} busy={busy} disabled={mode === 'upload' && !file} error={error} submitLabel="Add" onSubmit={submit}>
-      {!project && <Field label="Project"><select value={v.projectId} onChange={set('projectId')} required>{projects.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></Field>}
-      <div className="segmented" role="group" aria-label="What to add">
-        {[['upload', 'Upload a file'], ['link', 'Link'], ['note', 'Note']].map(([id, label]) => <button type="button" key={id} aria-pressed={mode === id} onClick={() => setMode(id)}>{label}</button>)}
-      </div>
-      {mode === 'upload' && <>
-        <Field label="File" hint="Documents, images, audio, video, and data files up to 100 MB. Stored on this computer."><input type="file" onChange={(e) => setFile(e.target.files?.[0] ?? null)} required /></Field>
-        <Field label="Tags" hint="Separate with commas."><input value={v.tags} onChange={set('tags')} /></Field>
-      </>}
-      {mode === 'link' && <>
-        <Field label="Name"><input value={v.name} onChange={set('name')} required maxLength={200} /></Field>
-        <Field label="Web address"><input type="url" value={v.url} onChange={set('url')} required placeholder="https://" /></Field>
-      </>}
-      {mode === 'note' && <>
-        <Field label="Title"><input value={v.title} onChange={set('title')} required maxLength={200} /></Field>
-        <Field label="Note" hint="Markdown is supported."><textarea value={v.body} onChange={set('body')} rows={8} /></Field>
-      </>}
-    </Shell>
-  )
-}
-
-function EditDoc({ doc, onClose }) {
-  const [v, set] = useForm({ title: doc.name, body: doc.body, summary: '' })
-  const { busy, error, run } = useSave(onClose)
-  const final = doc.status === 'Final'
-  return (
-    <Shell title={`Edit “${doc.name}”`} lede={final ? 'This document is final. Move it back to draft to edit it.' : `Saving creates version ${doc.version + 1}. Older versions stay in History.`} onClose={onClose} busy={busy} error={error} submitLabel={final ? 'Back to draft' : 'Save new version'}
-      onSubmit={(e) => {
-        e.preventDefault()
-        if (final) return run(() => api.post(`/documents/${doc.id}/unfinalize`), 'Moved back to draft')
-        return run(async () => {
-          if (v.title !== doc.name) await api.patch(`/documents/${doc.id}`, { title: v.title })
-          if (v.body !== doc.body) await api.patch(`/documents/${doc.id}`, { body: v.body, baseVersion: doc.version, summary: v.summary || undefined })
-        }, 'Document saved')
-      }}
-      danger={!final && <button type="button" className="button button--small button--quiet" onClick={() => run(() => api.post(`/documents/${doc.id}/finalize`), 'Marked as final')}>Mark as final</button>}>
-      {!final && <>
-        <Field label="Title"><input value={v.title} onChange={set('title')} required maxLength={200} /></Field>
-        <Field label="Markdown"><textarea className="ws-form__editor" value={v.body} onChange={set('body')} rows={16} spellCheck="true" /></Field>
-        <Field label="What changed (optional)"><input value={v.summary} onChange={set('summary')} maxLength={200} placeholder="Shown in History" /></Field>
-      </>}
+    <Shell title={`Link work to ${requirement.key}`} lede="Tick the tasks that carry this requirement." onClose={onClose} busy={busy} error={error}
+      onSubmit={(e) => { e.preventDefault(); run(() => api.patch(`/requirements/${requirement.id}`, { taskIds }), 'Links saved') }}>
+      <fieldset className="ws-form__group"><legend>Tasks</legend>{tasks.length ? tasks.map((t) => <label className="field--check" key={t.id}><input type="checkbox" checked={taskIds.includes(t.id)} onChange={() => flip(t.id)} /> <span>{t.title}</span></label>) : <p className="muted">No tasks in this project yet.</p>}</fieldset>
     </Shell>
   )
 }
@@ -240,7 +174,5 @@ export default function ActionDialog({ action, onClose }) {
   else if (label === 'Edit project') body = <EditProject project={record} onClose={close} />
   else if (label === 'Add requirement') body = <AddRequirement project={record} onClose={close} />
   else if (label === 'Link work') body = <LinkWork requirement={record} onClose={close} />
-  else if (label === 'Add file') body = <AddFile project={record} onClose={close} />
-  else if (label === 'Edit') body = <EditDoc doc={record} onClose={close} />
   return <Modal open={Boolean(action)} onClose={close} label={label ?? ''} className="ws-modal--form">{body}</Modal>
 }

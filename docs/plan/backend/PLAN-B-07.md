@@ -1,5 +1,7 @@
 # PLAN-B-07 — Milestones
 
+> **Changed by [PLAN-E-01](../../PLAN-E-01.md) (2026-11-29):** milestones no longer carry files, and the project page shows them in the chart. Creating and editing them counts against the account storage limit.
+
 > **Implementation status (2026-11-16):** ✅ Done (MVP). Milestones are fully usable, including the one-call timeline. See [Implementation status](#implementation-status-mvp) at the end.
 
 

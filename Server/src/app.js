@@ -5,7 +5,7 @@ import { AppError } from './errors.js'
 import { originCheck, requireAuth, sessionLoader } from './middleware.js'
 import { authRouter } from './routes/auth.js'
 import { extrasRouter } from './routes/extras.js'
-import { libraryRouter } from './routes/library.js'
+import { notesRouter } from './routes/notes.js'
 import { workRouter } from './routes/work.js'
 import { config } from './config.js'
 
@@ -18,7 +18,7 @@ export function createApp() {
     res.setHeader('X-Content-Type-Options', 'nosniff')
     res.setHeader('Referrer-Policy', 'no-referrer')
     res.setHeader('Cache-Control', 'no-store')
-    // API responses are JSON, never pages: lock everything down (PLAN-B-14 section 5). Inline file previews override this.
+    // API responses are data, never pages: lock everything down (PLAN-B-14 section 5).
     res.setHeader('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
     res.setHeader('X-Frame-Options', 'DENY')
     res.setHeader('Cross-Origin-Resource-Policy', 'same-site')
@@ -38,7 +38,7 @@ export function createApp() {
   api.use(requireAuth)
   api.use(extrasRouter) // before workRouter: /projects/recent and /projects/by-slug must win over /projects/:id
   api.use(workRouter)
-  api.use(libraryRouter)
+  api.use(notesRouter)
   app.use('/api/v1', api)
 
   app.use('/api', (_req, _res, next) => next(new AppError(404, 'not_found', 'That endpoint does not exist.')))
@@ -49,7 +49,6 @@ export function createApp() {
     if (error instanceof ZodError) ({ status, code, message } = { status: 400, code: 'validation_failed', message: 'Some fields need attention.' })
     else if (error?.type === 'entity.parse.failed') ({ status, code, message } = { status: 400, code: 'invalid_json', message: 'The request body is not valid JSON.' })
     else if (error?.type === 'entity.too.large') ({ status, code, message } = { status: 413, code: 'payload_too_large', message: 'That request is too large.' })
-    else if (error?.name === 'MulterError') ({ status, code, message } = { status: error.code === 'LIMIT_FILE_SIZE' ? 413 : 400, code: error.code === 'LIMIT_FILE_SIZE' ? 'file.too_large' : 'file.upload_failed', message: error.code === 'LIMIT_FILE_SIZE' ? 'That file is larger than 100 MB.' : 'The upload could not be read.' })
     else if (error?.name === 'CastError') ({ status, code, message } = { status: 404, code: 'not_found', message: 'That record was not found.' })
     else if (error?.name === 'ValidationError' && error?.errors) ({ status, code, message } = { status: 400, code: 'validation_failed', message: 'Some fields need attention.' })
     else if (!(error instanceof AppError)) console.error(`[${req.method} ${req.path}]`, config.env === 'test' ? error.message : error)

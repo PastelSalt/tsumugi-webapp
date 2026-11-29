@@ -1,5 +1,7 @@
 # PLAN-B-14 — Security and Privacy
 
+> **Changed by [PLAN-E-01](../../PLAN-E-01.md) (2026-11-29):** the upload attack surface is gone; per-account limits, a note-save rate limit, and a sign-up switch were added; activity records are removed after 90 days.
+
 > **Implementation status (2026-11-16):** 🟡 Partly done (MVP). The local-security basics and the all-routes authorization test are in place; hosted-deployment items are not. See [Implementation status](#implementation-status-mvp) at the end.
 
 

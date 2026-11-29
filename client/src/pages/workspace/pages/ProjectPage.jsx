@@ -1,19 +1,22 @@
 import { useEffect } from 'react'
-import { Check, TriangleAlert } from 'lucide-react'
+import { Check, Plus, TriangleAlert } from 'lucide-react'
 import { api } from '../../../lib/api'
 import { isLive } from '../data/store'
 import { useQueryParam } from '../../../hooks/useQueryParam'
 import { navigate } from '../../../app/router'
 import { PageHeader, ViewTabs, Section, SplitLayout, PreviewAction, Fields } from '../components/layout'
 import { EmptyState, StateGate } from '../components/states'
-import { ChangeEntry, ChangePanel, FilePanel, FileTile, MilestoneGroup, MilestonePanel, RequirementPanel, RequirementRow, TaskPanel } from '../components/records'
+import { ChangeEntry, ChangePanel, RequirementPanel, RequirementRow } from '../components/records'
+import NoteList from '../components/NoteList'
+import ProjectWork from '../components/ProjectWork'
 import { DueLabel, Flag, ProgressBar, StatusBadge } from '../components/badges'
-import Timeline from '../components/Timeline'
-import { data } from '../data/store'
-import { coverage, get, isFinalFile, nextMilestone, requirementLinks, projectCounts, projectHealth, projectProgress, scoped, tasksOfMilestone } from '../data/selectors'
+import { createNote, data } from '../data/store'
+import { coverage, get, nextMilestone, notesFor, requirementLinks, projectCounts, projectHealth, projectProgress, scoped } from '../data/selectors'
+import { pastEnd } from '../data/plan'
 import { dayGroup, formatDate } from '../data/format'
+import '../../../styles/notes.css'
 
-const TABS = [['overview', 'Overview'], ['work', 'Work'], ['specs', 'Specs'], ['files', 'Files'], ['history', 'History']]
+const TABS = [['overview', 'Overview'], ['work', 'Work'], ['specs', 'Specs'], ['notes', 'Notes'], ['history', 'History']]
 
 function Phases({ project }) {
   return (
@@ -38,7 +41,7 @@ function Overview({ project }) {
       <section className="progress-statement" aria-labelledby="ov-progress">
         <h2 id="ov-progress">{progress.total ? `${progress.done} of ${progress.total} tasks done` : 'No tasks yet'}</h2>
         <ProgressBar value={progress.done} max={progress.total} label={`${project.name} tasks done`} />
-        <p className="muted">Requirements {cov.complete}/{cov.total} complete · {counts.files} file{counts.files === 1 ? '' : 's'}</p>
+        <p className="muted">Requirements {cov.complete}/{cov.total} complete · {counts.notes} note{counts.notes === 1 ? '' : 's'}</p>
       </section>
       <Section title="Next milestone" id="ov-next">
         {next ? (
@@ -60,54 +63,19 @@ function Overview({ project }) {
   )
 }
 
-function Work({ project, select, setSelect }) {
-  const [mode, setMode] = useQueryParam('mode', 'groups')
-  const milestones = data().milestones.filter((m) => m.projectId === project.id).sort((a, b) => a.due.localeCompare(b.due))
-  const loose = data().tasks.filter((t) => t.projectId === project.id && !t.milestoneId)
-  const task = select ? get('task', select) : null
-  const milestone = select && !task ? get('milestone', select) : null
-  const close = () => setSelect(null)
-  const panel = task ? <TaskPanel task={task} onClose={close} /> : milestone ? <MilestonePanel milestone={milestone} onClose={close} /> : null
-  return (
-    <>
-      <div className="segmented" role="group" aria-label="Layout">
-        <button type="button" aria-pressed={mode === 'groups'} onClick={() => setMode(null)}>Groups</button>
-        <button type="button" aria-pressed={mode === 'timeline'} onClick={() => setMode('timeline')}>Timeline</button>
-      </div>
-      <PreviewAction label="Add milestone" variant="quiet" record={project} />
-      <SplitLayout panel={panel}>
-        {!milestones.length && !loose.length ? <EmptyState title="No work yet" body="Press Q to add a task to this project." />
-          : mode === 'timeline' ? <Timeline milestones={milestones} selectedId={select} onSelect={setSelect} />
-          : (
-            <div className="groups">
-              {milestones.map((m) => <MilestoneGroup key={m.id} milestone={m} tasks={tasksOfMilestone(m.id)} selectedId={select} onSelect={setSelect} />)}
-              {loose.length > 0 && (
-                <details className="milestone-group" open><summary><span className="milestone-group__title">No milestone</span></summary>
-                  <ul className="rows rows--tight">{loose.map((t) => <li key={t.id}><a className="row" href={`/projects/${project.id}?view=work&select=${t.id}`}><span className="row__main"><span className="row__title">{t.title}</span></span><span className="row__side"><DueLabel due={t.due} done={t.status === 'Done'} /></span></a></li>)}</ul>
-                </details>
-              )}
-            </div>
-          )}
-      </SplitLayout>
-    </>
-  )
-}
-
 function CoverageMatrix({ list, select, setSelect }) {
   return (
     <div className="table-wrap">
       <table className="table coverage">
-        <caption className="sr-only">Requirements against the tasks and files that carry them</caption>
-        <thead><tr><th scope="col">Requirement</th><th scope="col">Tasks</th><th scope="col">Final file</th><th scope="col">Status</th></tr></thead>
+        <caption className="sr-only">Requirements against the tasks that carry them</caption>
+        <thead><tr><th scope="col">Requirement</th><th scope="col">Tasks</th><th scope="col">Status</th></tr></thead>
         <tbody>
           {list.map((r) => {
             const links = requirementLinks(r)
-            const hasFinal = links.files.some(isFinalFile)
             return (
               <tr key={r.id} className={select === r.id ? 'coverage__row--selected' : ''}>
                 <th scope="row"><button type="button" className="coverage__open" onClick={() => setSelect(r.id)}><code className="req-id">{r.key ?? r.id}</code> {r.title}</button></th>
                 <td>{links.gaps.task ? <span className="gap"><TriangleAlert size={12} aria-hidden="true" /> No work yet</span> : `${links.tasks.length} task${links.tasks.length === 1 ? '' : 's'}`}</td>
-                <td>{hasFinal ? <span className="coverage__yes"><Check size={14} aria-hidden="true" /> Yes</span> : <span className="gap"><TriangleAlert size={12} aria-hidden="true" /> No final file</span>}</td>
                 <td><StatusBadge domain="requirement" status={r.status} />{r.verified && <> <Flag name="Verified" /></>}</td>
               </tr>
             )
@@ -139,49 +107,33 @@ function Specs({ project, select, setSelect }) {
   )
 }
 
-function Files({ project, select, setSelect }) {
-  const list = scoped(data().files, project.id)
-  const selected = select ? get('file', select) : null
+function Notes({ project }) {
+  const list = notesFor(project.id)
+  const href = (note) => `/notes?note=${note.id}&project=${project.id}`
+  const add = async () => {
+    const id = await createNote({ projectId: project.id })
+    if (id) navigate(`/notes?note=${id}&project=${project.id}`)
+  }
+  const button = !project.archived && <button className="button button--small button--primary" type="button" onClick={add}><Plus size={16} aria-hidden="true" /> New note</button>
+  if (!list.length) return <EmptyState title="No notes yet" body="Plans, ideas, and anything else about this project." action={button} />
   return (
-    <SplitLayout panel={selected && <FilePanel file={selected} onClose={() => setSelect(null)} />}>
-      {list.length ? <div className="tile-grid">{list.map((f) => <FileTile key={f.id} file={f} selected={select === f.id} onSelect={setSelect} />)}</div>
-        : <EmptyState title="No files yet" body="Notes, drafts, and references for this project appear here." action={<PreviewAction label="Add file" variant="primary" record={project} />} />}
-    </SplitLayout>
-  )
-}
-
-function Diff({ change }) {
-  return (
-    <div className="compare" role="group" aria-label="Before and after">
-      <h3>{change.summary}</h3>
-      <pre className="diff__pane">{change.diff.map((line, i) => <span className={`diff__line diff__line--${line.mark === '+' ? 'add' : line.mark === '-' ? 'del' : 'same'}`} key={i}><b aria-hidden="true">{line.mark === '=' ? ' ' : line.mark}</b><span className="sr-only">{line.mark === '+' ? 'Added: ' : line.mark === '-' ? 'Removed: ' : ''}</span>{line.text}{'\n'}</span>)}</pre>
-    </div>
+    <>
+      {button}
+      <NoteList notes={list} href={href} showProject={false} />
+    </>
   )
 }
 
 function History({ project, select, setSelect }) {
-  const [mode] = useQueryParam('mode', 'feed')
-  const [rev] = useQueryParam('rev')
   const list = scoped(data().changes, project.id).sort((a, b) => b.at.localeCompare(a.at))
   const selected = select ? get('change', select) : null
-  const compare = mode === 'compare' && rev ? get('change', rev) : null
-  if (mode === 'compare' && rev) {
-    return (
-      <>
-        <a className="ws-link" href={`/projects/${project.id}?view=history`}>Back to history</a>
-        {compare?.diff
-          ? <Diff change={compare} />
-          : <EmptyState title="No comparison for this change" body={compare ? 'This change did not alter text, so there is nothing to compare. Open it in the history list to see what it affected.' : 'That change could not be found. It may have been removed, or the link is wrong.'} />}
-      </>
-    )
-  }
   const groups = []
   list.forEach((c) => { const key = dayGroup(c.at); const last = groups[groups.length - 1]; if (last?.[0] === key) last[1].push(c); else groups.push([key, [c]]) })
   return (
     <SplitLayout panel={selected && <ChangePanel change={selected} onClose={() => setSelect(null)} />}>
       {groups.length ? groups.map(([label, items]) => (
         <Section title={label} id={`h-${label}`} key={label} className="group"><ul className="feed">{items.map((c) => <ChangeEntry key={c.id} change={c} selected={select === c.id} onSelect={setSelect} />)}</ul></Section>
-      )) : <EmptyState title="No history yet" body="Changes to records and documents are listed here as you make them." />}
+      )) : <EmptyState title="No history yet" body="Changes to tasks, milestones, and requirements are listed here as you make them." />}
     </SplitLayout>
   )
 }
@@ -202,8 +154,10 @@ export default function ProjectPage({ projectId }) {
   }
   const health = projectHealth(project.id)
   const counts = projectCounts(project.id)
-  const tabs = TABS.map(([id, label]) => ({ id, label, count: { work: counts.tasks, specs: counts.requirements, files: counts.files, history: counts.changes }[id] }))
-  const Body = { overview: Overview, work: Work, specs: Specs, files: Files, history: History }[view] || Overview
+  const tabs = TABS.map(([id, label]) => ({ id, label, count: { work: counts.tasks, specs: counts.requirements, notes: counts.notes, history: counts.changes }[id] }))
+  const shown = view === 'files' ? 'notes' : view // old links
+  const Body = { overview: Overview, work: ProjectWork, specs: Specs, notes: Notes, history: History }[shown] || Overview
+  const late = pastEnd(project, data().tasks)
   const change = (next) => { setSelect(null); setView(next === 'overview' ? null : next) }
 
   return (
@@ -211,7 +165,13 @@ export default function ProjectPage({ projectId }) {
       <PageHeader title={project.name} metaTitle={project.name} crumbs={[['Projects', '/projects']]} description={project.description}
         action={<><StatusBadge domain="project" status={project.archived ? 'Archived' : project.status} />{project.status === 'Active' && <StatusBadge domain="health" status={health} />}<PreviewAction label="Edit project" variant="quiet" record={project} /></>} />
       {project.session && <p className="note">Created for this session only. It disappears when you reload.</p>}
-      <ViewTabs tabs={tabs} value={view} onChange={change} label="Project sections" />
+      {late.length > 0 && !project.archived && (
+        <p className="plan-warning" role="note">
+          <TriangleAlert size={16} aria-hidden="true" />
+          <span>{late.length} task{late.length === 1 ? ' is' : 's are'} due after the project ends on {formatDate(project.end)}. <a className="ws-link" href={`/projects/${project.id}?view=work&mode=chart`}>See the chart</a></span>
+        </p>
+      )}
+      <ViewTabs tabs={tabs} value={shown} onChange={change} label="Project sections" />
       <StateGate empty={{ title: 'Nothing here yet', body: 'Add the first record to get started.' }}>
         <Body project={project} select={select} setSelect={setSelect} />
       </StateGate>

@@ -1,5 +1,7 @@
 # PLAN-B-12 — Changes, Links, and Traceability
 
+> **Changed by [PLAN-E-01](../../PLAN-E-01.md) (2026-11-29):** links now join only tasks and requirements (`implements`) and history entries (`affects`, at most 20 of each kind per entry); document diffs are gone; the newest 1,000 history entries are kept; 10,000 `implements` links per account.
+
 > **Implementation status (2026-11-16):** ✅ Done (MVP). Validated links, recorded History, and trace endpoints work; the integrity checker guards them. See [Implementation status](#implementation-status-mvp) at the end.
 
 

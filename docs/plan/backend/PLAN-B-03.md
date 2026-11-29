@@ -1,5 +1,7 @@
 # PLAN-B-03 — Data Model and Persistence
 
+> **Changed by [PLAN-E-01](../../PLAN-E-01.md) (2026-11-29):** the `files`, `docs`, and `docversions` collections are replaced by `notes`; tasks gained `start`, `prerequisiteIds`, `updates`, and `link`; the link relations `satisfies` and `attached` are gone.
+
 > **Implementation status (2026-11-16):** 🟡 Partly done (MVP). All user-facing collections exist with tenant scoping, links, counters, restore, purge, and an integrity checker. See [Implementation status](#implementation-status-mvp) at the end.
 
 

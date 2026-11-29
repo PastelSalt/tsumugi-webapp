@@ -8,7 +8,8 @@ import { DueLabel, ProgressBar, StatusBadge } from '../components/badges'
 import { TaskRow } from '../components/records'
 import { useWorkspace } from '../context'
 import { data, getHistory, undoLast } from '../data/store'
-import { figures, get, projectProgress, recents, recentProjects, todayList, upNext } from '../data/selectors'
+import { figures, get, projectProgress, recents, recentProjects, recordHref, todayList, upNext } from '../data/selectors'
+import WeekStrip from '../components/WeekStrip'
 import { DEMO_TODAY, timeAgo } from '../data/format'
 
 /** The one headline on Home: how things stand, in words. The whole block links to the full list. */
@@ -32,7 +33,7 @@ function Headline({ figures }) {
 const CHECKLIST = [
   ['Create a project', 'Start from a template so the first steps are filled in.'],
   ['Add a task', 'Press Q anywhere. One line is enough.'],
-  ['Open the Library', 'Keep notes and files next to the work.'],
+  ['Write a note', 'Keep ideas and plans, on their own or with a project.'],
 ]
 
 function FirstRun() {
@@ -48,7 +49,7 @@ function FirstRun() {
           <li key={title} data-done={done.includes(i)}>
             <button type="button" className="checklist__box" aria-pressed={done.includes(i)} aria-label={`Mark "${title}" done`} onClick={() => toggle(i)}>{done.includes(i) && <Check size={14} aria-hidden="true" />}</button>
             <div><strong>{title}</strong><p>{body}</p></div>
-            {actions[i] ? <button className="button button--small button--secondary" type="button" onClick={actions[i]}>Do it</button> : <a className="button button--small button--secondary" href="/library">Open</a>}
+            {actions[i] ? <button className="button button--small button--secondary" type="button" onClick={actions[i]}>Do it</button> : <a className="button button--small button--secondary" href="/notes">Open</a>}
           </li>
         ))}
       </ul>
@@ -70,6 +71,7 @@ export default function HomePage() {
       <StateGate empty={{}} firstRun={<FirstRun />}>
         {empty ? <FirstRun /> : (
           <>
+            <WeekStrip />
             <Section title="Today" id="home-today" action={<a className="ws-link" href="/tasks">All tasks <ArrowRight size={14} aria-hidden="true" /></a>}>
               {focus.length
                 ? <ul className="rows">{focus.slice(0, 6).map((t) => <li key={t.id}><TaskRow task={t} href={`/tasks?select=${t.id}`} showProject /></li>)}</ul>
@@ -116,7 +118,7 @@ export default function HomePage() {
               <ul className="rows rows--tight">
                 {recents(5).map((item) => (
                   <li key={`${item.type}-${item.id}`}>
-                    <a className="row" href={item.type === 'Project' ? `/projects/${item.id}` : item.type === 'File' ? `/library?select=${item.id}` : `/projects/${get('change', item.id)?.projectId}?view=history&select=${item.id}`}>
+                    <a className="row" href={recordHref(item.type, item.id)}>
                       <span className="row__main"><span className="row__title">{item.title}</span><span className="row__meta"><span>{item.type}</span></span></span>
                       <span className="row__side"><time dateTime={item.at}>{timeAgo(item.at)}</time></span>
                     </a>

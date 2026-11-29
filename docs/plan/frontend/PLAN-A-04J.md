@@ -1,5 +1,7 @@
 # PLAN-A-04J — `/insights` Insights (Revision 3)
 
+> **Changed by [PLAN-E-01](../../PLAN-E-01.md) (2026-11-29):** gaps count requirements without a task; completion means Met and Verified.
+
 **Parent:** [PLAN-A-04.md](PLAN-A-04.md) · **Replaces:** Reports with five views · **Status:** Implemented (2026-11-14) · **Evidence:** RESEARCH.md D4; Hick's and Cowan's limits (3.4)
 
 ## 1. Purpose

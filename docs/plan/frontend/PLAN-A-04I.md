@@ -1,5 +1,7 @@
 # PLAN-A-04I — Documents: the reader and Markdown (inside Library and Files) (Revision 3)
 
+> **Changed by [PLAN-E-01](../../PLAN-E-01.md) (2026-11-29):** ⛔ **Replaced.** The document reader became the note editor and its Preview. This plan is history.
+
 **Parent:** [PLAN-A-04.md](PLAN-A-04.md) · **Replaces:** the Documentation page · **Status:** Implemented (2026-11-14) · **Evidence:** RESEARCH.md D2, section 10 (Obsidian and Notion lessons)
 
 ## 1. Purpose

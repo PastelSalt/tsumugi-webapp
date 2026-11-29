@@ -2,15 +2,18 @@ import { Router } from 'express'
 import { z } from 'zod'
 import { body, isoDate, noContent, objectId, send, tagList, validate } from '../http.js'
 import { templates } from '../lib/templates.js'
-import { RequirementModel } from '../models.js'
+import { LIMITS } from '../config.js'
+import { notFound } from '../errors.js'
+import { ChangeModel, RequirementModel } from '../models.js'
 import * as projects from '../services/projects.js'
 import * as milestones from '../services/milestones.js'
 import * as tasks from '../services/tasks.js'
 import * as reqs from '../services/requirements.js'
 import * as insights from '../services/insights.js'
+import { historyFilter } from '../services/changes.js'
 import { loadOne } from '../services/common.js'
 import * as trash from '../services/trash.js'
-import { shapeMilestone, shapeProject, shapeRequirements, shapeTasks } from '../services/shape.js'
+import { shapeChanges, shapeMilestone, shapeProject, shapeRequirements, shapeTasks } from '../services/shape.js'
 
 export const workRouter = Router()
 const id = z.object({ id: objectId })
@@ -76,10 +79,15 @@ workRouter.patch('/milestones/:id', validate({ params: id, body: body(Object.fro
 workRouter.delete('/milestones/:id', validate({ params: id }), async (req, res) => { await milestones.deleteMilestone(req.ctx, req.valid.params.id); noContent(res) })
 
 /* ---------- tasks ---------- */
+// A task's link may only be a web address, so that it is always safe to open.
+const webLink = z.union([z.literal(''), z.url({ protocol: /^https?$/, message: 'Enter a web address that starts with http:// or https://.' }).max(LIMITS.link)])
 const subtasks = z.array(z.object({ text: z.string().trim().min(1).max(200), done: z.boolean().default(false) }).strict()).max(50)
 const taskFields = {
   title: z.string().trim().min(1, 'Write the task.').max(200),
-  notes: z.string().max(20000),
+  notes: z.string().max(20000), // the lower limit for new text is checked by the service
+  start: isoDate.nullable(),
+  prerequisiteIds: z.array(objectId).max(LIMITS.prerequisites),
+  link: webLink,
   status: z.enum(['To do', 'Doing', 'Done']),
   priority: z.enum(['normal', 'high']),
   due: isoDate.nullable(),
@@ -89,7 +97,6 @@ const taskFields = {
   order: z.number(),
   recurrence: z.object({ freq: z.enum(['daily', 'weekly', 'monthly', 'yearly']), interval: z.number().int().min(1).max(30).default(1) }).strict().nullable(),
   requirementIds: z.array(objectId).max(200),
-  fileIds: z.array(objectId).max(200),
 }
 workRouter.get('/tasks', validate({ query: z.object({ projectId: objectId.optional(), milestoneId: objectId.optional(), status: z.union([z.enum(['To do', 'Doing', 'Done']), z.array(z.enum(['To do', 'Doing', 'Done']))]).optional(), priority: z.enum(['normal', 'high']).optional(), q: z.string().max(100).optional() }) }), async (req, res) => {
   send(res, await shapeTasks(req.ctx, await tasks.listTasks(req.ctx, req.valid.query)))
@@ -102,6 +109,12 @@ workRouter.patch('/tasks/:id', validate({ params: id, body: body(Object.fromEntr
   send(res, await one(shapeTasks, req.ctx, await tasks.updateTask(req.ctx, req.valid.params.id, req.valid.body)))
 })
 workRouter.delete('/tasks/:id', validate({ params: id }), async (req, res) => { await tasks.deleteTask(req.ctx, req.valid.params.id); noContent(res) })
+workRouter.post('/tasks/:id/updates', validate({ params: id, body: body({ body: z.string().trim().min(1, 'Write the update.').max(LIMITS.updateBody) }) }), async (req, res) => {
+  send(res, await one(shapeTasks, req.ctx, await tasks.addUpdate(req.ctx, req.valid.params.id, req.valid.body.body)), 201)
+})
+workRouter.delete('/tasks/:id/updates/:updateId', validate({ params: id.extend({ updateId: objectId }) }), async (req, res) => {
+  send(res, await one(shapeTasks, req.ctx, await tasks.removeUpdate(req.ctx, req.valid.params.id, req.valid.params.updateId)))
+})
 workRouter.post('/tasks/:id/restore', validate({ params: id }), async (req, res) => send(res, await one(shapeTasks, req.ctx, await tasks.restoreTask(req.ctx, req.valid.params.id))))
 
 /* ---------- requirements ---------- */
@@ -115,7 +128,6 @@ const reqFields = {
   description: z.string().max(5000),
   acceptance: criteria,
   taskIds: z.array(objectId).max(200),
-  fileIds: z.array(objectId).max(200),
 }
 workRouter.get('/requirements', validate({ query: z.object({ projectId: objectId.optional() }) }), async (req, res) => send(res, await shapeRequirements(req.ctx, await reqs.listRequirements(req.ctx, req.valid.query))))
 workRouter.post('/requirements', validate({ body: body({ projectId: objectId, ...Object.fromEntries(Object.entries(reqFields).map(([k, v]) => [k, k === 'title' ? v : v.optional()])) }) }), async (req, res) => {
@@ -127,9 +139,21 @@ workRouter.patch('/requirements/:id', validate({ params: id, body: body(Object.f
 })
 workRouter.delete('/requirements/:id', validate({ params: id }), async (req, res) => { await reqs.deleteRequirement(req.ctx, req.valid.params.id); noContent(res) })
 
+/* ---------- changes (history) ---------- */
+workRouter.get('/changes', validate({ query: z.object({ projectId: objectId.optional(), recordId: objectId.optional(), limit: z.coerce.number().int().min(1).max(200).optional() }) }), async (req, res) => {
+  const { projectId, recordId, limit = 100 } = req.valid.query
+  const rows = await ChangeModel.find(historyFilter(req.ctx, { ...(projectId && { projectId }), ...(recordId && { recordId }) })).sort({ at: -1 }).limit(limit).lean()
+  send(res, await shapeChanges(req.ctx, rows))
+})
+workRouter.patch('/changes/:id', validate({ params: id, body: body({ reviewed: z.boolean() }) }), async (req, res) => {
+  const row = await ChangeModel.findOneAndUpdate(historyFilter(req.ctx, { _id: req.valid.params.id }), { reviewed: req.valid.body.reviewed }, { returnDocument: 'after' }).lean()
+  if (!row) throw notFound('That change')
+  send(res, (await shapeChanges(req.ctx, [row]))[0])
+})
+
 /* ---------- recently deleted ---------- */
 workRouter.get('/trash', async (req, res) => send(res, await trash.listTrash(req.ctx)))
-workRouter.post('/trash/:type/:id/restore', validate({ params: z.object({ type: z.enum(['project', 'task', 'milestone', 'requirement', 'file', 'document']), id: objectId }) }), async (req, res) => {
+workRouter.post('/trash/:type/:id/restore', validate({ params: z.object({ type: z.enum(['project', 'task', 'milestone', 'requirement', 'note']), id: objectId }) }), async (req, res) => {
   const { type, record } = await trash.restoreRecord(req.ctx, req.valid.params.type, req.valid.params.id)
   send(res, { type, id: String(record._id ?? record.id) })
 })

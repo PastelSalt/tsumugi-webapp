@@ -1,5 +1,7 @@
 # PLAN-B-19 — Notifications, Recurrence, and Background Jobs (Future Design)
 
+> **Changed by [PLAN-E-01](../../PLAN-E-01.md) (2026-11-29):** the next copy of a repeating task carries the start date (the same number of days before its due date) and the link, without prerequisites or updates.
+
 > **Implementation status (2026-11-16):** 🟡 Partly done (MVP). Repeating tasks (on completion) work. Reminders, notifications, a job runner, and exports as jobs are not built. See [Implementation status](#implementation-status-mvp) at the end.
 
 

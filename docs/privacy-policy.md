@@ -17,7 +17,7 @@ This Privacy Policy explains how Moeko Works would handle personal information w
 The final policy should describe only information the service actually collects. The current planning categories are:
 
 - **Account information:** name, username, email address, authentication identifiers, and account preferences.
-- **Workspace information:** project names, objectives, requirements, milestones, tasks, assets, revisions, documentation, and deliverables entered by users.
+- **Workspace information:** project names, objectives, requirements, milestones, tasks, progress updates, notes, web addresses, and history entries entered by or recorded for users. Tsumugi does not accept file or image uploads.
 - **Technical information:** IP address, browser and device type, operating system, approximate location derived from IP, referral information, and logs needed to secure and operate the service.
 - **Communications:** messages, support requests, feedback, and information provided when contacting Moeko Works.
 - **Preference storage:** cookie or local-storage values described in the [Cookie & Local Storage Policy](./cookie-and-local-storage-policy.md).
@@ -51,6 +51,8 @@ The final version must list material providers or link to an up-to-date category
 ## 6. Retention and deletion
 
 We plan to retain information only for as long as needed for the purposes described in this notice, to provide the service, resolve disputes, enforce agreements, and meet legal obligations. The final policy should state retention periods or practical criteria for account data, workspace content, security logs, backups, and support records.
+
+The current build removes deleted items after 30 days, keeps the newest 1,000 history entries for each account, and removes sign-in and activity records after 90 days. Confirm these periods for the deployed service.
 
 Users should be told how to request account deletion and what may remain temporarily in backups or records required by law.
 

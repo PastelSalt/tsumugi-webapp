@@ -1,5 +1,7 @@
 # PLAN-B-08 — Tasks and Subtasks
 
+> **Changed by [PLAN-E-01](../../PLAN-E-01.md) (2026-11-29):** tasks gained a start date, prerequisites, progress updates, and one link; `fileIds` is gone; task notes accept 5,000 characters; 2,000 tasks per account.
+
 > **Implementation status (2026-11-16):** 🟡 Partly done (MVP). Tasks, subtasks, links, bulk actions, move, repeating tasks, pagination, delete/restore, and Undo work. See [Implementation status](#implementation-status-mvp) at the end.
 
 

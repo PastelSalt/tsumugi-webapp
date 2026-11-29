@@ -98,7 +98,7 @@ function TopBar({ pathname }) {
     <header className="ws-topbar">
       <a className="brand ws-topbar__brand" href="/home" aria-label="Tsumugi home"><span className="brand__mark">ts</span></a>
       <button className="ws-search" type="button" aria-label="Search or jump to" aria-haspopup="dialog" aria-keyshortcuts="Control+K" onClick={openPalette}>
-        <Search size={16} aria-hidden="true" /><span>Search projects, tasks and files…</span><kbd>{shortcutLabel('K')}</kbd>
+        <Search size={16} aria-hidden="true" /><span>Search projects, tasks and notes…</span><kbd>{shortcutLabel('K')}</kbd>
       </button>
       <TopStatus />
       <div className="ws-topbar__account"><AccountMenu pathname={pathname} placement="top" /></div>
@@ -129,7 +129,7 @@ function DemoNote({ onDismiss }) {
     <p className="demo-note" role="note">
       <Info size={16} aria-hidden="true" />
       <span>
-        <strong>You are in the demo.</strong> The data is a sample and the date is fixed at 12 Nov 2026. You can add and change tasks; nothing is saved when you leave.{' '}
+        <strong>You are in the demo.</strong> The data is a sample and the date is fixed at 12 Nov 2026. You can add and change tasks and notes; nothing is saved when you leave.{' '}
         <a href="/register">Create an account</a> to keep your own work, or <a href="/">leave the demo</a>.
       </span>
       <button type="button" className="demo-note__close" aria-label="Dismiss this note" onClick={onDismiss}><X size={16} aria-hidden="true" /></button>

@@ -40,7 +40,7 @@ function LoginPage() {
   }
 
   return (
-    <AuthShell pageTitle="Log in" title="Welcome back to the thread." art="login" intro="Sign in to continue shaping the work that matters." banner={null} note="Everything you save stays in the database on this computer.">
+    <AuthShell pageTitle="Log in" title="Welcome back to the thread." art="login" intro="Sign in to continue shaping the work that matters." banner={null} note="Everything you save is kept in your own account.">
       {banner && <FormBanner tone="error" title={banner[0]} focus>{banner[1]}</FormBanner>}
       <form className="auth-form" noValidate onSubmit={submit}>
         <TextField label="Email address" name="email" type="email" autoComplete="username" placeholder="you@example.com" error={fields.email} />
@@ -88,7 +88,7 @@ function RegisterPage() {
   }
 
   return (
-    <AuthShell pageTitle="Create account" title="Start your next thread." intro="Create a home for the ideas, requirements, and deliverables you are bringing together." art="register" banner={null} note="Your account and everything in it are stored on this computer.">
+    <AuthShell pageTitle="Create account" title="Start your next thread." intro="Create a home for the ideas, requirements, and deliverables you are bringing together." art="register" banner={null} note="Your account is private. There is no password recovery yet, so keep your password safe.">
       {banner && <FormBanner tone="error" title={banner[0]} focus>{banner[1]}</FormBanner>}
       <form className="auth-form" noValidate onSubmit={submit}>
         <TextField label="Display name" name="name" autoComplete="name" placeholder="Your name" error={fields.displayName} />

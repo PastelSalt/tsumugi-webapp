@@ -65,10 +65,11 @@ Old workspace paths redirect: `/dashboard` to `/home`, `/milestones` to `/projec
 
 ## Known gaps and next steps
 
-- **[PLAN-E-01](docs/PLAN-E-01.md) is built (2026-11-29)** and committed on the branch `notes-and-planning`. Before the repository or the site goes public, the owner confirms with the Resync group that reusing its logic is fine.
+- **[PLAN-E-01](docs/PLAN-E-01.md) is built (2026-11-29)** and merged into `main`. The owner confirmed on 2026-11-29 that reusing Resync's logic is fine.
+- **Deployment in progress (2026-11-29):** website on Vercel (project `tsumugi-webapp`), API on Render, database on MongoDB Atlas. Nothing is live yet. Follow [`docs/DEPLOY.md`](docs/DEPLOY.md); `vercel.json` still holds a placeholder for the Render address.
 - Old data on this computer: `npm run migrate:notes -- --apply` has been run (12 notes created, backup in `Server/backups/`); `--drop-old` has not, so the old Library collections are still in the local database. `npm run seed` rebuilds the demo account with the new task fields.
 - Left for later from PLAN-E-01: a bar chart in the mobile app; the landing page still tells the older story (revisions and deliverables); `client/public/favicon.svg` is still the Vite default.
-- **Next backend steps** (see the master plan, section 16): email verification and password recovery (needs an email provider), deployment (Vercel, Atlas), OpenAPI, idempotency keys and `If-Match`, a CSRF token, TypeScript, moving the UI's derived numbers to the server.
+- **Next backend steps** (see the master plan, section 16): email verification and password recovery (needs an email provider), deployment ([`docs/DEPLOY.md`](docs/DEPLOY.md)), OpenAPI, idempotency keys and `If-Match`, a CSRF token, TypeScript, moving the UI's derived numbers to the server.
 - The local database cannot do transactions (single `mongod`), so cascades are not atomic; `npm run check:integrity` finds and repairs the damage. Rate limits are in memory.
 - Built since the first MVP pass: Recently deleted and restore, devices and activity, export and account deletion, repeating tasks, calendar export, pagination, bulk and move, trace, per-account limits, server lint, CI, the all-routes authorization test.
 - Not built from the workspace plans: Account view tabs, a task row menu, bulk actions.

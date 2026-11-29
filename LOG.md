@@ -429,3 +429,13 @@ This file records actions made in the repository. Entries are chronological; eac
 - **Docs:** user guide, README files, CODEMAP, CONTEXT, specs note, legal drafts, plan status notes, PLAN-C-01 (C1-04 closed; C1-30, C1-31 added), PLAN-D-01 section 23, samples.
 - **Mobile:** updated in `../tsumugi-mobile` (see its log).
 - **Validation:** server 61 tests pass, lint 0 errors (2 older warnings); web 15 tests, lint, and build pass; browser check of demo and signed-in flows at desktop and phone widths on a throwaway database; mobile analyzer clean, 271 tests and both live-server tests pass, debug APK builds. Not checked on a phone, with a screen reader, or as a release build. Committed on the branch `notes-and-planning`.
+
+## 2026-11-29 (deployment preparation)
+
+- **Confirmed** by the owner: reusing Resync's logic is fine (C1-30 closed). **Asked** to deploy the website to Vercel and the API to Render.
+- **Added** `render.yaml`, `vercel.json`, and `docs/DEPLOY.md`.
+- **Server:** refuses to start in production without `MONGODB_URI`; `TRUST_PROXY` setting; a cap on all sign-ups together; the in-memory limiter drops expired entries; a warning when `CLIENT_ORIGIN` is missing.
+- **Web:** removed wording that said data is saved "on this computer".
+- **Found:** `tsumugi-api.onrender.com` belongs to another service, so the service is named `tsumugi-moekoworks-api` and `vercel.json` holds a placeholder until the real address is known.
+- **Created** the Vercel project `tsumugi-webapp` (address `tsumugi-webapp.vercel.app`). No deployment yet.
+- **Validation:** server 61 tests, lint 0 errors; web lint, 15 tests, build. A local production-like copy (production mode, the headers and forwarding from `vercel.json`) passed sign-up, project, task, note, chart, help, demo, and export with no console errors. Not yet run on the real hosts.

@@ -41,6 +41,8 @@ This document is the maintained index of the current codebase. Update it when fi
 | `docs/PLAN-D-01.md` | Backend handoff for the Flutter/Android app (revision 2, checked against the mobile repo): sanity check, connection, auth, data shapes, endpoint map per screen, integration guide, gaps |
 | `docs/samples/` | Real API responses (snapshot, one note, templates, user, home) for client tests |
 | `docs/PLAN-E-01.md` | Product change (built 2026-11-29): a notepad instead of the Library and uploads, per-account limits, and Resync's planning features in Tsumugi's look |
+| `docs/DEPLOY.md` | Putting Tsumugi online: owner steps for Atlas and Render, the Vercel step, checks on the live site, limits of free hosting |
+| `vercel.json`, `render.yaml` | Hosting settings: the website build, security headers, and `/api` forwarding on Vercel; the API service on Render |
 | `docs/PLAN-C-01.md` | Everything that needs the owner: accounts to create, decisions, legal and release tasks, human checks (open items checklist) |
 | `docs/plan/backend/` | Backend plan-B documents; each ends with an implementation status (done, partly done, or not started) |
 | `Server/` | Express + MongoDB API (local MVP): `src/`, `test/`, `scripts/seed.js` |

@@ -15,6 +15,8 @@ export async function connect(uri = config.mongoUri) {
     await mongoose.connect(uri, { serverSelectionTimeoutMS: 8000 })
     return uri
   }
+  // A hosted server has no disk to keep a database on: refuse to start instead of losing data quietly.
+  if (config.env === 'production') throw new Error('MONGODB_URI is not set. In production the API needs a MongoDB address, for example from MongoDB Atlas.')
   try {
     await mongoose.connect(LOCAL_URI, { serverSelectionTimeoutMS: 1200 })
     return LOCAL_URI

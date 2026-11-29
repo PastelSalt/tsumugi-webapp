@@ -15,7 +15,10 @@ const cookieOptions = (expires) => ({ httpOnly: true, sameSite: 'lax', secure: c
 const setCookie = (res, { token, expiresAt }) => res.cookie(config.cookieName, token, cookieOptions(expiresAt))
 const email = z.string().trim().toLowerCase().max(254).pipe(z.email('Enter an email address like name@example.com.'))
 
-authRouter.post('/auth/register', rateLimit({ windowMs: 3_600_000, max: 20 }), validate({
+// A cap on all sign-ups together holds even if callers hide or fake their address.
+const allSignups = rateLimit({ name: 'register-all', windowMs: 3_600_000, max: 100, key: () => 'all' })
+
+authRouter.post('/auth/register', rateLimit({ windowMs: 3_600_000, max: 20 }), allSignups, validate({
   body: body({ email, password: z.string().min(1).max(200), displayName: z.string().trim().min(1, 'Enter a display name.').max(60), timeZone: z.string().max(60).optional(), acceptTerms: z.literal(true, 'Accept the Terms of Service to continue.') }),
 }), async (req, res) => {
   if (!config.signupsOpen) throw new AppError(403, 'auth.signups_closed', 'New accounts are not open right now.')

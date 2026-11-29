@@ -30,12 +30,15 @@ export function originCheck(req, _res, next) {
 }
 
 const buckets = new Map()
-/** Small in-memory limiter, fine for one local process. Replaced by a shared store before deployment (PLAN-B-14). */
+const MAX_BUCKETS = 10_000
+/** Small in-memory limiter for one process. Counts reset when it restarts; more instances need a shared store (PLAN-B-14). */
 export const rateLimit = ({ windowMs, max, name, key = (req) => req.ip }) => (req, _res, next) => {
   if (config.env === 'test') return next()
   // `name` shares one allowance across paths that differ only by an id.
   const k = `${name ?? req.path}:${key(req)}`
   const now = Date.now()
+  // Many different callers must not grow the memory without end: drop what has expired.
+  if (buckets.size >= MAX_BUCKETS) for (const [id, b] of buckets) if (b.resetAt < now) buckets.delete(id)
   const bucket = buckets.get(k)
   if (!bucket || bucket.resetAt < now) { buckets.set(k, { count: 1, resetAt: now + windowMs }); return next() }
   if (++bucket.count > max) return next(new AppError(429, 'rate_limited', 'Too many attempts. Please wait a moment and try again.', { retryAfterSeconds: Math.ceil((bucket.resetAt - now) / 1000) }))

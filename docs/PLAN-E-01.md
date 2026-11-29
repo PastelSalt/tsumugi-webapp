@@ -26,7 +26,7 @@ The stack stays MERN.
 
 ## 2. Decisions
 
-**The owner accepted every recommendation on 2026-11-29.** Call 9 still needs one action: confirm with the Resync group before Tsumugi or its repository goes public ([PLAN-C-01](PLAN-C-01.md) C1-30).
+**The owner accepted every recommendation on 2026-11-29**, and confirmed the same day that reusing Resync's logic (call 9) is fine.
 
 | No. | Question | Recommended | Why |
 | --- | --- | --- | --- |

@@ -44,7 +44,7 @@ It is built for people who make things, and for work that does not fit a single 
 | 🌱 **Personal & mixed projects** | Whatever shape your work actually has |
 
 > [!NOTE]
-> Tsumugi is in **pre-alpha, local MVP**. It runs on your own computer: a MongoDB database stored in this folder, an Express API, and the React app. Accounts, projects, tasks, requirements, and notes are saved for real. Tsumugi stores text only: there are no file or image uploads. There is no email, no sign-in with other services, and no hosted deployment yet. See the [roadmap](#-roadmap).
+> Tsumugi is in **pre-alpha, local MVP**. It runs on your own computer: a MongoDB database stored in this folder, an Express API, and the React app. Accounts, projects, tasks, requirements, and notes are saved for real. Tsumugi stores text only: there are no file or image uploads. There is no email and no sign-in with other services. Hosting is being set up ([docs/DEPLOY.md](docs/DEPLOY.md)); nothing is live yet. See the [roadmap](#-roadmap).
 
 ## ✨ Features
 
@@ -145,7 +145,7 @@ Add `?dev` to any URL for the developer-tools bar (designed states such as loadi
 | **3. Real accounts** | Registration, login, sessions (no email yet) | ✅ Done (local), 🔜 email recovery |
 | **4. Persistence** | Projects, tasks, requirements, documents, history saved for real | ✅ Done (local) |
 | **5. Notes and planning** | A notepad instead of uploads, per-account limits, chart and month, prerequisites | ✅ Done ([PLAN-E-01](docs/PLAN-E-01.md)) |
-| **6. Hardening and deploy** | Tests in CI, security review, Vercel, Atlas | 🔜 Next |
+| **6. Hardening and deploy** | Tests in CI, security review, Vercel, Render, Atlas | 🚧 In progress ([steps](docs/DEPLOY.md)) |
 | **7. Teams** | Team workspace, roles, sharing, notifications | ⬜ Later |
 
 Each backend plan is marked done, partly done, or not started at its end (and in [section 16 of the master plan](docs/plan/backend/PLAN-B-00.md#16-implementation-status)). The full backend plan is in [`docs/plan/backend/`](docs/plan/backend/). Start with the master plan, [PLAN-B-00](docs/plan/backend/PLAN-B-00.md), which indexes one detailed plan per module (foundation, API conventions, data model, authentication, workspaces, projects, milestones, tasks, requirements, files and documents (since replaced by notes), traceability, insights, security, testing, deployment, and frontend integration).

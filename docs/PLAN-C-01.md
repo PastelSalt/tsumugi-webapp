@@ -42,6 +42,7 @@ I cannot create accounts, accept terms, add payment methods, or enter credential
 - **Then I will:** set the cookie and CORS configuration, the email link base URL, and the deployment settings.
 
 ### C1-03 🔴 Hosting accounts: Vercel and a cloud database
+- **Progress (2026-11-29):** chosen: Vercel (website), **Render** (API), MongoDB Atlas (database). The Vercel project exists; the Atlas cluster and Render service are yours to create. Steps: [DEPLOY.md](DEPLOY.md).
 - **Blocks:** putting Tsumugi on the internet (PLAN-B-16, PLAN-B-00 phase 6).
 - **You need to:** create a **Vercel** account (the plan targets Vercel Functions) and a **MongoDB Atlas** account with a project and a cluster. Free tiers are fine for testing; the plan recommends a paid dedicated tier for production because of backups and connection limits.
 - **You need to decide:** who owns the accounts (personal or a Moeko Works organization) and the spending limit; add billing alerts on every provider.
@@ -138,7 +139,7 @@ Nothing here is legal advice; these need a person with the right authority, and 
 
 ---
 
-### C1-30 🔴 Confirm that Resync's logic may be reused
+### C1-30 ✅ Confirm that Resync's logic may be reused (settled 2026-11-29: yes)
 - **Blocks:** making the repository or the site public (C1-18).
 - **Why:** Tsumugi's chart math, drag handling, and prerequisite rules were rewritten from **Resync**, a private repository built with your group. Tsumugi is MIT licensed and meant to be public. No names, data, or backups were copied.
 - **You need to:** ask the group, and tell me the answer. If they say no, I will rewrite those parts from the behavior described in [PLAN-E-01](PLAN-E-01.md) or remove them.
@@ -232,4 +233,6 @@ When you decide an item, tell me the item number and the decision. I will: (1) m
 | C1-27 (part) | The demo stays on both web and mobile, permanently, including in production | 2026-11-16 |
 | C1-27 (rest) | The mobile app may use the network (and local storage) after sign-in; the demo path stays offline | 2026-11-16 |
 | C1-04 | Closed: no uploads, so no object storage | 2026-11-29 |
-| PLAN-E-01 calls 1 to 9 | All recommendations accepted (reuse of Resync still to confirm, C1-30) | 2026-11-29 |
+| PLAN-E-01 calls 1 to 9 | All recommendations accepted | 2026-11-29 |
+| C1-30 | Reusing Resync's logic is fine | 2026-11-29 |
+| C1-03 (choice) | Website on Vercel, API on Render | 2026-11-29 |

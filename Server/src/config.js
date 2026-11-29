@@ -3,11 +3,16 @@ import { fileURLToPath } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
+// How many proxies in front of the API may be believed about the caller's address (used by rate limits and the
+// activity list). A number of hops, or Express's names. Locally only this computer is trusted.
+const proxies = (value = '') => (/^\d+$/.test(value.trim()) ? Number(value) : value.trim() || 'loopback')
+
 export const config = {
   env: process.env.NODE_ENV || 'development',
   port: Number(process.env.PORT || 3001),
   // 127.0.0.1 keeps the API private to this computer. Set HOST=0.0.0.0 to let a phone or emulator on your network reach it.
   host: process.env.HOST || '127.0.0.1',
+  trustProxy: proxies(process.env.TRUST_PROXY),
   mongoUri: process.env.MONGODB_URI || '',
   dataDir: path.resolve(root, process.env.DATA_DIR || '.data'),
   // Tsumugi no longer accepts uploads (PLAN-E-01). This folder only matters for files stored by earlier versions:

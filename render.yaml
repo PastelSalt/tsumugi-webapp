@@ -1,0 +1,29 @@
+# Render Blueprint for the Tsumugi API. The steps are in docs/DEPLOY.md; the web app is on Vercel (vercel.json).
+# Values marked `sync: false` are typed into the Render dashboard and are never stored in this repository.
+services:
+  - type: web
+    name: tsumugi-moekoworks-api
+    runtime: node
+    plan: free
+    region: singapore # cannot be changed later; keep the database in the same region
+    branch: main
+    rootDir: Server
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    autoDeployTrigger: checksPass # deploy a push only after CI passes
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: MONGODB_URI
+        sync: false
+      - key: CLIENT_ORIGIN # the website's address, without a trailing slash
+        value: https://tsumugi-webapp.vercel.app
+      - key: SIGNUPS_OPEN # set to "false" once the accounts you want exist
+        sync: false
+      - key: TRUST_PROXY # checked against the live site after the first deployment (docs/DEPLOY.md)
+        value: "1"

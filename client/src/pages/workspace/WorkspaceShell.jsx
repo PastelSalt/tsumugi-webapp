@@ -45,7 +45,7 @@ function AccountMenu({ pathname, placement }) {
         {rail && <ChevronsUpDown size={15} aria-hidden="true" className="ws-menu__chevron" />}
       </summary>
       <div className="ws-menu__panel">
-        <p className="ws-menu__who"><strong>{live ? user?.email : "Demo workspace"}</strong><span>{live ? "Individual workspace · saved on this computer" : "Individual · sample data, nothing is saved"}</span></p>
+        <p className="ws-menu__who"><strong>{live ? user?.email : "Demo workspace"}</strong><span>{live ? "Individual workspace · saved to your account" : "Individual · sample data, nothing is saved"}</span></p>
         {!rail && <a href="/insights"><BarChart3 size={15} aria-hidden="true" /> Insights</a>}
         <a href="/account"><Settings size={15} aria-hidden="true" /> Account and preferences</a>
         <a href="/help"><CircleHelp size={15} aria-hidden="true" /> Help</a>

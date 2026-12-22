@@ -91,7 +91,7 @@ To provide a flexible, cohesive production environment where technical, academic
 
 ## 3. Application Architecture and Navigation
 
-Tsumugi will follow the page architecture established by the user's existing **Niwa** project:
+Tsumugi will follow this page architecture:
 
 1. Public landing page
 2. Authentication pages
@@ -712,7 +712,7 @@ The following principles should guide design and implementation:
 
 **Tsumugi** is a MERN-based creative and technical production management platform developed under Moeko Works. It provides a centralized workspace for managing software, writing, research, multimedia, and personal projects through configurable workflows, milestones, tasks, requirements, assets, documentation, revisions, and deliverables.
 
-Its interface follows the established visual identity of the user's portfolio, uses Material UI as its primary frontend component framework, and adopts the public landing page → authentication → protected dashboard architecture established by Niwa.
+Its interface follows the established visual identity of the user's portfolio, uses Material UI as its primary frontend component framework, and adopts the public landing page → authentication → protected dashboard architecture.
 
 The frontend and initial serverless API deployment target is Vercel, with MongoDB Atlas serving as the primary database.
 

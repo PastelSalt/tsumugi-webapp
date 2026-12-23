@@ -10,7 +10,7 @@ A creative and technical production-management platform, built by **Moeko Works*
   <img alt="Status: pre-alpha" src="https://img.shields.io/badge/status-pre--alpha-f4a6c0?style=flat-square">
   <img alt="Frontend: React 19" src="https://img.shields.io/badge/react-19-61dafb?style=flat-square&logo=react&logoColor=white">
   <img alt="Bundler: Vite" src="https://img.shields.io/badge/vite-8-646cff?style=flat-square&logo=vite&logoColor=white">
-  <img alt="Backend: planned" src="https://img.shields.io/badge/backend-planned-b8c0ff?style=flat-square">
+  <img alt="Backend: Express and MongoDB" src="https://img.shields.io/badge/backend-Express%20%2B%20MongoDB-b8c0ff?style=flat-square">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-a8e6cf?style=flat-square">
   <img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-a8e6cf?style=flat-square">
 </p>
@@ -70,7 +70,6 @@ It is built for people who make things, and for work that does not fit a single 
 ### Coming next
 
 - ✉️ Email verification and password recovery (needs an email provider)
-- ☁️ Deployment and a cloud database
 - 👥 A separate **team workspace** (people, roles, sharing)
 - 🔔 Notifications and reminders
 

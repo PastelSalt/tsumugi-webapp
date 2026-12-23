@@ -454,3 +454,7 @@ This file records actions made in the repository. Entries are chronological; eac
 
 - **Approved** by the owner: the decisions in `PLAN-D-02`. **Built** phases 1 and 2 and the signing hook in `../tsumugi-mobile` (see its log). Updated the plan and `DEPLOY.md`.
 - **Phone:** installed the mobile release build on the owner's phone over wireless debugging, replacing a 1.0.0 build signed with another key (owner approved removing it). Details in the mobile log.
+
+## 2026-12-23
+
+- **Updated** `README.md`: the badge said the backend was planned and "Coming next" still listed deployment; both exist. Documentation only; no build or test run.

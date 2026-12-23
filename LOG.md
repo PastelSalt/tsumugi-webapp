@@ -458,3 +458,4 @@ This file records actions made in the repository. Entries are chronological; eac
 ## 2026-12-23
 
 - **Updated** `README.md`: the badge said the backend was planned and "Coming next" still listed deployment; both exist. Documentation only; no build or test run.
+- **Updated** `Server/package-lock.json`: Mongoose 9.12.1 → 9.13.6, which brings MongoDB driver 7.9.1, to clear the advisory that failed the CI audit step (GHSA-c5cf-gf4q-92vj). `npm run lint` (no errors, 2 warnings) and `npm test` (61 passed) in `Server/` on Node 22; `npm audit --omit=dev` finds nothing. Development tools still have advisories (`mongodb-memory-server`, `cross-spawn`, `minimatch`).
